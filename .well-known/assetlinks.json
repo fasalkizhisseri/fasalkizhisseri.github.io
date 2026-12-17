@@ -1,1 +1,9 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.fasalkizhisseri.twa",
+        "sha256_cert_fingerprints": ["11:59:2B:A4:A1:CC:99:BD:37:71:8B:3E:45:E8:1C:8B:75:7B:44:27:42:C6:1E:C7:F1:A3:ED:94:35:10:85:C7"]
+      }
+    }]
 
