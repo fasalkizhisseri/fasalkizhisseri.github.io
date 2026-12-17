@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Ludo">
 <meta name="application-name" content="Ludo">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Ludo Championship Manager · v7.4 · by Fasal UK</title>
+<title>Ludo Championship Manager · v7.8 · by Fasal UK</title>
 <meta name="author" content="Fasal UK">
 <style>
 html{background:#071a35}
@@ -69,6 +69,13 @@ tr.click{cursor:pointer}tr.click:active{background:#16375e}
 .tabs button{flex:1;white-space:nowrap;border:1px solid var(--line);background:#0c2444;color:var(--muted);border-radius:10px;padding:9px 10px;font-weight:700;font-size:13px}
 .tabs button.active{background:var(--gold);color:#10213b;border-color:var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 8px}
+.quickrow{display:flex;align-items:center;gap:8px;background:#2a2a14;border:1px solid #6b5a22;border-radius:12px;padding:9px 12px;margin:0 0 6px}#m-match.quick .noq{display:none}#m-match.quick #cLose .chip{font-size:17px;padding:12px 18px}.pendbar{display:none;position:sticky;top:0;z-index:30;background:#4a3410;color:#ffe0a3;border:1px solid #9a6b1f;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:13.5px}.pendbar.show{display:block}nav.nav button{position:relative}.ndot{position:absolute;top:0;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:#ff4d5e;color:#fff;font:800 11px/18px sans-serif;text-align:center;padding:0 4px;font-style:normal}.flash{animation:fl 1s 2}@keyframes fl{50%{box-shadow:0 0 0 4px #f2c96d}}
+.vslbl{text-align:center;font-weight:800;color:#f7dfa0;margin:2px 0 6px}.wnlist li b{color:#f7dfa0}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:6px 0 10px}.vsp{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 6px;cursor:pointer;text-align:center}.vsp small{color:var(--muted)}.avb{width:64px;height:64px;border-radius:50%;display:inline-grid;place-items:center;font:900 28px sans-serif;color:#0b1d36;object-fit:cover;box-shadow:0 0 0 3px #e1bd64}.vsx{width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,#e1bd64,#f7dfa0);color:#14284a;font:900 20px sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 4px 14px #0006}.vsx small{font-size:13px}.vsq{display:flex;gap:6px;margin-bottom:10px}.vsq button{flex:1;background:var(--card2);border:1px solid var(--line);color:inherit;border-radius:10px;padding:8px 2px;font-size:12px;font-weight:700}.seg{margin-bottom:10px}.vsans{font-size:18px;font-weight:700;text-align:center;margin:6px 0 10px;line-height:1.4}.vsans b{font-size:28px}.vbar{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}.vt{height:14px;background:#0b2445;border-radius:7px;overflow:hidden}.vt i{display:block;height:100%;border-radius:7px}.vsh2h{background:#0b2445;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}.h2r{display:flex;justify-content:space-between;margin-top:6px;font-size:14px}.vswi input[type=range]{width:100%;accent-color:#e1bd64}.vspick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.vpi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--card2);cursor:pointer}.vpi.on{border-color:#3bc18b;background:#0f3a33}.vpi.dis{opacity:.35;pointer-events:none}.vpi small{color:var(--muted)}.tipd{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}.tipd summary{font-weight:800;cursor:pointer;font-size:15px}.tipd ol{margin:8px 0 2px 18px;padding:0}.tipd li{margin:6px 0;line-height:1.5}
+.vsg{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}.vsc{background:#0b2445;border:1px solid var(--line);border-radius:12px;padding:10px}.vsc.ahead{border-color:#3bc18b}.vsh{font-weight:800;color:#f7dfa0;margin-bottom:4px}.vsr{display:flex;justify-content:space-between;gap:6px;font-size:14px;margin-bottom:4px}.vswi{margin-top:10px}.vswi summary{cursor:pointer;font-weight:700}
+.ct.gl{cursor:pointer}.ct.gl:active{transform:scale(.99)}
+.cthead{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:6px 0}.cthead .cm{font-size:34px}.ct{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.ct.next{border-color:#f2c96d}.ctn{margin:6px 0 4px;font-size:14px}.ctn .big{font-size:26px;font-weight:900;color:#f7dfa0;margin-right:4px}
+.scorer{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}.scorer.mine{border-color:#3bc18b;background:#0f3a33}.scorer.other{border-color:#f2c96d;background:#3a3418}.scorer .btn{flex:none}
 .chip{border:1.5px solid var(--line);background:#0b2343;color:var(--txt);border-radius:24px;padding:10px 15px;font-weight:700;font-size:14px;cursor:pointer;user-select:none}
 .chip.on{background:#1c5a45;border-color:var(--green);color:#dfffee}
 .chip.lose.on{background:#6b2d3f;border-color:var(--red);color:#ffe1e5}
@@ -93,6 +100,8 @@ tr.click{cursor:pointer}tr.click:active{background:#16375e}
 .modal.open{display:flex}
 .sheet{background:#0b2141;border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom))}
 .sheet h2{margin:0;font-size:17px}
+
+.repimg{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#061a35;max-height:62vh;overflow-y:auto}.repimg img{display:block;width:100%;height:auto}.repview button{flex:1}
 pre.preview{white-space:pre-wrap;word-break:break-word;background:#061a35;border:1px solid var(--line);border-radius:11px;padding:11px;font:13px/1.55 ui-monospace,"Noto Sans Malayalam",monospace;max-height:46vh;overflow:auto}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#123b35;border:1px solid #2d8c69;color:#c9f7e2;padding:10px 16px;border-radius:12px;z-index:60;display:none;font-size:13px;max-width:90%}
@@ -172,7 +181,7 @@ img.av{object-fit:cover;padding:0}.av.big{width:38px;height:38px;font-size:16px}
 <!-- HOME -->
 <section class="page active" id="pg-home">
   <div class="card noticecard" id="noticeCard"></div>
-  <div class="qt"><button onclick="go('accounts')">₹<span>Tea/Food</span></button><button onclick="go('calendar')">📅<span>Calendar</span></button><button onclick="go('players')">👥<span>Players</span></button><button onclick="go('history')">🏛️<span>History</span></button></div>
+  <div class="qt"><button onclick="go('accounts')">₹<span>Tea/Food</span></button><button onclick="go('goals')">🎯<span>ലക്ഷ്യങ്ങൾ</span></button><button onclick="go('players')">👥<span>Players</span></button><button onclick="go('history')">🏛️<span>History</span></button></div>
   <div id="closeBanner"></div>
   <div class="card hl">
     <div class="row"><h2 id="homeTitle">Tournament</h2><span class="small" id="homeDates"></span></div>
@@ -197,6 +206,7 @@ img.av{object-fit:cover;padding:0}.av.big{width:38px;height:38px;font-size:16px}
 
 <!-- ADD -->
 <section class="page" id="pg-add">
+  <div id="scorerBar" class="p-addGames"></div>
   <div class="card note-addGames hl"><h2>🔒 കളി ചേർക്കാൻ അനുമതി ഇല്ല</h2><p class="small">Login ചെയ്തിട്ടില്ലെങ്കിൽ മുകളിലെ 👤 വഴി login ചെയ്യുക. Login ചെയ്തിട്ടും ഇത് കാണുന്നുണ്ടെങ്കിൽ admin-നോട് അനുമതി ചോദിക്കുക. റിപ്പോർട്ടുകൾ എല്ലാവർക്കും കാണാം.</p><button class="btn" onclick="userMenu()">👤 Login</button></div>
   <div class="tabs p-addGames" id="addTabs">
     <button class="active" data-m="match">ഓരോ കളി</button>
@@ -208,12 +218,13 @@ img.av{object-fit:cover;padding:0}.av.big{width:38px;height:38px;font-size:16px}
     <div id="closedWarn"></div>
 
     <div id="m-match">
+      <label class="check quickrow"><input type="checkbox" id="quickT" onchange="setQuick(this.checked)"> <b style="white-space:nowrap">⚡ Quick · ഒറ്റ tap</b><span id="quickN" class="small" style="margin-left:auto;white-space:nowrap"></span></label>
       <label>കളിച്ചവർ (tap to select)</label><div class="chips" id="cPlay"></div>
-      <label>തോറ്റത് (Loss)</label><div class="chips" id="cLose"></div>
-      <label>ഒന്നാമത് എത്തിയത് (optional)</label><div class="chips" id="cWin"></div>
-      <div class="g2"><div><label>Session (optional)</label><select id="matchSession"><option value="">—</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option></select></div><div><label>Note</label><input id="matchNote" placeholder="optional"></div></div>
-      <div class="actions"><button class="btn block" onclick="saveMatch()">✔ കളി സേവ് ചെയ്യുക</button></div>
-      <p class="small">കളിക്കാരെ തിരഞ്ഞെടുത്താൽ അടുത്ത കളിക്കും അവർ തന്നെ select ആയിരിക്കും. തോറ്റയാളെ മാത്രം മാറ്റിയാൽ മതി.</p>
+      <label id="loseLbl">തോറ്റത് (Loss)</label><div class="chips" id="cLose"></div>
+      <div class="noq"><label>ഒന്നാമത് എത്തിയത് (optional)</label><div class="chips" id="cWin"></div></div>
+      <div class="g2 noq"><div><label>Session (optional)</label><select id="matchSession"><option value="">—</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option></select></div><div><label>Note</label><input id="matchNote" placeholder="optional"></div></div>
+      <div class="actions noq"><button class="btn block" onclick="saveMatch()">✔ കളി സേവ് ചെയ്യുക</button></div>
+      <p class="small noq">കളിക്കാരെ തിരഞ്ഞെടുത്താൽ അടുത്ത കളിക്കും അവർ തന്നെ select ആയിരിക്കും. തോറ്റയാളെ മാത്രം മാറ്റിയാൽ മതി.</p>
     </div>
 
     <div id="m-day" style="display:none">
@@ -262,7 +273,7 @@ img.av{object-fit:cover;padding:0}.av.big{width:38px;height:38px;font-size:16px}
   <div class="card hl"><h2>🏛️ ചരിത്രം · 2022 മുതൽ</h2><div class="grid" id="histKpis"></div></div>
   <div class="card">
     <div class="row"><h2>Career leaderboard</h2><button class="btn wa sm" onclick="openReport('career')">Share</button></div>
-    <label class="check"><input type="checkbox" id="carCur" onchange="renderHistory()"> നിലവിലെ ടൂർണമെന്റും ചേർക്കുക</label>
+    <label class="check"><input type="checkbox" id="carCur" checked onchange="renderHistory()"> നിലവിലെ ടൂർണമെന്റും ചേർക്കുക</label>
     <div class="tw" id="carTable"></div>
   </div>
   <div class="card">
@@ -339,6 +350,12 @@ img.av{object-fit:cover;padding:0}.av.big{width:38px;height:38px;font-size:16px}
   <div class="card"><h2>☰ More</h2><div class="repgrid" id="menuGrid"></div></div>
 </section>
 <!-- CALENDAR -->
+<section class="page" id="pg-goals">
+  <div class="card" id="goalsBox"></div>
+</section>
+<section class="page" id="pg-tips">
+  <div class="card" id="tipsBox"></div>
+</section>
 <section class="page" id="pg-calendar">
   <div class="card" id="calBox"></div>
 </section>
@@ -384,10 +401,10 @@ img.av{object-fit:cover;padding:0}.av.big{width:38px;height:38px;font-size:16px}
   </div>
   <div class="card" id="dangerCard"></div>
   <div class="card"><h2>🔠 Display</h2><label>അക്ഷര വലിപ്പം (ഈ ഫോണിൽ മാത്രം)</label><select id="fontSel" onchange="setFont(this.value)"><option value="n">Normal</option><option value="l">Large</option><option value="x">Extra large</option></select></div>
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">7.4.0</span></div><div class="small" style="margin-top:6px">Designed &amp; developed by</div><b>Fasal UK</b><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">7.8.0</span></div><div class="small" style="margin-top:6px">Designed &amp; developed by</div><b>Fasal UK</b><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
-<div class="foot">Ludo Championship Manager v7.4 · offline<br>Designed &amp; developed by <b style="color:#f7dfa0">Fasal UK</b> · © 2026</div>
+<div class="foot">Ludo Championship Manager v7.8 · offline<br>Designed &amp; developed by <b style="color:#f7dfa0">Fasal UK</b> · © 2026</div>
 </div>
 
 <nav class="nav" id="nav">
@@ -400,6 +417,7 @@ img.av{object-fit:cover;padding:0}.av.big{width:38px;height:38px;font-size:16px}
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 <div class="bar2 inst" id="updBar"><span id="updTxt">🔄 പുതിയ version ലഭ്യമാണ്</span><button class="btn sm" onclick="doUpdate()">Update</button></div>
+<div class="pendbar" id="pendBar"></div>
 <div class="bar2" id="syncBar"><span>🔄 മറ്റൊരു ഫോണിൽ നിന്ന് പുതിയ മാറ്റങ്ങൾ വന്നു</span><button class="btn sm" onclick="applyDeferred()">Refresh</button></div>
 <div class="bar2 inst" id="installBar"><span>📲 Ludo ഫോണിൽ app ആയി install ചെയ്യാം</span><button class="btn sm" onclick="installApp()">Install</button><button class="btn sec sm" onclick="hideInstall()">✕</button></div>
 <div class="modal dlg" id="dlg"><div class="sheet dlgbox" id="dlgBox"></div></div>
@@ -443,7 +461,7 @@ function defaults(){return{version:6,
  openingNote:{Tea:'T ledger · 16/12/2026',Food:'63rd match statement · 05/12/2026 (gross ₹4,150; group adjustment ₹1,108 not allocated to individuals)'},
  rules:DEFAULT_RULES.map(t=>({text:t,active:true,effective:'2026-12-17'})),
  ui:{sel:['fasal','jithesh','nasar','nishu','kabeer'],textStyle:'clean'},lastBackup:null,migrated:null,
- admin:{hash:null,salt:null,rcHash:null,autoLock:15,creditText:false,perms:{}},log:[],feats:{},recs:{},notices:[],blocked:{},bin:[]}}
+ admin:{hash:null,salt:null,rcHash:null,autoLock:15,creditText:false,perms:{}},log:[],feats:{},recs:{},notices:[],blocked:{},bin:[],ok:{},scorer:{}}}
 
 /* ---------- migration from v4/v5 ---------- */
 function fromOld(o){
@@ -551,14 +569,14 @@ function paceInfo(){
  if(snaps.length>1){const last=snaps.at(-1),ref=snaps.find(s=>days(s.date,last.date)<=10)||snaps[0];const dd=Math.max(1,days(ref.date,last.date));const g=(last.p[top.id]?.play||0)-(ref.p[top.id]?.play||0);if(g>0)rate=g/dd}
  const eta=rate?shift(today(),Math.ceil(rem/rate)):null;
  return{top,rem,rate,eta}}
-function winsNeeded(r,above){const A=above.winPct/100;if(A>=1)return Infinity;const x=(A*r.play-r.win)/(1-A);return Math.max(1,Math.floor(x)+1)}
+function winsNeeded(r,above){const A=above.winPct/100;if(A>=1)return Infinity;const x=(A*r.play-r.win)/(1-A);return Math.max(1,Math.floor(x+1e-7)+1)}
 
 /* ---------- navigation ---------- */
 let curPage='home';
-function go(p){curPage=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='pg-'+p));const np=({players:'menu',history:'menu',accounts:'menu',settings:'menu',calendar:'menu'})[p]||p;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===np));renderPage(p);window.scrollTo(0,0)}
+function go(p){curPage=p;setTimeout(()=>{if(p==='home')markNoticesSeen();else renderNavDot()},60);document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='pg-'+p));const np=({players:'menu',history:'menu',accounts:'menu',settings:'menu',calendar:'menu',goals:'home',tips:'menu'})[p]||p;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===np));renderPage(p);window.scrollTo(0,0)}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)go(b.dataset.p)});
 function renderAll(){applyMode();renderHeader();renderPage(curPage)}
-function renderPage(p){({home:renderHome,add:renderAdd,reports:renderReports,history:renderHistory,players:renderPlayers,accounts:renderAccounts,settings:renderSettings,awards:renderAwards,calendar:renderCalendar,menu:renderMenu})[p]()}
+function renderPage(p){({home:renderHome,add:renderAdd,reports:renderReports,history:renderHistory,players:renderPlayers,accounts:renderAccounts,settings:renderSettings,awards:renderAwards,calendar:renderCalendar,goals:renderGoals,tips:renderTips,menu:renderMenu})[p]()}
 function renderHeader(){const b=$('tBadge');b.textContent=ord(curT())+' · '+(db.tournament.closed?'CLOSED':'ACTIVE');b.className='pill'+(db.tournament.closed?' closed':'')}
 
 /* ---------- HOME ---------- */
@@ -574,7 +592,7 @@ function renderHome(){renderHomeExtra();
   ['📅 ഏകദേശം അവസാനിക്കുന്നത്',pi&&pi.eta?dmy(pi.eta):'—',pi&&pi.rate?'ദിവസം '+pi.rate.toFixed(1)+' കളി':''],
   ['🎲 ആകെ കളിച്ചത്',fmt(totalPlays),st.length+' പേർ (ഓരോരുത്തരുടെയും കൂട്ടി)']
  ].map(k=>`<div class="mini"><small>${k[0]}</small><b>${esc(k[1])}</b><i>${esc(k[2])}</i></div>`).join('');
- $('homeStand').innerHTML=st.length?`<div class="tw"><table><thead><tr><th>#</th><th>Player</th><th class="n">P</th><th class="n">W</th><th class="n">L</th><th class="n">Win %</th></tr></thead><tbody>${st.map(r=>`<tr class="click" onclick="openReport('player',{id:'${r.id}'})"><td>${r.rank}</td><td>${av(r.id)} <b>${esc(r.name)}</b>${r.leader?'<span class="tag lead">🏆</span>':''}${r.danger?'<span class="tag dz">🍛</span>':''}${!r.prizeOK?`<span class="tag">&lt;${S.minPrize}</span>`:''}<div class="bar"><span style="width:${Math.min(100,r.play/S.maxGames*100)}%;background:linear-gradient(90deg,${colorOf(r.id)},${colorOf(r.id)}88)"></span></div></td><td class="n">${r.play}</td><td class="n good">${r.win}</td><td class="n bad">${r.loss}</td><td class="n"><b>${p2(r.winPct)}%</b></td></tr>`).join('')}</tbody></table></div><p class="small">🏆 = ഒന്നാം സ്ഥാനം (${S.minPrize}+ കളി) · 🍛 = അവസാന രണ്ട് (food zone) · bar = ${S.maxGames}-ലേക്കുള്ള പുരോഗതി</p>`:'<div class="small">ഇതുവരെ കളികൾ ഇല്ല.</div>';
+ $('homeStand').innerHTML=st.length?`<div class="tw"><table><thead><tr><th>#</th><th>Player</th><th class="n">P</th><th class="n">W</th><th class="n">L</th><th class="n">Win %</th></tr></thead><tbody>${bylawOrder(st).map(r=>`<tr class="click" onclick="openCatch('${r.id}','tour')"><td style="font-size:20px">${medalMap(st,'tour')[r.id]}</td><td>${av(r.id)} <b>${esc(r.name)}</b>${r.leader?'<span class="tag lead">🏆</span>':''}${r.danger?'<span class="tag dz">🍛</span>':''}${!r.prizeOK?`<span class="tag">&lt;${S.minPrize}</span>`:''}<div class="bar"><span style="width:${Math.min(100,r.play/S.maxGames*100)}%;background:linear-gradient(90deg,${colorOf(r.id)},${colorOf(r.id)}88)"></span></div></td><td class="n">${r.play}</td><td class="n good">${r.win}</td><td class="n bad">${r.loss}</td><td class="n"><b>${p2(r.winPct)}%</b></td></tr>`).join('')}</tbody></table></div><p class="small">👆 പേരിൽ tap ചെയ്താൽ 🎯 ലക്ഷ്യങ്ങൾ കാണാം · 🏆 = ഒന്നാം സ്ഥാനം (${S.minPrize}+ കളി) · 🍛 = അവസാന രണ്ട് (food zone) · bar = ${S.maxGames}-ലേക്കുള്ള പുരോഗതി</p>`:'<div class="small">ഇതുവരെ കളികൾ ഇല്ല.</div>';
  const d=today(),dd=dayDelta(d),ents=db.entries.filter(e=>e.date===d);
  $('todayLbl').textContent=dmy(d);
  let h='';
@@ -596,7 +614,7 @@ let addMode='match',mSel=new Set(),mLose=new Set(),mWin=null;
 $('addTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;addMode=b.dataset.m;document.querySelectorAll('#addTabs button').forEach(x=>x.classList.toggle('active',x===b));['match','day','live'].forEach(m=>$('m-'+m).style.display=m===addMode?'':'none');renderAdd()});
 $('addDate').addEventListener('change',()=>renderAdd());
 function activePlayers(all){return db.players.filter(p=>all||p.active)}
-function renderAdd(){
+function renderAdd(){renderScorer();setTimeout(quickUi,0);
  if(!$('addDate').value)$('addDate').value=today();
  const t=curT();$('addTour').value=ord(t)+(db.tournament.closed?' (closed)':'');
  $('closedWarn').innerHTML=db.tournament.closed?'<div class="notice">Tournament closed. Home-ൽ നിന്ന് അടുത്ത tournament തുടങ്ങുക.</div>':'';
@@ -611,14 +629,14 @@ function renderChips(){
  $('cWin').innerHTML=sel.map(p=>`<span class="chip win ${mWin===p.id?'on':''} ${mLose.has(p.id)?'dis':''}" onclick="togWin('${p.id}')">${esc(p.name)}</span>`).join('')}
 function showExtra(){const ex=db.players.filter(p=>!p.active&&!mSel.has(p.id));openSheet(`<h2>മറ്റു കളിക്കാർ</h2><div class="chips" style="margin-top:10px">${ex.map(p=>`<span class="chip" onclick="togPlay('${p.id}');closeModal()">${esc(p.name)}</span>`).join('')}</div>`)}
 function togPlay(id){if(mSel.has(id)){mSel.delete(id);mLose.delete(id);if(mWin===id)mWin=null}else mSel.add(id);renderChips()}
-function togLose(id){mLose.has(id)?mLose.delete(id):mLose.add(id);renderChips()}
+function togLose(id){if(isQuick())return quickLose(id);mLose.has(id)?mLose.delete(id):mLose.add(id);renderChips()}
 function togWin(id){mWin=mWin===id?null:id;renderChips()}
 function capCheck(t,add){
  const tot=totals(t),max=db.settings.maxGames,over=[],hit=[];
  for(const id in add){const n=(tot[id]?.play||0)+add[id];if(n>max)over.push(pName(id)+' ('+n+')');else if(n===max)hit.push(pName(id))}
  return{over,hit}}
 async function commitEntry(e){
- e.by=curUser()||'';if(!lockGuard(e.date))return false;const dup=db.entries.find(y=>entrySig(y)===entrySig(e)&&Math.abs((y.created||0)-e.created)<3*60*1000);
+ e.by=curUser()||'';if(!lockGuard(e.date))return false;if(!await scorerCheck(e))return false;const dup=db.entries.find(y=>entrySig(y)===entrySig(e)&&Math.abs((y.created||0)-e.created)<((y.by&&y.by===e.by)?15000:3*60*1000));
  if(dup&&!await uiAsk('ഇതേ കളി 3 മിനിറ്റിനുള്ളിൽ ഇതിനകം ചേർത്തിട്ടുണ്ട്'+(dup.by?' ('+pName(dup.by)+')':'')+'. വീണ്ടും ചേർക്കണോ?'))return false;
  if(db.tournament.closed){uiAlert('Tournament closed. Start the next tournament first.');return false}
  const add={};e.players.forEach(x=>add[x.id]=(add[x.id]||0)+x.play);
@@ -676,9 +694,9 @@ function renderLive(){const box=$('liveBox');if(!box)return;const d=$('addDate')
  const mv=r=>{const p=pr[r.id];if(!p||p===r.rank)return'<span class="muted">•</span>';return p>r.rank?`<span class="good">▲${p-r.rank}</span>`:`<span class="bad">▼${r.rank-p}</span>`};
  box.innerHTML=`<div class="grid" style="margin-top:12px"><div class="mini"><small>🎲 ഇന്നത്തെ കളികൾ</small><b>${todayGames}</b><i>${dmy(d)}</i></div><div class="mini"><small>🎯 ${S.maxGames}-ലേക്ക്</small><b>${rem} ബാക്കി</b><i>${top?esc(top.name)+' '+top.play:'—'}</i></div><div class="mini"><small>👑 ഇപ്പോൾ മുന്നിൽ</small><b>${lead?esc(lead.name):'—'}</b><i>${lead?lead.winPct.toFixed(2)+'%':''}</i></div><div class="mini"><small>🔥 ഇന്നത്തെ മികച്ചത്</small><b>${best?esc(pName(best.id)):'—'}</b><i>${best?best.win+'/'+best.play+' ജയം':''}</i></div></div>
  ${last?`<p class="small" style="margin-top:10px">അവസാന കളി (#${ms.length}): ${last.players.filter(x=>+x.loss>0).map(x=>'❌ '+esc(pName(x.id))).join(', ')||'—'} ${last.players.filter(x=>x.win).map(x=>'· 🥇 '+esc(pName(x.id))).join(' ')}</p>`:''}
- <div class="tw" style="margin-top:8px"><table><thead><tr><th>#</th><th>Player</th><th class="n">ഇന്ന്</th><th class="n">ആകെ</th><th class="n">Win %</th></tr></thead><tbody>${st.map(r=>{const x=dm[r.id];return`<tr class="${r.danger?'bad':''}"><td>${r.rank} ${mv(r)}</td><td>${av(r.id)} ${esc(r.name)}</td><td class="n">${x?x.play+'-'+x.loss:'<span class="muted">—</span>'}</td><td class="n">${r.play}-${r.loss}</td><td class="n"><b>${r.winPct.toFixed(2)}</b></td></tr>`}).join('')||'<tr><td colspan="5" class="small">കളികൾ ഇല്ല</td></tr>'}</tbody></table></div>
+ <div class="tw" style="margin-top:8px"><table><thead><tr><th>#</th><th>Player</th><th class="n">ഇന്ന്</th><th class="n">ആകെ</th><th class="n">Win %</th></tr></thead><tbody>${bylawOrder(st).map(r=>{const x=dm[r.id];return`<tr class="click ${r.danger?'bad':''}" onclick="openCatch('${r.id}','tour')"><td><span style="font-size:18px">${medalMap(st,'tour')[r.id]}</span> ${mv(r)}</td><td>${av(r.id)} ${esc(r.name)}</td><td class="n">${x?x.play+'-'+x.loss:'<span class="muted">—</span>'}</td><td class="n">${r.play}-${r.loss}</td><td class="n"><b>${r.winPct.toFixed(2)}</b></td></tr>`}).join('')||'<tr><td colspan="5" class="small">കളികൾ ഇല്ല</td></tr>'}</tbody></table></div>
  <p class="small">▲▼ = ഇന്നലത്തെ റാങ്കിൽ നിന്നുള്ള മാറ്റം. ഓരോ കളി ചേർക്കുമ്പോഴും ഇത് സ്വയം പുതുക്കും.</p>
- <div class="actions"><button class="btn" onclick="liveGo('match')">＋ കളി ചേർക്കുക</button><button class="btn wa" onclick="quickShare('daily','${d}')">ഇന്നത്തെ Share</button><button class="btn wa" onclick="quickShare('standings','${d}')">Standings Share</button></div>`}
+ <div class="actions"><button class="btn" onclick="liveGo('match')">＋ കളി ചേർക്കുക</button><button class="btn wa" onclick="quickShare('daily','${d}')">ഇന്നത്തെ Share</button><button class="btn wa" onclick="quickShare('standings','${d}')">Standings Share</button><button class="btn wa" onclick="openReport('career')">🏛️ Total match result</button></div>`}
 function entryHtml(e,i){
  const sum=e.kind==='match'?e.players.map(x=>`${esc(pName(x.id))}${x.loss?' <b class="bad">✗</b>':''}${x.win?' 🥇':''}`).join(', '):e.players.map(x=>`${esc(pName(x.id))} ${x.play}-${x.loss}`).join(' · ');
  return`<div class="entry"><div class="row"><b>${e.kind==='match'?'🎲 Game'+(i?' '+i:''):e.kind==='adj'?'🧮 തിരുത്തൽ':'📋 Day total'} <span class="tag">${dmy(e.date)}</span>${e.session?`<span class="tag">${esc(e.session)}</span>`:''}<span class="tag">${ord(e.t)}</span>${e.by?`<span class="tag">👤 ${esc(pName(e.by))}</span>`:''}</b><span class="p-editGames"><button class="btn sec sm" onclick="editEntry('${e.id}')">Edit</button> <button class="btn danger sm" onclick="delEntry('${e.id}')">✕</button></span></div><div class="small" style="margin-top:5px;color:var(--txt)">${sum}</div>${e.note?`<div class="small">${esc(e.note)}</div>`:''}</div>`}
@@ -800,10 +818,10 @@ function saveTea(silent,vals,date){if(!guard('accounts'))return;const d=date||$(
 const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo?`<img class="av ${sz||''}" src="${p.photo}" alt="">`:`<span class="av ${sz||''}" style="background:${colorOf(id)}">${esc(pName(id)[0]||'?')}</span>`};
 
 /* =====================================================================
-   v7.4 · achievements, badges, records, challenges, points, awards,
+   v7.8 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='7.4.0';
+const APP_VERSION='7.8.0';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -910,14 +928,14 @@ function predict(n){
  const ids=st.map(r=>r.id),car=careerMap(false),tot=totals(t);
  const ms=db.entries.filter(e=>e.kind==='match');const gs=Math.max(3,Math.min(ids.length,ms.length>=5?Math.round(ms.reduce((a,e)=>a+e.players.length,0)/ms.length):4));
  const w0=ids.map(id=>tot[id].play),q=ids.map(id=>{const c=car[id],cr=c&&c.play?c.loss/c.play:.3;return(tot[id].loss+cr*15)/(tot[id].play+15)});
- const win=Object.fromEntries(ids.map(i=>[i,0])),food={...win},fin={...win};n=n||2500;
+ const win=Object.fromEntries(ids.map(i=>[i,0])),food={...win},fin={...win},abv={};ids.forEach(a=>ids.forEach(b=>{if(a!==b)abv[a+'|'+b]=0}));n=n||2500;
  for(let s=0;s<n;s++){const P=ids.map(id=>tot[id].play),L=ids.map(id=>tot[id].loss);let g=0;
   while(Math.max(...P)<S.maxGames&&g<400){g++;const pool=ids.map((_,i)=>i),ch=[];let wt=w0.map(v=>v+1);
    for(let j=0;j<gs;j++){let sum=0;pool.forEach(i=>sum+=wt[i]);let r=Math.random()*sum,pi=pool[0];for(const i of pool){r-=wt[i];if(r<=0){pi=i;break}}ch.push(pi);pool.splice(pool.indexOf(pi),1)}
    let qs=0;ch.forEach(i=>qs+=q[i]);let r=Math.random()*qs,lo=ch[0];for(const i of ch){r-=q[i];if(r<=0){lo=i;break}}ch.forEach(i=>P[i]++);L[lo]++}
   const pc=ids.map((_,i)=>pct(P[i]-L[i],P[i]));let wi=-1;ids.forEach((_,i)=>{if(P[i]>=S.minPrize&&(wi<0||pc[i]>pc[wi]))wi=i});if(wi>=0)win[ids[wi]]++;
-  ids.map((_,i)=>i).sort((a,b)=>pc[a]-pc[b]).slice(0,2).forEach(i=>food[ids[i]]++);ids.forEach((id,i)=>fin[id]+=pc[i])}
- return _cache[k]={n,gs,rows:ids.map(id=>({id,win:100*win[id]/n,food:100*food[id]/n,fin:fin[id]/n})).sort((a,b)=>b.win-a.win)}}
+  ids.map((_,i)=>i).sort((a,b)=>pc[a]-pc[b]).slice(0,2).forEach(i=>food[ids[i]]++);ids.forEach((id,i)=>fin[id]+=pc[i]);ids.forEach((a,i)=>ids.forEach((b,j)=>{if(i!==j&&(pc[i]>pc[j]||(pc[i]===pc[j]&&P[i]>P[j])))abv[a+'|'+b]++}))}
+ for(const k2 in abv)abv[k2]=100*abv[k2]/n;return _cache[k]={n,gs,abv,rows:ids.map(id=>({id,win:100*win[id]/n,food:100*food[id]/n,fin:fin[id]/n})).sort((a,b)=>b.win-a.win)}}
 /* calendar */
 let calM=null;
 function dayMap(){if(_cache.dm)return _cache.dm;const m={};db.players.forEach(p=>playerDaily(p.id).forEach(d=>{if(d.gap>1)return;const x=m[d.date]||(m[d.date]={g:0,pl:0,best:null});x.g=Math.max(x.g,d.play);x.pl++;const w=d.play-d.loss;if(!x.best||w>x.best.w)x.best={id:p.id,w,p:d.play}}));
@@ -1029,7 +1047,7 @@ function renderDues(){const rows=duesRows(),T=k=>rows.reduce((n,r)=>n+r[k],0);
  $('upiBox').innerHTML=`<div class="g2"><div><label>UPI ID (പണം വാങ്ങുന്നയാൾ)</label><input id="upiId" value="${esc(db.settings.upi||'')}" placeholder="name@okaxis"></div><div><label>പേര്</label><input id="upiNm" value="${esc(db.settings.upiName||'')}" placeholder="Fasal"></div></div><div class="actions"><button class="btn sm" onclick="saveUpi()">Save UPI</button></div>`}
 function saveUpi(){if(!guard('accountsEdit'))return;db.settings.upi=$('upiId').value.trim();db.settings.upiName=$('upiNm').value.trim();addLog('💳 UPI updated',db.settings.upi);save();toast('💳 Saved')}
 async function setPhone(id){if(!guard('players'))return;const p=db.players.find(x=>x.id===id);const v=await uiPrompt(p.name+' · WhatsApp നമ്പർ (10 അക്കം)',p.phone||'','tel');if(v===null)return;p.phone=v.trim();save()}
-function pickPhoto(id){if(!guard('players'))return;const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;const img=await loadImg(URL.createObjectURL(f));if(!img)return uiAlert('ഫോട്ടോ തുറക്കാൻ പറ്റിയില്ല');
+function pickPhoto(id){if(!(id===curUser()&&!SYNC.denied&&!isBlocked())&&!guard('players'))return;const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;const img=await loadImg(URL.createObjectURL(f));if(!img)return uiAlert('ഫോട്ടോ തുറക്കാൻ പറ്റിയില്ല');
  const S=200,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),s=Math.max(S/img.width,S/img.height);x.drawImage(img,(S-img.width*s)/2,(S-img.height*s)/2,img.width*s,img.height*s);
  const p=db.players.find(z=>z.id===id);p.photo=c.toDataURL('image/jpeg',.8);addLog('📷 Photo updated',p.name);save();toast('📷 Photo saved')};i.click()}
 async function delPhoto(id){if(!guard('players'))return;const p=db.players.find(z=>z.id===id);if(!p.photo||!await uiAsk(p.name+'-ന്റെ ഫോട്ടോ നീക്കണോ?'))return;delete p.photo;save()}
@@ -1046,11 +1064,11 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function applyFont(){const z={n:1,l:1.12,x:1.25}[db.ui.font||'n']||1;document.body.style.zoom=z}
 function setFont(v){db.ui.font=v;persistLocal();applyFont()}
 /* menu page */
-function renderMenu(){const t=[['players','👥','Players','Profile · form · താരതമ്യം · ഫോട്ടോ'],['accounts','₹','Tea / Food','ബാക്കി · payment · UPI'],['calendar','📅','Calendar','ഓരോ ദിവസത്തെ കളി'],['history','🏛️','History','1st മുതൽ എല്ലാ tournaments'],['settings','⚙️','Settings','Admin · rules · backup · cloud']];
- $('menuGrid').innerHTML=t.map((r,i)=>`<div class="rep" style="--rc:${COLORS[i%COLORS.length]}" onclick="go('${r[0]}')"><span class="ic">${r[1]}</span><b>${r[2]}</b><small>${r[3]}</small></div>`).join('')+`<div class="rep" style="--rc:#9fb3cc" onclick="go('settings');setTimeout(()=>$('aboutCard').scrollIntoView({behavior:'smooth'}),100)"><span class="ic">ℹ️</span><b>About</b><small>v${APP_VERSION} · Fasal UK</small></div>`}
+function renderMenu(){const t=[['players','👥','Players','Profile · form · താരതമ്യം · ഫോട്ടോ'],['accounts','₹','Tea / Food','ബാക്കി · payment · UPI'],['goals','🎯','ലക്ഷ്യങ്ങൾ','ആര് ആരെ മറികടക്കും'],['calendar','📅','Calendar','ഓരോ ദിവസത്തെ കളി'],['history','🏛️','History','1st മുതൽ എല്ലാ tournaments'],['tips','💡','Ludo King tips','ജയിക്കാനുള്ള വഴികൾ'],['settings','⚙️','Settings','Admin · rules · backup · cloud'],['whatsnew','🆕','പുതിയത് എന്ത്','ഓരോ update-ലെയും മാറ്റങ്ങൾ']];
+ $('menuGrid').innerHTML=t.map((r,i)=>`<div class="rep" style="--rc:${COLORS[i%COLORS.length]}" onclick="${r[0]==='whatsnew'?'showWhatsNew(true)':`go('${r[0]}')`}"><span class="ic">${r[1]}</span><b>${r[2]}</b><small>${r[3]}</small></div>`).join('')+`<div class="rep" style="--rc:#9fb3cc" onclick="go('settings');setTimeout(()=>$('aboutCard').scrollIntoView({behavior:'smooth'}),100)"><span class="ic">ℹ️</span><b>About</b><small>v${APP_VERSION} · Fasal UK</small></div>`}
 
 function predHtml(p){return p?`${p.rows.map(r=>`<div class="pr"><span>${av(r.id)} ${esc(pName(r.id))}</span><div class="pbar"><i style="width:${r.win}%"></i></div><b class="gold">${r.win.toFixed(0)}%</b><div class="pbar red"><i style="width:${r.food}%"></i></div><b class="bad">${r.food.toFixed(0)}%</b></div>`).join('')}<p class="small">🏆 ജയിക്കാനുള്ള സാധ്യത · 🍛 food zone സാധ്യത — ഇപ്പോഴത്തെ ഫോം വച്ച് ബാക്കി കളികൾ ${fmt(p.n)} തവണ simulate ചെയ്തത്. വെറും രസത്തിന് 😄</p>`:'<div class="small">Tournament നടക്കുമ്പോൾ ഇവിടെ പ്രവചനം കാണാം.</div>'}
-function renderHomeExtra(){renderNotice();const p=predict();$('homePred').innerHTML=predHtml(p);
+function renderHomeExtra(){renderNotice();if(curPage==='home')markNoticesSeen();else renderNavDot();const p=predict();$('homePred').innerHTML=predHtml(p);
  const r=featList().filter(f=>!f.hist).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,3);$('homeFeats').innerHTML=r.length?r.map(featCard).join(''):'<div class="small">പുതിയ badge, record, challenge എന്നിവ ഇവിടെ വരും.</div>'}
 
 /* ---------- tournament close / start ---------- */
@@ -1208,10 +1226,10 @@ function renderReports(){
 
 /* report text builders */
 const DASH='- - - - - - - - - - - - -';
-function stdRows(rows){return rows.map(r=>`*${r.name.toUpperCase()}*  - ${String(r.play).padStart(2,'0')} - ${String(r.loss).padStart(2,'0')} = ${p2(r.winPct)}%`).join('\n')}
+function stdRows(rows,med){const mm=medalMap(rows,'tour');return rows.map((r,i)=>`${med?mm[r.id]+' ':''}*${r.name.toUpperCase()}*  - ${String(r.play).padStart(2,'0')} - ${String(r.loss).padStart(2,'0')} = ${p2(r.winPct)}%`).join('\n')}
 const RC={
  daily(o){const d=o.date||today(),t=tourOnDate(d);let st=standings(t,d);if(o.sort!=='pct')st=fixedOrder(st);
-  let s=`${dmy(d)}\n\`Name - Play -Loss\`\n${DASH}\n${stdRows(st)}`;
+  let s=`${dmy(d)}\n\`Name - Play -Loss\`\n${DASH}\n${stdRows(st,o.sort==='pct')}`;
   if(o.summary!==false){const dd=dayDelta(d);if(dd.rows.length){s+=`\n\n*ഇന്നത്തെ കളി · ${dmy(d)}*\n`+dd.rows.map(r=>`${PNAME(r.id)}: ${r.play} കളി · ${r.win} ജയം · ${r.loss} തോൽവി`).join('\n');const star=starOfDay(dd.rows);if(star)s+=`\n⭐ ഇന്നത്തെ താരം: *${PNAME(star.id)}* (${star.win}/${star.play})`;const cup=cupDuty(d);if(cup)s+=`\n☕ കപ്പ് കഴുകൽ: ${PNAME(cup)}`}
    const pi=t===curT()&&!db.tournament.closed?paceInfo():null;if(pi)s+=`\n🎯 ${db.settings.maxGames}-ലേക്ക്: ${PNAME(pi.top.id)} ${pi.top.play} · ${pi.rem} കളി ബാക്കി`;
    const sd=standings(t,d),L=sd.find(r=>r.leader),dz=sd.filter(r=>r.danger);if(L)s+=`\n🏆 മുന്നിൽ: ${PNAME(L.id)}`;if(dz.length)s+=`\n🍛 Food zone: ${dz.map(r=>PNAME(r.id)).join(', ')}`}
@@ -1219,7 +1237,7 @@ const RC={
  matches(o){const d=o.date||today();let k=0;const es=db.entries.filter(e=>e.date===d).sort((a,b)=>a.created-b.created);if(!es.length)return `${dmy(d)} · കളികൾ ചേർത്തിട്ടില്ല`;
   return `*${dmy(d)} · കളികൾ*\n${DASH}\n`+es.map(e=>e.kind==='match'?`Game ${++k}: ${e.players.map(x=>pName(x.id)+(x.win?' 🥇':'')).join(', ')}${e.players.some(x=>x.loss)?' → ❌ '+e.players.filter(x=>x.loss).map(x=>pName(x.id)).join(', '):''}`:`${e.kind==='adj'?'🧮 തിരുത്തൽ':'Day total'}: ${e.players.map(x=>`${pName(x.id)} ${x.play}-${x.loss}`).join(', ')}${e.kind==='adj'&&e.note?' ('+e.note+')':''}`).join('\n')},
  standings(o){const t=o.no||curT(),st=standings(t),S=db.settings;
-  return `*LUDO CHAMPIONSHIP · ${ord(t)} TOURNAMENT*\n${dmy(today())}\n${DASH}\n`+st.map(r=>`${r.rank}. *${r.name.toUpperCase()}* - ${r.play} - ${r.loss} = ${p2(r.winPct)}%${r.leader?' 🏆':''}${r.danger?' 🍛':''}${!r.prizeOK?` (${S.minPrize}-ൽ താഴെ)`:''}`).join('\n')+`\n\n🏆 = ഒന്നാം സ്ഥാനം (${S.minPrize}+ കളി)\n🍛 = അവസാന രണ്ട്`},
+  return `*LUDO CHAMPIONSHIP · ${ord(t)} TOURNAMENT*\n${dmy(today())}\n${DASH}\n`+bylawOrder(st).map((r,i)=>`${medalMap(st,'tour')[r.id]} *${r.name.toUpperCase()}* - ${r.play} - ${r.loss} = ${p2(r.winPct)}%${r.leader?' 🏆':''}${r.danger?' 🍛':''}${!r.prizeOK?` (${S.minPrize}-ൽ താഴെ)`:''}`).join('\n')+`\n\n🏆 = ഒന്നാം സ്ഥാനം (${S.minPrize}+ കളി)\n🍛 = അവസാന രണ്ട്`},
  race(){const t=curT(),st=standings(t),S=db.settings,pi=paceInfo();if(!st.length)return 'No data';
   let s=`*🎯 RACE TO ${S.maxGames} · ${ord(t)}*\n${DASH}\n`+st.slice().sort((a,b)=>b.play-a.play).map(r=>`${PNAME(r.id)}: ${r.play}/${S.maxGames} · ${S.maxGames-r.play} ബാക്കി`).join('\n');
   if(pi&&pi.eta)s+=`\n\n📅 ഏകദേശം അവസാനിക്കുന്നത്: ${dmy(pi.eta)} (${pi.rate.toFixed(1)} games/day)`;
@@ -1235,9 +1253,8 @@ const RC={
   return s},
  statement(o){const id=o.id,type=o.type||'Tea',l=db.accounts.filter(a=>a.player===id&&a.type===type).sort((a,b)=>a.date.localeCompare(b.date));const op=+(db.opening[type]?.[id]||0);let bal=op;
   return `*${pName(id).toUpperCase()} · ${type==='Tea'?'☕ T':'🍛 Food'} statement*\n${DASH}\nOpening: ₹${fmt(op)}\n`+l.map(a=>{bal+=a.payment?-a.amount:a.amount;return`${dmy(a.date)} ${a.payment?'− ':'+ '}${fmt(a.amount)} ${a.note?'('+a.note+')':''} → ${fmt(bal)}`}).join('\n')+`\n\nബാക്കി: ₹${fmt(balance(id,type))}`},
- career(o){const rows=careerRows(!!o.cur);const med=['🏆','🥇','🥈','🥉','🏅','🎖️','🥚'];
-  let s=`*${dmyL(today())} total match result*${o.cur?' (incl. current)':''}\nName - Play -Loss\n- - - - - - - - - - - - - - - -\n`+rows.map(r=>`*${r.name.toUpperCase()}*  -  ${r.play} - ${r.loss} = ${p2(r.winPct)}%`).join('\n');
-  if(o.medals!==false)s+=`\n\n`+rows.map((r,i)=>`*${r.name.toUpperCase()}*  - ${(med[i]||'▫️').repeat(4)}`).join('\n');
+ career(o){const rows=careerRows(o.cur!==false);
+  let s=`*${dmyL(today())} total match result*\nName - Play -Loss\n- - - - - - - - - - - - - - - -\n`+rows.map((r,i)=>`${o.medals!==false?medalOf(i,rows.length)+' ':''}*${r.name.toUpperCase()}*  -  ${r.play} - ${r.loss} = ${p2(r.winPct)}%${o.target&&i?` · 🎯${winsNeeded(r,rows[i-1])}`:''}`).join('\n');
   s+=`\n\n*ഒന്നാം സ്ഥാനം ലഭിച്ചവർ*\n-------------------------------\n`+rows.slice().sort((a,b)=>b.first-a.first).map(r=>`*${r.name.toUpperCase()}*  - ${String(r.first).padStart(2,'0')}`).join('\n');
   s+=`\n\n*ലാസ്റ്റ് രണ്ട് സ്ഥാനങ്ങൾ ലഭിച്ചവർ*\n----------------------------------\n`+rows.slice().sort((a,b)=>a.l2Pct-b.l2Pct).map(r=>`*${r.name.toUpperCase()}*  - ${r.tours}/${String(r.last2).padStart(2,'0')}  = ${p2(r.l2Pct)}%`).join('\n');return s},
  tournament(o){const no=+o.no||allTours().at(-1)?.no,a=allTours().find(x=>x.no===no);
@@ -1264,8 +1281,8 @@ const RC={
 const Bk={t:(title,sub)=>({k:'title',title,sub}),s:t=>({k:'sec',t}),l:t=>({k:'line',t}),g:()=>({k:'gap'}),tb:(head,rows,opt={})=>({k:'table',head,rows,align:opt.align||'',mark:opt.mark||[],ids:opt.ids||[],name:opt.name??-1})};
 const NM=id=>pName(id).toUpperCase();
 const pc=v=>p2(v);
-function stdTable(st,withRank=true){
- return Bk.tb(withRank?['#','NAME','P','L','WIN%']:['NAME','P','L','WIN%'],st.map(r=>withRank?[r.rank,NM(r.id),r.play,r.loss,pc(r.winPct)]:[NM(r.id),r.play,r.loss,pc(r.winPct)]),{align:withRank?'rlrrr':'lrrr',mark:st.map(r=>r.leader?'gold':r.danger?'red':''),ids:st.map(r=>r.id),name:withRank?1:0})}
+function stdTable(st,withRank=true,tgt=false){if(withRank)st=bylawOrder(st);
+ return Bk.tb((withRank?['  ','NAME','P','L','WIN%']:['NAME','P','L','WIN%']).concat(tgt?['🎯']:[]),st.map((r,i)=>(withRank?[medalMap(st,'tour')[r.id],NM(r.id),r.play,r.loss,pc(r.winPct)]:[NM(r.id),r.play,r.loss,pc(r.winPct)]).concat(tgt?[r.play<(db.settings.minStandings||20)?'⏳':i?String(winsNeeded(r,st[i-1])):'👑']:[])),{align:(withRank?'llrrr':'lrrr')+(tgt?'r':''),mark:st.map(r=>r.leader?'gold':r.danger?'red':''),ids:st.map(r=>r.id),name:withRank?1:0})}
 function legend(st){const out=[];const L=st.find(r=>r.leader),dz=st.filter(r=>r.danger);if(L)out.push(Bk.l(`🏆 മുന്നിൽ: *${NM(L.id)}* (${pc(L.winPct)}%)`));if(dz.length)out.push(Bk.l(`🍛 Food zone: ${dz.map(r=>NM(r.id)).join(', ')}`));return out}
 function teaOn(d){const m={};db.accounts.forEach(a=>{if(a.type==='Tea'&&a.date===d&&!a.payment)m[a.player]=(m[a.player]||0)+a.amount});return m}
 const RN={
@@ -1279,7 +1296,7 @@ const RN={
  matches(o){const d=o.date||today();let k=0;const es=db.entries.filter(e=>e.date===d).sort((a,b)=>a.created-b.created);const bl=[Bk.t('കളികളുടെ ലിസ്റ്റ്',`📅 ${dmy(d)}`)];
   if(!es.length)return bl.concat(Bk.l('കളികൾ ചേർത്തിട്ടില്ല'));
   es.forEach(e=>bl.push(Bk.l(e.kind==='match'?`*${++k}.* ${e.players.map(x=>pName(x.id)+(x.win?' 🥇':'')).join(', ')}${e.players.some(x=>x.loss)?'  ❌ *'+e.players.filter(x=>x.loss).map(x=>pName(x.id)).join(', ')+'*':''}`:`📋 Day total: ${e.players.map(x=>`${pName(x.id)} ${x.play}-${x.loss}`).join(', ')}`)));return bl},
- standings(o){const t=o.no||curT(),st=standings(t),S=db.settings;return[Bk.t(`${ord(t)} Tournament · Standings`,`📅 ${dmy(today())}`),stdTable(st),...legend(st),Bk.l(`_🏆 ഒന്നാം സ്ഥാനത്തിന് ${S.minPrize}+ കളി · 🍛 അവസാന രണ്ട്_`)].concat(st.filter(r=>!r.prizeOK).length?[Bk.l(`_${S.minPrize}-ൽ താഴെ: ${st.filter(r=>!r.prizeOK).map(r=>NM(r.id)).join(', ')}_`)]:[])},
+ standings(o){const t=o.no||curT(),st=standings(t),S=db.settings;return[Bk.t(`${ord(t)} Tournament · Standings`,`📅 ${dmy(today())}`),stdTable(st,true,!!o.target),...legend(st),Bk.l(`_🏆 ഒന്നാം സ്ഥാനത്തിന് ${S.minPrize}+ കളി · 🍛 അവസാന രണ്ട്_`)].concat(st.filter(r=>!r.prizeOK).length?[Bk.l(`_${S.minPrize}-ൽ താഴെ: ${st.filter(r=>!r.prizeOK).map(r=>NM(r.id)).join(', ')}_`)]:[])},
  race(){const t=curT(),st=standings(t),S=db.settings,pi=paceInfo();const bl=[Bk.t(`🎯 Race to ${S.maxGames}`,`${ord(t)} Tournament · ${dmy(today())}`)];if(!st.length)return bl;
   const catchN=r=>{const i=st.indexOf(r);if(!i)return'—';const n=winsNeeded(r,st[i-1]);return n===Infinity?'—':String(n)};
   const bp=st.slice().sort((a,b)=>b.play-a.play);
@@ -1297,9 +1314,8 @@ const RN={
  statement(o){const id=o.id,type=o.type||'Tea',l=db.accounts.filter(a=>a.player===id&&a.type===type).sort((a,b)=>a.date.localeCompare(b.date));const op=+(db.opening[type]?.[id]||0);let bal=op;
   const rows=[['OPEN','',fmt(op)]].concat(l.map(a=>{bal+=a.payment?-a.amount:a.amount;return[dmy(a.date),(a.payment?'-':'+')+fmt(a.amount),fmt(bal)]}));
   return[Bk.t(`${NM(id)} · ${type==='Tea'?'☕ Tea':'🍛 Food'} statement`,`📅 ${dmy(today())}`),Bk.tb(['DATE','AMOUNT','BALANCE'],rows,{align:'lrr',mark:rows.map((r,i)=>r[1].startsWith('-')?'gold':'')}),Bk.l(`💰 ബാക്കി: *₹${fmt(balance(id,type))}*`)]},
- career(o){const rows=careerRows(!!o.cur),med=['🏆','🥇','🥈','🥉','🏅','🎖️','🥚'];
-  const bl=[Bk.t('Total match result',`📅 ${dmyL(today())}${o.cur?' · incl. current':''}`),Bk.tb(['#','NAME','PLAYED','LOSS','WIN%'],rows.map((r,i)=>[i+1,NM(r.id),r.play,r.loss,pc(r.winPct)]),{align:'rlrrr',ids:rows.map(r=>r.id),mark:rows.map((r,i)=>i===0?'gold':i===rows.length-1?'red':''),name:1})];
-  if(o.medals!==false)bl.push(Bk.l(rows.map((r,i)=>`${med[i]||'▫️'} ${NM(r.id)}`).join('  ')));
+ career(o){const rows=careerRows(o.cur!==false);
+  const bl=[Bk.t('Total match result',`📅 ${dmyL(today())}${o.cur===false?' · മുൻ tournaments മാത്രം':''}`),Bk.tb(['  ','NAME','PLAYED','LOSS','WIN%'].concat(o.target?['🎯']:[]),rows.map((r,i)=>[o.medals!==false?medalOf(i,rows.length):String(i+1).padStart(2),NM(r.id),r.play,r.loss,pc(r.winPct)].concat(o.target?[i?String(winsNeeded(r,rows[i-1])):'👑']:[])),{align:'llrrrr',ids:rows.map(r=>r.id),mark:rows.map((r,i)=>i===0?'gold':i===rows.length-1?'red':''),name:1})];
   const f=rows.slice().sort((a,b)=>b.first-a.first);bl.push(Bk.s('🏆 ഒന്നാം സ്ഥാനം ലഭിച്ചവർ'),Bk.tb(['NAME','WINS','T'],f.map(r=>[NM(r.id),r.first,r.tours]),{align:'lrr',ids:f.map(r=>r.id),name:0,mark:f.map((r,i)=>i===0?'gold':'')}));
   const l2=rows.slice().sort((a,b)=>a.l2Pct-b.l2Pct);bl.push(Bk.s('🍛 ലാസ്റ്റ് രണ്ട് സ്ഥാനങ്ങൾ'),Bk.tb(['NAME','T','LAST2','%'],l2.map(r=>[NM(r.id),r.tours,r.last2,pc(r.l2Pct)]),{align:'lrrr',ids:l2.map(r=>r.id),name:0,mark:l2.map((r,i)=>i===l2.length-1?'red':'')}));
   return bl},
@@ -1341,10 +1357,11 @@ const RN={
  records(){return[Bk.t('⭐ Hall of fame','Since 2022')].concat(recordsList().map(r=>Bk.l(`${r[0]}\n      *${r[1]}*`)))},
  rules(){return[Bk.t('📜 Rules & Bylaw','')].concat(db.rules.filter(r=>r.active).map((r,i)=>Bk.l(`*${i+1}.* ${r.text}`)))}
 };
-function monoTable(b){const all=[b.head,...b.rows].map(r=>r.map(v=>String(v??'')));const w=b.head.map((_,i)=>Math.max(...all.map(r=>(r[i]||'').length)));return '```\n'+all.map(r=>r.map((c,i)=>b.align[i]==='r'?c.padStart(w[i]):c.padEnd(w[i])).join('  ').replace(/\s+$/,'')).join('\n')+'\n```'}
+function vw(s){let w=0;for(const ch of String(s)){if(/[\uFE0F\u200D]/.test(ch))continue;w+=/\p{Extended_Pictographic}/u.test(ch)?2:1}return w};function monoTable(b){const all=[b.head,...b.rows].map(r=>r.map(v=>String(v??'')));const w=b.head.map((_,i)=>Math.max(...all.map(r=>vw(r[i]||''))));const pd=(c,n,r)=>{const g=' '.repeat(Math.max(0,n-vw(c)));return r?g+c:c+g};return '```\n'+all.map(r=>r.map((c,i)=>pd(c,w[i],b.align[i]==='r')).join('  ').replace(/\s+$/,'')).join('\n')+'\n```'}
 function blocksText(bl){const out=[];bl.forEach(b=>{if(b.k==='title'){out.push('🎲 *LUDO CHAMPIONSHIP*','*'+b.title+'*');if(b.sub)out.push(b.sub);out.push('')}else if(b.k==='sec')out.push('','*'+b.t+'*');else if(b.k==='line')out.push(b.t);else if(b.k==='gap')out.push('');else if(b.k==='table')out.push(monoTable(b))});return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 const CLASSIC=new Set(['daily','career','tourhist','tournament','food','tea']);
 const RKEYS=['awards','predict','dues','feats','points','form','compare','daily','matches','standings','race','tea','food','statement','career','tournament','tourhist','winners','period','player','records','rules'];
+function medalOf(i,n){if(n>1&&i===n-1)return'🥚';return['🏆','🥈','🥉','🏅','🌟','👍'][i]||'👍'}
 const styleOf=(k,o)=>CLASSIC.has(k)?(o.style||db.ui.textStyle||'clean'):'clean';
 const R={};RKEYS.forEach(k=>R[k]=o=>styleOf(k,o)==='classic'?RC[k](o):blocksText(RN[k](o)));
 
@@ -1354,15 +1371,17 @@ function openReport(type,o={}){
  curRep={type,o};const meta=REPORTS.find(r=>r[0]===type)||['','📄',type==='statement'?'Statement':type];curRep.title=meta[2];
  let opts=repOptsHtml(type,o);
  if(CLASSIC.has(type))opts=`<div><label>Text style</label><select id="ro-style"><option value="clean">✨ Clean (table)</option><option value="classic" ${styleOf(type,o)==='classic'?'selected':''}>📝 Classic (പഴയ രീതി)</option></select></div>`+opts;
- openSheet(`<div class="row"><h2>${meta[1]} ${esc(meta[2])}</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div>${opts?`<div class="opts" style="margin-top:8px" onchange="refreshRep()">${opts}</div>`:''}<pre class="preview" id="repPre"></pre>
+ openSheet(`<div class="row"><h2>${meta[1]} ${esc(meta[2])}</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div>${opts?`<div class="opts" style="margin-top:8px" onchange="refreshRep()">${opts}</div>`:''}<div class="tabs repview" id="repView" style="margin:10px 0 8px"><button data-v="img" onclick="setRepView('img')">🖼 കാഴ്ച</button><button data-v="txt" onclick="setRepView('txt')">📝 WhatsApp text</button></div><div id="repImgBox" class="repimg"><img id="repImg" alt=""></div><div id="repCatch"></div><pre class="preview" id="repPre"></pre>
  <div class="sharebar"><button class="btn wa" onclick="repWA()"><b>💬</b>WhatsApp text</button><button class="btn img" onclick="makeOut('img')"><b>🖼</b>Image</button><button class="btn pdf" onclick="makeOut('pdf')"><b>📄</b>PDF</button><button class="btn sec" onclick="repCopy()"><b>📋</b>Copy</button></div>`);
  refreshRep()}
 function refreshRep(){curRep.o=readOpts();const s=$('ro-style');if(s){curRep.o.style=s.value;if(db.ui.textStyle!==s.value){db.ui.textStyle=s.value;localStorage.setItem(KEY,JSON.stringify(db))}}
- let t;try{t=R[curRep.type](curRep.o)}catch(e){t='Error: '+e.message}t=withCredit(t);curRep.text=t;$('repPre').textContent=t}
-function repWA(){waShare(curRep.text)}
+ let t;try{t=R[curRep.type](curRep.o)}catch(e){t='Error: '+e.message}t=withCredit(t);curRep.text=t;$('repPre').textContent=t;if($('repCatch'))$('repCatch').innerHTML=['career','standings','daily','race'].includes(curRep.type)?catchChips(curRep.type):'';renderRepImg();setRepView()}
+let _repImgT=0;function renderRepImg(){clearTimeout(_repImgT);_repImgT=setTimeout(()=>{const im=$('repImg');if(!im)return;try{const c=blocksCanvas(RN[curRep.type](curRep.o));im.src=c.toDataURL('image/jpeg',.82);$('repImgBox').classList.remove('err')}catch(e){$('repImgBox').classList.add('err');db.ui.repView='txt';setRepView()}},60)}
+function setRepView(v){if(v){db.ui.repView=v;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}const cur=db.ui.repView||'img';const b=$('repImgBox'),p=$('repPre');if(!b||!p)return;b.style.display=cur==='img'?'':'none';p.style.display=cur==='txt'?'':'none';document.querySelectorAll('#repView button').forEach(x=>x.classList.toggle('active',x.dataset.v===cur))}
+async function repWA(){if(!await shareChecks(curRep.type,curRep.o))return;waShare(curRep.text)}
 function repCopy(){copyText(curRep.text)}
 function repShare(){nativeShare(curRep.text)}
-function quickShare(type,date){const o={date:date||today(),sort:'pct'};curRep={type,o};waShare(withCredit(R[type](o)))}
+async function quickShare(type,date){const o={date:date||today(),sort:'pct'};if(!await shareChecks(type,o))return;curRep={type,o};waShare(withCredit(R[type](o)))}
 
 function periodTotals(from,to){
  const S=allSnaps(),tours=Object.fromEntries(allTours().map(a=>[a.no,a])),out={},used=[],won=[];
@@ -1383,7 +1402,8 @@ function repOptsHtml(type,o){
   case'daily':return ds(o.date)+`<div><label>Order</label><select id="ro-sort"><option value="fixed">WhatsApp order</option><option value="pct" ${o.sort==='pct'?'selected':''}>By win %</option></select></div><label class="check"><input type="checkbox" id="ro-summary" ${o.summary!==false?'checked':''}> ഇന്നത്തെ summary</label>`;
   case'matches':case'tea':return ds(o.date);
   case'food':return`<div><label>Heading</label><input id="ro-ref" value="${esc(o.ref||'')}" placeholder="e.g. 64th match"></div><label class="check"><input type="checkbox" id="ro-items" ${o.items?'checked':''}> Details കാണിക്കുക</label>`;
-  case'career':return`<label class="check"><input type="checkbox" id="ro-cur" ${o.cur?'checked':''}> നിലവിലെ tournament ചേർക്കുക</label><label class="check"><input type="checkbox" id="ro-medals" ${o.medals!==false?'checked':''}> Medals</label>`;
+  case'standings':return`<label class="check"><input type="checkbox" id="ro-target" ${o.target?'checked':''}> 🎯 മുകളിലെത്താൻ (തുടർജയം) കോളം</label>`;
+  case'career':return`<label class="check"><input type="checkbox" id="ro-target" ${o.target?'checked':''}> 🎯 മുകളിലെത്താൻ കോളം</label>`+`<label class="check"><input type="checkbox" id="ro-cur" ${o.cur!==false?'checked':''}> നിലവിലെ tournament ചേർക്കുക</label><label class="check"><input type="checkbox" id="ro-medals" ${o.medals!==false?'checked':''}> Medals</label>`;
   case'tournament':return tsel(o.no||allTours().at(-1)?.no);
   case'tourhist':return`<div><label>Show</label><select id="ro-n"><option value="5">Last 5</option><option value="10" ${o.n==10?'selected':''}>Last 10</option><option value="all" ${o.n==='all'?'selected':''}>All</option></select></div>`;
   case'period':return`<div><label>From</label><input type="date" id="ro-from" value="${o.from}"></div><div><label>To</label><input type="date" id="ro-to" value="${o.to}"></div>`;
@@ -1394,7 +1414,7 @@ function repOptsHtml(type,o){
   case'statement':return psel(o.id)+`<div><label>Type</label><select id="ro-type"><option>Tea</option><option ${o.type==='Food'?'selected':''}>Food</option></select></div>`;
   default:return''}}
 function readOpts(){const o={...curRep.o};const g=id=>$(id);
- if(g('ro-date'))o.date=g('ro-date').value;if(g('ro-sort'))o.sort=g('ro-sort').value;if(g('ro-summary'))o.summary=g('ro-summary').checked;if(g('ro-ref'))o.ref=g('ro-ref').value.trim()||undefined;if(g('ro-items'))o.items=g('ro-items').checked;if(g('ro-cur'))o.cur=g('ro-cur').checked;if(g('ro-medals'))o.medals=g('ro-medals').checked;if(g('ro-no'))o.no=+g('ro-no').value;if(g('ro-n'))o.n=g('ro-n').value==='all'?'all':+g('ro-n').value;if(g('ro-from'))o.from=g('ro-from').value;if(g('ro-to'))o.to=g('ro-to').value;if(g('ro-id'))o.id=g('ro-id').value;if(g('ro-type'))o.type=g('ro-type').value;if(g('ro-per'))o.per=g('ro-per').value;if(g('ro-ap'))o.ap=g('ro-ap').value;if(g('ro-a'))o.a=g('ro-a').value;if(g('ro-b'))o.b=g('ro-b').value;return o}
+ if(g('ro-date'))o.date=g('ro-date').value;if(g('ro-sort'))o.sort=g('ro-sort').value;if(g('ro-summary'))o.summary=g('ro-summary').checked;if(g('ro-ref'))o.ref=g('ro-ref').value.trim()||undefined;if(g('ro-items'))o.items=g('ro-items').checked;if(g('ro-cur'))o.cur=g('ro-cur').checked;if(g('ro-medals'))o.medals=g('ro-medals').checked;if(g('ro-target'))o.target=g('ro-target').checked;if(g('ro-no'))o.no=+g('ro-no').value;if(g('ro-n'))o.n=g('ro-n').value==='all'?'all':+g('ro-n').value;if(g('ro-from'))o.from=g('ro-from').value;if(g('ro-to'))o.to=g('ro-to').value;if(g('ro-id'))o.id=g('ro-id').value;if(g('ro-type'))o.type=g('ro-type').value;if(g('ro-per'))o.per=g('ro-per').value;if(g('ro-ap'))o.ap=g('ro-ap').value;if(g('ro-a'))o.a=g('ro-a').value;if(g('ro-b'))o.b=g('ro-b').value;return o}
 function periodQuick(k){const d=new Date(),y=d.getFullYear(),m=d.getMonth();let f,t;if(k==='tm'){f=ymd(new Date(y,m,1));t=today()}if(k==='lm'){f=ymd(new Date(y,m-1,1));t=ymd(new Date(y,m,0))}if(k==='ty'){f=y+'-01-01';t=today()}if(k==='ly'){f=(y-1)+'-01-01';t=(y-1)+'-12-31'}openReport('period',{from:f,to:t})}
 
 /* sharing */
@@ -1420,21 +1440,22 @@ function blocksCanvas(bl){
     y=H+26;continue}
    if(b.k==='gap'){y+=18;continue}
    if(b.k==='chart'){if(draw){const c=document.createElement('canvas');c.width=W-2*P;c.height=Math.round((W-2*P)*.52);b.draw(c);x.save();rr(x,P,y,c.width,c.height,16);x.clip();x.drawImage(c,P,y);x.restore()}y+=Math.round((W-2*P)*.52)+24;continue}
-   if(b.k==='sec'){y+=14;if(draw){const c=SEC_COLORS[sec%SEC_COLORS.length];x.font=`800 28px ${FONT}`;const tw=x.measureText(b.t).width;x.fillStyle=c+'33';rr(x,P,y,tw+40,50,25);x.fill();x.fillStyle=c;x.fillRect(P,y+12,6,26);x.fillText(b.t,P+22,y+35)}sec++;y+=66;continue}
-   if(b.k==='line'){const ls=wrapLines(x,b.t,W-2*P,28);ls.forEach(l=>{if(draw)richText(x,l,P,y+30,28,'#eef2f8','#f7dfa0');y+=42});y+=4;continue}
+   if(b.k==='sec'){y+=14;if(draw){const c=SEC_COLORS[sec%SEC_COLORS.length];x.font=`800 32px ${FONT}`;const tw=x.measureText(b.t).width;x.fillStyle=c+'33';rr(x,P,y,tw+44,56,28);x.fill();x.fillStyle=c;x.fillRect(P,y+13,6,30);x.fillText(b.t,P+24,y+39)}sec++;y+=74;continue}
+   if(b.k==='line'){const ls=wrapLines(x,b.t,W-2*P,32);ls.forEach(l=>{if(draw)richText(x,l,P,y+34,32,'#eef2f8','#f7dfa0');y+=48});y+=4;continue}
    if(b.k==='table'){
-    const rows=[b.head,...b.rows].map(r=>r.map(v=>String(v??''))),n=b.head.length,rowH=58,dot=b.name>=0?34:0;
-    x.font=`700 26px ${FONT}`;const w=b.head.map((_,i)=>Math.max(...rows.map(r=>x.measureText(r[i]||'').width))+(i===b.name?dot:0)+34);
+    const rows=[b.head,...b.rows].map(r=>r.map(v=>String(v??''))),n=b.head.length,rowH=84,dot=0,isIc=c=>/^\p{Extended_Pictographic}/u.test(c)&&[...c].length<=3;
+    x.font=`700 38px ${FONT}`;const w=b.head.map((_,i)=>Math.max(...rows.map(r=>isIc(r[i]||'')?56:x.measureText(r[i]||'').width))+(i===b.name?dot:0)+40);
     const tot=w.reduce((a,c)=>a+c,0),sc=(W-2*P)/tot,cw=w.map(v=>v*sc);
     if(draw){x.save();rr(x,P,y,W-2*P,rowH*rows.length,16);x.clip();
      rows.forEach((r,ri)=>{const ry=y+ri*rowH,mk=ri?b.mark[ri-1]:'';
       if(ri===0){const g=x.createLinearGradient(P,0,W-P,0);g.addColorStop(0,'#e1bd64');g.addColorStop(1,'#f7dfa0');x.fillStyle=g}
-      else x.fillStyle=mk==='gold'?'#3a3418':mk==='red'?'#3e1d2b':(ri%2?'#10305a':'#0b2445');
+      else x.fillStyle=mk==='gold'?'#2f3a52':(ri%2?'#10305a':'#0b2445');
       x.fillRect(P,ry,W-2*P,rowH);
-      if(ri&&mk){x.fillStyle=mk==='gold'?'#f2c96d':'#ff7b88';x.fillRect(P,ry,8,rowH)}
-      let cx=P;r.forEach((c,ci)=>{const right=b.align[ci]==='r';x.font=`${ri===0?'800':ci===b.name?'800':'600'} ${ri===0?22:26}px ${FONT}`;
-       x.fillStyle=ri===0?'#14284a':ci===b.name?'#ffffff':(mk==='gold'&&ci===n-1?'#f7dfa0':mk==='red'&&ci===n-1?'#ffb3bd':'#dfe8f5');
-       let tx=cx+16;if(ri&&ci===b.name&&b.ids[ri-1]){x.fillStyle=colorOf(b.ids[ri-1]);x.beginPath();x.arc(cx+28,ry+rowH/2,10,0,7);x.fill();tx=cx+16+dot;x.fillStyle='#ffffff'}
+      if(ri&&mk==='gold'){x.fillStyle='#f2c96d';x.fillRect(P,ry,8,rowH)}
+      let cx=P;r.forEach((c,ci)=>{const right=b.align[ci]==='r';x.font=`${ri===0?'800':ci===b.name?'800':'600'} ${ri===0?28:38}px ${FONT}`;
+       x.fillStyle=ri===0?'#14284a':ci===b.name?'#ffffff':(mk==='gold'&&ci===n-1?'#f7dfa0':mk==='red'&&ci===n-1?'#ff9aa6':'#eef3fa');
+       if(ri&&isIc(c)){const mx=cx+cw[ci]/2,my=ry+rowH/2;if(c==='🥚'){x.save();x.fillStyle='#ffffff';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=6;x.beginPath();x.moveTo(mx,my-24);x.bezierCurveTo(mx+15,my-24,mx+20,my+2,mx+19,my+9);x.bezierCurveTo(mx+17,my+22,mx+8,my+25,mx,my+25);x.bezierCurveTo(mx-8,my+25,mx-17,my+22,mx-19,my+9);x.bezierCurveTo(mx-20,my+2,mx-15,my-24,mx,my-24);x.fill();x.shadowBlur=0;x.fillStyle='rgba(180,190,205,.45)';x.beginPath();x.ellipse(mx+7,my+10,7,11,-.4,0,7);x.fill();x.restore()}else{x.save();x.font=`46px ${FONT}`;x.textAlign='center';x.fillText(c,mx,my+16);x.restore()}cx+=cw[ci];return}
+       let tx=cx+16;
        if(right){const tw=x.measureText(c).width;x.fillText(c,cx+cw[ci]-16-tw,ry+rowH/2+9)}else x.fillText(c,tx,ry+rowH/2+9);cx+=cw[ci]});
      });x.restore()}
     y+=rowH*rows.length+22;continue}
@@ -1458,7 +1479,7 @@ function canvasPdf(cv){
  const xref=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${xref}\n%%EOF`;
  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}
 let _out=null;
-async function makeOut(kind,blocks,name){
+async function makeOut(kind,blocks,name){if(!blocks&&curRep&&!await shareChecks(curRep.type,curRep.o))return;
  blocks=blocks||RN[curRep.type](curRep.o);name=name||('ludo-'+curRep.type+'-'+today());
  toast(kind==='pdf'?'📄 PDF തയ്യാറാക്കുന്നു…':'🖼 Image തയ്യാറാക്കുന്നു…');
  await new Promise(r=>setTimeout(r,30));
@@ -1583,7 +1604,7 @@ function touchAdmin(){const now=Date.now();if(now-_lastTouch<5000)return;_lastTo
 function openSession(role){sessionStorage.setItem(ADM_SESSION,Date.now()+(db.admin.autoLock||15)*60000);sessionStorage.setItem(ADM_ROLE,role||'admin')}
 function applyMode(){const b=document.body;PERMS.forEach(([k])=>b.classList.toggle('deny-'+k,!can(k)));
  const l=$('lockBtn');if(!l)return;l.style.display='';const u=curUser();l.innerHTML=(u?av(u):'👤')+(isAdmin()?'<i class="shd">🛡️</i>':'');l.classList.toggle('on',isAdmin());l.title=u?pName(u):'Login'}
-function guard(k){if(can(k)){if(isAdmin())touchAdmin();return true}
+function guard(k){if(SYNC.denied){showDenied();return false}if(can(k)){if(isAdmin())touchAdmin();return true}
  if(isBlocked())uiAlert('⛔ ഈ ഫോൺ admin block ചെയ്തിരിക്കുന്നു. കാണാൻ മാത്രം പറ്റും.');else if(!curUser())showLogin();else uiAlert('🔒 ഇതിന് നിങ്ങൾക്ക് അനുമതി ഇല്ല. Admin-നോട് ചോദിക്കുക.');return false}
 function requireAdmin(full){if(isAdmin()&&(!full||isFullAdmin())){touchAdmin();return true}if(isAdmin()){uiAlert('ഇത് main admin-ന് മാത്രം.');return false}askUnlock();return false}
 function catOf(a){a=String(a);if(/delete|Undo|Clear|🗑|bin|↶/i.test(a))return'delete';if(/Tea|Food|payment|UPI|💳|☕|🍛|＋|✔ /.test(a))return'money';if(/Game|Day total|Tournament|🎲|📋|🧮|🏁|▶|Adjust/.test(a))return'game';if(/📢/.test(a))return'notice';if(/Login|Logout|PIN|🔓|🔒/.test(a))return'login';return'admin'}
@@ -1597,7 +1618,7 @@ function showLogin(){const ps=db.players.slice().sort((a,b)=>(b.active?1:0)-(a.a
 function viewOnly(){sessionStorage.setItem('ludoViewer','1');closeModal();renderAll();toast('👀 കാണാൻ മാത്രം · മുകളിലെ 👤 വഴി login ചെയ്യാം')}
 function pinPad(id,title,sub,btn,act){return`<div data-login style="text-align:center">${av(id,'big')}<h2 style="margin:6px 0">${esc(title)}</h2><p class="small">${sub}</p><input type="password" id="pin1" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" class="pinbox" placeholder="••••" onkeydown="if(event.key==='Enter')${act}"><div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'].map(k=>`<button onclick="padKey('${k}',()=>${act.replace(/"/g,'&quot;')})">${k}</button>`).join('')}</div><div class="actions" style="justify-content:center"><button class="btn sec sm" onclick="showLogin()">← തിരികെ</button></div></div>`}
 function padKey(k,go){const el=$('pin1');if(!el)return;if(k==='⌫')el.value=el.value.slice(0,-1);else if(k==='✔')go();else if(el.value.length<6)el.value+=k}
-function pickLogin(id){const p=db.players.find(x=>x.id===id);if(!p)return;
+function pickLogin(id){const p=db.players.find(x=>x.id===id);if(!p)return;if(SYNC.denied)return showDenied();if(cloudWanted()&&SYNC.meta!=='exists')return uiAlert('☁️ Cloud-മായി ബന്ധിക്കുന്നു… കുറച്ച് കഴിഞ്ഞ് ശ്രമിക്കുക.');
  if(!p.pinHash){openSheet(pinPad(id,pName(id)+' · പുതിയ PIN','4 മുതൽ 6 അക്കം വരെയുള്ള ഒരു PIN തിരഞ്ഞെടുക്കുക. ആരോടും പറയരുത്.','',`newPin('${id}')`));setTimeout(()=>$('pin1')&&$('pin1').focus(),80);return}
  openSheet(pinPad(id,pName(id),'നിങ്ങളുടെ PIN നൽകുക. മറന്നെങ്കിൽ admin-നോട് reset ചെയ്യാൻ പറയുക.','',`doLogin('${id}')`));setTimeout(()=>$('pin1')&&$('pin1').focus(),80)}
 let _newPin=null;
@@ -1615,7 +1636,7 @@ function logout(){const u=curUser();if(u)addLog('🔒 Logout',pName(u));LS.del(U
 function setMe(v){if(v){LS.set(USER_KEY,v);db.ui.me=v}else{LS.del(USER_KEY);db.ui.me=''}persistLocal();renderAll()}
 function userMenu(){const u=curUser(),p=u&&db.players.find(x=>x.id===u),r=u?ROLES[roleOf(u)]:null;
  openSheet(`<div style="text-align:center">${u?av(u,'big'):'<div style="font-size:40px">👀</div>'}<h2 style="margin:6px 0">${u?esc(pName(u)):'കാണാൻ മാത്രം'}</h2><p class="small">${u?r.ic+' '+r.name:'Login ചെയ്തിട്ടില്ല'}${isAdmin()?' · 🛡️ '+(isFullAdmin()?'Admin':'Co-admin')+' mode':''}${isBlocked()?' · ⛔ blocked':''}</p></div>
- <div class="actions" style="justify-content:center;flex-direction:column">${u?`<button class="btn sec" onclick="changeMyPin()">🔑 എന്റെ PIN മാറ്റുക</button>`:''}<button class="btn sec" onclick="logout()">🔄 ${u?'മറ്റൊരാളായി കയറുക / Logout':'Login'}</button>${isAdmin()?`<button class="btn sec" onclick="closeModal();lockNow()">🔒 Admin lock</button>`:`<button class="btn sec" onclick="askUnlock()">🛡️ Admin login</button>`}<button class="btn sec" onclick="closeModal()">✕ അടയ്ക്കുക</button></div>`)}
+ <div class="actions" style="justify-content:center;flex-direction:column">${u?`<button class="btn sec" onclick="closeModal();pickPhoto('${u}')">📷 എന്റെ ഫോട്ടോ ${p&&p.photo?'മാറ്റുക':'ഇടുക'}</button><button class="btn sec" onclick="changeMyPin()">🔑 എന്റെ PIN മാറ്റുക</button>`:''}<button class="btn sec" onclick="logout()">🔄 ${u?'മറ്റൊരാളായി കയറുക / Logout':'Login'}</button>${isAdmin()?`<button class="btn sec" onclick="closeModal();lockNow()">🔒 Admin lock</button>`:`<button class="btn sec" onclick="askUnlock()">🛡️ Admin login</button>`}<button class="btn sec" onclick="closeModal()">✕ അടയ്ക്കുക</button></div>`)}
 async function changeMyPin(){const u=curUser();if(!u)return;const p=db.players.find(x=>x.id===u);
  const old=await uiPrompt('ഇപ്പോഴത്തെ PIN','','password');if(old===null)return;if(hashPw(old,p.pinSalt)!==p.pinHash)return uiAlert('തെറ്റായ PIN');
  const a=await uiPrompt('പുതിയ PIN (4–6 അക്കം)','','password');if(a===null)return;if(!/^\d{4,6}$/.test(a))return uiAlert('PIN 4 മുതൽ 6 അക്കം വേണം');
@@ -1671,8 +1692,8 @@ function clearOv(id){if(!requireAdmin(true))return;const p=db.players.find(x=>x.
 /* ---------- devices ---------- */
 function deviceType(){const ua=navigator.userAgent;return isIOS?'iPhone':/Android/i.test(ua)?'Android':/Windows|Macintosh|Linux/.test(ua)?'Computer':'Other'}
 function heartbeat(force){const d=devId(),last=+LS.get('ludoDevAt')||0;if(!force&&Date.now()-last<10*60000)return;LS.set('ludoDevAt',String(Date.now()));
- const data={id:d,user:curUser()||'',type:deviceType(),app:isStandalone()?'app':'browser',ver:APP_VERSION,last:new Date().toISOString()};
- if(SYNC.on&&SYNC.meta==='exists')window.CloudBackend.commit([{type:'set',col:'ludo_dev',id:d,data,merge:true}]).catch(()=>{});else DEVICES=[data]}
+ const data={id:d,user:curUser()||'',uid:myUid()||'',claim:LS.get('ludoClaim')||'',type:deviceType(),app:isStandalone()?'app':'browser',ver:APP_VERSION,last:new Date().toISOString()};
+ if(SYNC.on)window.CloudBackend.commit([{type:'set',col:'ludo_dev',id:d,data,merge:true}]).catch(()=>{});else DEVICES=[data]}
 async function toggleBlock(id){if(!requireAdmin())return;db.blocked=db.blocked||{};if(id===devId()&&!db.blocked[id])return uiAlert('ഈ ഫോൺ തന്നെ block ചെയ്യാൻ പറ്റില്ല.');const on=!db.blocked[id];if(on&&!await uiAsk('ഈ ഫോൺ block ചെയ്യണോ? അവിടെ കാണാൻ മാത്രം പറ്റും.'))return;if(on)db.blocked[id]=true;else delete db.blocked[id];addLog(on?'⛔ Device blocked':'✅ Device unblocked',id.slice(-6));save()}
 async function removeDevice(id){if(!requireAdmin())return;if(!await uiAsk('ഈ ഫോൺ ലിസ്റ്റിൽ നിന്ന് നീക്കണോ? (അടുത്ത തവണ തുറന്നാൽ വീണ്ടും വരും)'))return;if(SYNC.on)window.CloudBackend.commit([{type:'del',col:'ludo_dev',id}]).catch(()=>{});DEVICES=DEVICES.filter(d=>d.id!==id);addLog('🗑 Device removed',id.slice(-6));save()}
 function ago(iso){if(!iso)return'—';const m=Math.round((Date.now()-new Date(iso))/60000);return m<2?'ഇപ്പോൾ':m<60?m+' മിനിറ്റ് മുമ്പ്':m<1440?Math.round(m/60)+' മണിക്കൂർ മുമ്പ്':Math.round(m/1440)+' ദിവസം മുമ്പ്'}
@@ -1765,15 +1786,16 @@ function renderAdmin(){
  ${recovered?'<div class="notice">Recovery code ഉപയോഗിച്ചാണ് കയറിയത്. താഴെ പുതിയ പാസ്‌വേഡ് സെറ്റ് ചെയ്യുക.</div>':''}
  <div class="grid">
   <div class="mini"><small>🎲 ഇന്നത്തെ എൻട്രികൾ</small><b>${td.length}</b><i>${esc(who||'—')}</i></div>
-  <div class="mini"><small>📱 ഫോണുകൾ</small><b>${devs.length}</b><i>${old?`<span class="bad">${old} പഴയ version</span>`:'എല്ലാം പുതിയത്'}</i></div>
+  <div class="mini"><small>📱 ഫോണുകൾ</small><b>${devs.length}</b><i>${pendingDevs().length?`<span class="bad">⏳ ${pendingDevs().length} അനുമതി ചോദിക്കുന്നു</span>`:old?`<span class="bad">${old} പഴയ version</span>`:'എല്ലാം പുതിയത്'}</i></div>
   <div class="mini"><small>💰 ആകെ ബാക്കി</small><b>₹${fmt(due)}</b><i>Tea + Food</i></div>
   <div class="mini"><small>📦 Backup / 🗑 Bin</small><b>${bk?dmy(bk):'—'}</b><i>${bin.length} bin-ൽ</i></div>
  </div>
  <h3>👥 ആളുകളും റോളുകളും</h3>
  ${db.players.map(p=>`<div class="entry"><div class="row"><b>${av(p.id)} ${esc(p.name)}</b><span class="small">${p.pinHash?'🔑 PIN ✓':'<span class="bad">PIN ഇല്ല</span>'}</span></div><div class="actions" style="margin-top:6px"><select onchange="setRole('${p.id}',this.value)" ${full?'':'disabled'} style="width:auto">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}" ${roleOf(p.id)===k?'selected':''}>${r.ic} ${r.name}</option>`).join('')}</select>${full?`<button class="btn sec sm" onclick="editTicks('${p.id}')">✏️ ticks${p.ov&&Object.keys(p.ov).length?' ★':''}</button>${p.pinHash?`<button class="btn sec sm" onclick="resetPin('${p.id}')">🔄 PIN reset</button>`:''}`:''}</div></div>`).join('')}
  <p class="small">റോൾ: 🛡️ Admin/Co-admin = എല്ലാം · 🎲 Scorer = കളി · 💰 Treasurer = കളി + Tea/Food · 👤 Player = കളി, Tea, അറിയിപ്പ് · 👀 കാണാൻ മാത്രം. ✏️ ticks വഴി ഒരാൾക്ക് മാത്രം മാറ്റം വരുത്താം.</p>
+ ${securityHtml(full)}
  <h3>📱 ഫോണുകൾ</h3>
- ${devs.length?devs.map(d=>`<div class="entry"><div class="row"><b>${d.type==='iPhone'?'🍏':d.type==='Android'?'🤖':'💻'} ${d.user?esc(pName(d.user)):'(login ഇല്ല)'}${d.id===devId()?' <span class="tag lead">ഈ ഫോൺ</span>':''}${db.blocked&&db.blocked[d.id]?' <span class="tag dz">⛔ blocked</span>':''}</b><span class="small">${ago(d.last)}</span></div><div class="small">${esc(d.type)} · ${d.app==='app'?'📲 app':'🌐 browser'} · v${esc(d.ver||'?')}${d.ver!==APP_VERSION?' <b class="bad">പഴയത്</b>':''} · #${esc(String(d.id).slice(-6))}</div><div class="actions" style="margin-top:6px"><button class="btn sec sm" onclick="toggleBlock('${d.id}')">${db.blocked&&db.blocked[d.id]?'✅ Unblock':'⛔ Block'}</button><button class="btn sec sm" onclick="removeDevice('${d.id}')">🗑</button></div></div>`).join(''):'<div class="small">Cloud connect ആയാൽ ഫോണുകൾ ഇവിടെ കാണാം.</div>'}
+ ${devs.length?devs.map(d=>`<div class="entry"><div class="row"><b>${d.type==='iPhone'?'🍏':d.type==='Android'?'🤖':'💻'} ${d.user?esc(pName(d.user)):'(login ഇല്ല)'}${d.id===devId()?' <span class="tag lead">ഈ ഫോൺ</span>':''}${db.blocked&&db.blocked[d.id]?' <span class="tag dz">⛔ blocked</span>':''} ${devApproveHtml(d)}${!d.user&&d.claim?` <span class="small">(${esc(pName(d.claim))} എന്ന് പറയുന്നു)</span>`:''}</b><span class="small">${ago(d.last)}</span></div><div class="small">${esc(d.type)} · ${d.app==='app'?'📲 app':'🌐 browser'} · v${esc(d.ver||'?')}${d.ver!==APP_VERSION?' <b class="bad">പഴയത്</b>':''} · #${esc(String(d.id).slice(-6))}</div><div class="actions" style="margin-top:6px">${devApproveBtn(d)}<button class="btn sec sm" onclick="toggleBlock('${d.id}')">${db.blocked&&db.blocked[d.id]?'✅ Unblock':'⛔ Block'}</button><button class="btn sec sm" onclick="removeDevice('${d.id}')">🗑</button></div></div>`).join(''):'<div class="small">Cloud connect ആയാൽ ഫോണുകൾ ഇവിടെ കാണാം.</div>'}
  <h3>📜 Activity</h3>${logSummary()}
  <details><summary>📜 Activity log (${(db.log||[]).length})</summary>${logFilters()}${full?'<div class="actions"><button class="btn danger sm" onclick="clearLog()">Log ക്ലിയർ ചെയ്യുക</button></div>':''}</details>
  <details><summary>🗑 Recycle bin (${bin.length})</summary>${bin.length?bin.map(b=>`<div class="entry"><div class="small" style="color:var(--txt)">${esc(binLabel(b))}</div><div class="small">${b.by?esc(pName(b.by)):'—'} · ${ago(b.at)}${b.reason?' · “'+esc(b.reason)+'”':''}</div><div class="actions" style="margin-top:6px"><button class="btn sm" onclick="restoreBin('${b.id}')">♻️ തിരികെ</button><button class="btn sec sm" onclick="purgeBin('${b.id}')">✕</button></div></div>`).join(''):'<div class="small">ഒന്നും ഇല്ല.</div>'}<p class="small">Delete ചെയ്തവയും തിരുത്തുന്നതിന് മുമ്പുള്ളവയും 30 ദിവസം ഇവിടെ.</p></details>
@@ -1787,7 +1809,7 @@ function renderAdmin(){
 
 
 /* ---------- cloud sync (Firebase via window.CloudBackend) ---------- */
-const META_KEYS=['players','settings','tournament','baselines','archives','opening','openingNote','rules','admin','feats','recs','blocked','bin'];
+const META_KEYS=['players','settings','tournament','baselines','archives','opening','openingNote','rules','admin','feats','recs','blocked','bin','ok','scorer'];
 /* cloud layout: ludo/meta (fields) · ludo_t/{tournament} {e:{id:entry}} · ludo_acc/{YYYY-MM} {a:{id:tx}} · ludo_log/{YYYY-MM} {l:{id:log}} · ludo_backup/{date} */
 const MAPS={entries:{col:'ludo_t',f:'e',doc:x=>String(x.t)},accounts:{col:'ludo_acc',f:'a',doc:x=>String(x.date||'').slice(0,7)||'none'},log:{col:'ludo_log',f:'l',doc:x=>String(x.t||'').slice(0,7)||'none'},notices:{col:'ludo_notice',f:'n',doc:x=>String(x.date||'').slice(0,7)||'none'}};
 const SYNC={on:false,started:false,meta:'unknown',buf:{},last:{meta:{},entries:{},accounts:{},log:{},notices:{}},status:'local',msg:'',at:null,pending:false};
@@ -1809,30 +1831,30 @@ function cloudOps(full){
  return ops}
 function cloudPush(){
  if(!SYNC.on||SYNC.meta!=='exists')return;
- const ops=cloudOps(false);snapLocal();if(!ops.length)return;
+ const ops=cloudOps(false);snapLocal();if(!ops.length)return;const _n=ops.filter(o=>o.col!=='ludo_log').length||1;SYNC.waiting=(SYNC.waiting||0)+_n;renderPendBar();
  SYNC.pending=true;setSync(navigator.onLine?'saving':'offline');
- window.CloudBackend.commit(ops).then(()=>{SYNC.pending=false;SYNC.at=new Date();setSync('synced');dailyCloudBackup()}).catch(e=>{
+ window.CloudBackend.commit(ops).then(()=>{SYNC.waiting=Math.max(0,(SYNC.waiting||0)-_n);renderPendBar();SYNC.pending=false;SYNC.at=new Date();setSync('synced');dailyCloudBackup()}).catch(e=>{
   SYNC.pending=false;// meta doc missing or rejected: try a full rewrite once
-  window.CloudBackend.commit(cloudOps(true)).then(()=>{SYNC.at=new Date();setSync('synced')}).catch(e2=>setSync('error',(e2&&e2.message)||(e&&e.message)))})}
+  window.CloudBackend.commit(cloudOps(true)).then(()=>{SYNC.waiting=Math.max(0,(SYNC.waiting||0)-_n);renderPendBar();SYNC.at=new Date();setSync('synced')}).catch(e2=>setSync('error',(e2&&e2.message)||(e&&e.message)))})}
 function applyMeta(data){META_KEYS.forEach(k=>{if(data[k]!==undefined&&data[k]!==null)db[k]=data[k]});if(!db.admin.perms)db.admin.perms={};SYNC.last.meta=metaJ(db)}
 function applyCol(name,docs){const M=MAPS[name];let arr=[];docs.forEach(d=>{const m=d[M.f]||{};for(const id in m)if(m[id])arr.push(m[id])});
  if(name==='log'||name==='notices'){arr.sort((a,b)=>String(b.t).localeCompare(String(a.t)));if(name==='log')arr=arr.slice(0,400)}else if(name==='entries')arr.sort((a,b)=>(a.created||0)-(b.created||0));
  db[name]=arr;SYNC.last[name]=mapJ(name,arr)}
 function startCloud(){
  if(SYNC.started||!window.CloudBackend)return;SYNC.started=true;SYNC.on=true;setSync('connecting');snapLocal();
- window.CloudBackend.start({
+ window.CloudBackend.start(SYNC.h={
   onMeta(data,fromCache){
    if(!data){if(fromCache||SYNC.meta!=='unknown')return;
     SYNC.meta='seeding';addLog('☁️ Cloud setup','ഈ ഫോണിലെ ഡാറ്റ cloud-ലേക്ക് കയറ്റി');const ops=cloudOps(true);snapLocal();
     window.CloudBackend.commit(ops).then(()=>{SYNC.meta='exists';SYNC.at=new Date();setSync('synced');toast('☁️ Cloud ready');dailyCloudBackup()}).catch(e=>{SYNC.meta='unknown';setSync('error',e&&e.message)});return}
-   const first=SYNC.meta!=='exists';SYNC.meta='exists';applyMeta(data);
+   SYNC.denied=false;const first=SYNC.meta!=='exists';SYNC.meta='exists';applyMeta(data);
    if(first){for(const k in SYNC.buf)applyCol(k,SYNC.buf[k]);SYNC.buf={};setTimeout(dailyCloudBackup,4000);setTimeout(()=>{maybeLogin();heartbeat(true)},800)}
    persistLocal();remoteChanged()},
   onCol(name,docs,fromCache,pending){
-   if(name==='devices'){DEVICES=docs;if(curPage==='settings'&&!hasUnsaved())renderAdmin();return}
+   if(name==='devices'){DEVICES=docs;notifyPending();if(curPage==='settings'&&!hasUnsaved())renderAdmin();return}
    if(SYNC.meta!=='exists'){SYNC.buf[name]=docs;return}
    applyCol(name,docs);persistLocal();if(!fromCache&&!pending&&!SYNC.pending){SYNC.at=new Date();setSync('synced')}remoteChanged()},
-  onStatus(s,msg){setSync(s,msg)}})}
+  onStatus(s,msg){if(s==='denied'){setSync('denied');onDenied();return}setSync(s,msg)}})}
 /* daily cloud backups (gzip, last 7 kept) */
 async function gz(str){if(!window.CompressionStream)return null;const cs=new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));const buf=new Uint8Array(await new Response(cs).arrayBuffer());let s='';for(let i=0;i<buf.length;i+=0x8000)s+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));return btoa(s)}
 async function gunz(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));return await new Response(ds).text()}
@@ -1859,9 +1881,9 @@ function remoteChanged(){_cache={};clearTimeout(_rt);_rt=setTimeout(()=>{if(hasU
 function applyDeferred(){_deferred=false;$('syncBar').classList.remove('show');_cache={};renderAll()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(_deferred&&!hasUnsaved())applyDeferred()},300));
 function setSync(s,msg){SYNC.status=s;SYNC.msg=msg||'';const el=$('syncDot');if(!el)return;
- const m={local:['⚪','ഈ ഫോണിൽ മാത്രം'],connecting:['🟡','Connecting…'],saving:['🟡','Saving…'],offline:['🟠','Offline · പിന്നീട് sync ആകും'],synced:['🟢','Synced'],error:['🔴','Sync error']}[s]||['⚪',s];
+ const m={local:['⚪','ഈ ഫോണിൽ മാത്രം'],connecting:['🟡','Connecting…'],saving:['🟡','Saving…'],offline:['🟠','Offline · പിന്നീട് sync ആകും'],synced:['🟢','Synced'],denied:['🔒','അനുമതി കാത്തിരിക്കുന്നു'],error:['🔴','Sync error']}[s]||['⚪',s];
  el.textContent=m[0];el.title=m[1]+(msg?' · '+msg:'');if(curPage==='settings'&&$('cloudCard'))renderCloud()}
-addEventListener('online',()=>{if(SYNC.on)setSync(SYNC.pending?'saving':'synced')});addEventListener('offline',()=>{if(SYNC.on)setSync('offline')});
+addEventListener('online',()=>{renderPendBar();if(SYNC.on)setSync(SYNC.pending?'saving':'synced')});addEventListener('offline',()=>{renderPendBar();if(SYNC.on)setSync('offline')});
 function renderCloud(){const c=$('cloudCard');if(!c)return;
  const cfg=window.FIREBASE_CONFIG||{},on=SYNC.on;
  const me=db.ui.me||'';
@@ -1885,6 +1907,384 @@ function showInstallBanner(){try{if(localStorage.getItem('ludoInstallHide')==='1
 function hideInstall(){$('installBar').classList.remove('show');try{localStorage.setItem('ludoInstallHide','1')}catch(e){}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
+/* ---------- v7.5: what's new · today's scorer · device approval ---------- */
+const WHATS_NEW=[
+ {v:'7.8.0',items:[
+  '🎯 <b>ലക്ഷ്യങ്ങൾ</b> (Home-ൽ Calendar ഉണ്ടായിരുന്ന സ്ഥലത്ത്): ആര് ആരെ മറികടക്കാൻ എത്ര തുടർജയം വേണം, എത്ര % പിന്നിൽ, ബാക്കി കളിയിൽ എത്ര ജയം വേണം · Tournament-ഉം Career-ഉം',
+  '🔥 ഏറ്റവും അടുത്ത പോരാട്ടം · 🏆 ഒന്നാം സ്ഥാനം എത്ര സുരക്ഷിതം · 🍛 food zone-ൽ നിന്ന് കടക്കാൻ · 🥚 മുട്ട ഒഴിവാക്കാൻ · 📈 ഫോമിൽ മുന്നേറുന്നവർ',
+  '⚔️ <b>VS card</b>: ഏത് രണ്ട് പേരെയും ഫോട്ടോയോടെ മുഖാമുഖം · എത്ര ജയം വേണം · 🎲 Tournament അവസാനിക്കുമ്പോൾ മുന്നിലെത്താനുള്ള സാധ്യത % · 🤝 നേർക്കുനേർ · 🔮 “ഇത്ര ജയിച്ചാൽ?” slider · 🖼 VS poster share',
+  '👆 ഏത് പട്ടികയിലും പേരിൽ tap ചെയ്താൽ ആ ആളുടെ എല്ലാ ലക്ഷ്യങ്ങളും',
+  '📜 Bylaw അനുസരിച്ച്: 20 കളിക്ക് ശേഷം സ്ഥാനം, 30 കളിക്ക് ശേഷം 🏆 ഒന്നാം സമ്മാനം, food zone എല്ലാവർക്കും',
+  '📷 ഇനി ഓരോരുത്തർക്കും സ്വന്തം ഫോട്ടോ ഇടാം (👤 → എന്റെ ഫോട്ടോ) · VS, poster, certificate എല്ലാത്തിലും വരും',
+  '💡 More-ൽ Ludo King tips (Classic mode + നമ്മുടെ നിയമങ്ങൾ, advanced ഉൾപ്പെടെ)']},
+ {v:'7.7.0',items:['⚔️ ലക്ഷ്യങ്ങളിൽ പുതിയ VS card: ഏത് രണ്ട് പേരെയും മുഖാമുഖം വെച്ച് എത്ര ജയം വേണം, Tournament അവസാനിക്കുമ്പോൾ മുന്നിലെത്താനുള്ള സാധ്യത %, നേർക്കുനേർ കണക്ക്, slider കൊണ്ട് “ഇത്ര ജയിച്ചാൽ?”, VS poster share','💡 More-ൽ പുതിയ “Ludo King tips” പേജ്','🎯 Home-ൽ പുതിയ “ലക്ഷ്യങ്ങൾ” പേജ്: ആര് ആരെ മറികടക്കാൻ എത്ര ജയം വേണം, ഏറ്റവും അടുത്ത പോരാട്ടം, food zone, ഫോമിൽ മുന്നേറുന്നവർ · Calendar ഇനി More-ൽ','🎯 ലക്ഷ്യങ്ങൾ: നിലയിലെ ഏത് പേരിലും tap ചെയ്താൽ മുന്നിലുള്ളവരെ മറികടക്കാൻ എത്ര ജയം വേണം, ഇപ്പോഴത്തെ ഫോമിൽ എത്ര കളി, ബാക്കി കളിയിൽ എത്ര ജയം, പിന്നിലുള്ളവരുമായുള്ള അകലം (Tournament + Career)','🎯 Total match result / Standings-ൽ “മുകളിലെത്താൻ” കോളം ചേർക്കാം','⚡ Quick: Add-ൽ “Quick” ON ആക്കിയാൽ തോറ്റയാളുടെ പേരിൽ ഒറ്റ tap മതി, കളി ഉടനെ സേവ് ആകും (5 സെക്കൻഡ് Undo)','⏳ Network ഇല്ലാതെ ചേർത്ത കളി cloud-ൽ എത്തുന്നത് വരെ മുകളിൽ കാണിക്കും; അപ്പോൾ share ചെയ്താൽ മുന്നറിയിപ്പ്','☕ ദിവസ റിപ്പോർട്ട് share ചെയ്യുമ്പോൾ ചായ തുക ചേർത്തില്ലെങ്കിൽ ഓർമ്മിപ്പിക്കും','🔴 അറിയിപ്പ് ബോർഡിൽ പുതിയത് വന്നാൽ Home ബട്ടണിൽ ചുവന്ന അടയാളം']},
+ {v:'7.5.1',items:[
+  '🏛️ Total match result ഇനി ഓരോ കളിക്ക് ശേഷവും പുതുക്കും (05/12 വരെയുള്ളതും ചേർത്ത്)',
+  '🏆 റിപ്പോർട്ടുകളിൽ medals: 🏆 🥈 🥉 🏅 🌟 👍 … അവസാനം 🥚',
+  '🖼 റിപ്പോർട്ടുകൾ നിറമുള്ള table ആയി കാണാം (“കാഴ്ച” / “WhatsApp text”)',
+  '🎲 Add-ൽ ഇന്ന് ആരൊക്കെ എത്ര കളി ചേർത്തു എന്ന് കാണാം; മറ്റൊരാൾ ഇപ്പോൾ ചേർത്ത കളി വീണ്ടും ചേർക്കാൻ നോക്കിയാൽ ചോദിക്കും',
+  '⚡ Add-ൽ പുതിയ “ഇന്ന് ലൈവ്” tab',
+  '🔐 പുതിയ ഫോണിൽ app തുറന്നാൽ admin ഒരു തവണ അനുവദിക്കണം']},
+ {v:'7.4',items:['📥 WhatsApp റിപ്പോർട്ട് പേസ്റ്റ് admin panel-ലേക്ക് മാറ്റി','⚡ ഇന്ന് ലൈവ്: ഇന്നത്തെ കളി, റാങ്ക് മാറ്റം, share']},
+ {v:'7.3',items:['🔑 PIN login','📢 അറിയിപ്പ് ബോർഡ്','🛡️ Admin panel: റോളുകൾ, ഫോണുകൾ, recycle bin, lock']}
+];
+function whatsNewHtml(list){return list.map(w=>`<div class="entry"><b>🆕 v${esc(w.v)}</b><ul style="margin:6px 0 0 18px;padding:0">${w.items.map(i=>`<li style="margin:6px 0">${i}</li>`).join('')}</ul></div>`).join('')}
+function showWhatsNew(all){const list=all?WHATS_NEW:WHATS_NEW.filter(w=>w.v===APP_VERSION);if(!list.length)return;
+ openSheet(`<div class="row"><h2>🎉 ${all?'പുതിയത് എന്ത്':'v'+esc(APP_VERSION)+'-ൽ പുതിയത്'}</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div>${whatsNewHtml(list)}<div class="actions">${!all&&APP_VERSION==='7.8.0'?`<button class="btn block" onclick="closeModal();go('goals')">🎯 ലക്ഷ്യങ്ങൾ തുറന്ന് നോക്കാം</button>`:''}<button class="btn block ${!all&&APP_VERSION==='7.8.0'?'sec':''}" onclick="closeModal()">ശരി 👍</button></div>`);
+ LS.set('ludoSeenVer',APP_VERSION)}
+let _wnTry=0;
+function maybeWhatsNew(){const seen=LS.get('ludoSeenVer');if(seen===APP_VERSION)return;
+ if(!seen&&!curUser()&&!(db.entries||[]).length){LS.set('ludoSeenVer',APP_VERSION);return}
+ if(!WHATS_NEW.some(w=>w.v===APP_VERSION)){LS.set('ludoSeenVer',APP_VERSION);return}
+ if($('modal').classList.contains('open')||$('dlg').classList.contains('open')||needLogin()){if(++_wnTry<40)setTimeout(maybeWhatsNew,3000);return}
+ showWhatsNew(false)}
+
+/* today's entries: who added what (no fixed scorer) */
+function scorerToday(){return null}
+function renderScorer(){const el=$('scorerBar');if(!el)return;if(!can('addGames')){el.innerHTML='';return}
+ const es=db.entries.filter(e=>e.date===today()&&(e.kind==='match'||e.kind==='day')).sort((a,b)=>(a.created||0)-(b.created||0));
+ if(!es.length){el.innerHTML='';return}
+ const cnt={};es.forEach(e=>{const k=e.by||'?';cnt[k]=(cnt[k]||0)+(e.kind==='match'?1:0)});const last=es[es.length-1];
+ el.innerHTML=`<div class="scorer"><span>🎲 ഇന്ന് ചേർത്തത്: ${Object.entries(cnt).map(([k,n])=>`<b>${esc(k==='?'?'—':pName(k))}</b> ${n}`).join(' · ')}<br><small class="muted">അവസാന കളി: ${esc(last.by?pName(last.by):'—')} · ${ago(new Date(last.created||Date.now()).toISOString())}</small></span></div>`}
+async function scorerCheck(e){if(e.kind!=='match'||e.date!==today())return true;const me=curUser();
+ const r=db.entries.filter(x=>x.kind==='match'&&x.date===e.date&&x.by&&x.by!==me&&Date.now()-(x.created||0)<2*60*1000).sort((a,b)=>b.created-a.created)[0];
+ if(!r)return true;const lo=r.players.filter(p=>+p.loss>0).map(p=>pName(p.id)).join(', ')||'—';
+ return await uiAsk(`ℹ️ ${pName(r.by)} ${Date.now()-r.created<60000?'ഇപ്പോൾ':Math.round((Date.now()-r.created)/60000)+' മിനിറ്റ് മുമ്പ്'} ഒരു കളി ചേർത്തു (തോറ്റത്: ${lo}).\n\nനിങ്ങൾ ചേർക്കുന്നത് വേറെ കളിയാണെങ്കിൽ മാത്രം “ശരി” അമർത്തുക.`)}
+/* device approval (cloud security) */
+const RULES_SAFE=`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function ok() { return signedIn() && request.auth.uid in get(/databases/$(database)/documents/ludo/meta).data.get('ok', {}); }
+    match /ludo_dev/{doc} { allow create, update: if signedIn(); allow read, delete: if ok(); }
+    match /ludo/{doc} { allow read, write: if ok(); }
+    match /ludo_t/{doc} { allow read, write: if ok(); }
+    match /ludo_acc/{doc} { allow read, write: if ok(); }
+    match /ludo_log/{doc} { allow read, write: if ok(); }
+    match /ludo_backup/{doc} { allow read, write: if ok(); }
+    match /ludo_notice/{doc} { allow read, write: if ok(); }
+  }
+}`;
+const RULES_OPEN=`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /ludo/{doc} { allow read, write: if request.auth != null; }
+    match /ludo_t/{doc} { allow read, write: if request.auth != null; }
+    match /ludo_acc/{doc} { allow read, write: if request.auth != null; }
+    match /ludo_log/{doc} { allow read, write: if request.auth != null; }
+    match /ludo_backup/{doc} { allow read, write: if request.auth != null; }
+    match /ludo_dev/{doc} { allow read, write: if request.auth != null; }
+    match /ludo_notice/{doc} { allow read, write: if request.auth != null; }
+  }
+}`;
+function myUid(){try{return window.CloudBackend&&window.CloudBackend.uid?window.CloudBackend.uid():null}catch(e){return null}}
+function isOk(uid){return!!(uid&&db.ok&&db.ok[uid])}
+async function approveDev(id){if(!requireAdmin())return;const d=DEVICES.find(x=>x.id===id);if(!d||!d.uid)return uiAlert('ഈ ഫോൺ പഴയ version-ലാണ്. ആദ്യം അതിൽ app update ചെയ്ത് ഒരിക്കൽ തുറക്കണം.');
+ db.ok=db.ok||{};db.ok[d.uid]={dev:d.id,n:d.user||d.claim||'',t:d.type||'',at:new Date().toISOString()};addLog('🔐 ഫോൺ അനുവദിച്ചു',(pName(d.user||d.claim)||'?')+' · '+(d.type||'')+' #'+String(d.id).slice(-6));save();toast('✅ അനുവദിച്ചു')}
+async function revokeDev(id){if(!requireAdmin())return;const d=DEVICES.find(x=>x.id===id);if(!d||!d.uid)return;if(d.uid===myUid())return uiAlert('ഈ ഫോണിന്റെ അനുമതി ഇവിടെ നിന്ന് മാറ്റാൻ പറ്റില്ല.');
+ if(!await uiAsk('ഈ ഫോണിന്റെ അനുമതി മാറ്റണോ? സുരക്ഷിത rules ഇട്ടിട്ടുണ്ടെങ്കിൽ അതിൽ app പിന്നെ sync ആകില്ല.'))return;delete db.ok[d.uid];addLog('🔐 അനുമതി മാറ്റി',(pName(d.user||d.claim)||'?')+' #'+String(d.id).slice(-6));save()}
+async function approveAll(){if(!requireAdmin())return;const p=DEVICES.filter(d=>d.uid&&!isOk(d.uid)&&!(db.blocked&&db.blocked[d.id]));if(!p.length)return toast('എല്ലാം ഇതിനകം അനുവദിച്ചു');
+ if(!await uiAsk(`ലിസ്റ്റിലെ ${p.length} ഫോണുകൾ ഒരുമിച്ച് അനുവദിക്കണോ?\n(എല്ലാം നമ്മുടെ ആളുകളുടേതാണെന്ന് ഉറപ്പാക്കുക)`))return;db.ok=db.ok||{};p.forEach(d=>db.ok[d.uid]={dev:d.id,n:d.user||d.claim||'',t:d.type||'',at:new Date().toISOString()});addLog('🔐 ഫോണുകൾ അനുവദിച്ചു',p.length+' എണ്ണം');save();toast('✅ '+p.length+' ഫോണുകൾ അനുവദിച്ചു')}
+function devApproveHtml(d){if(!SYNC.on)return'';if(!d.uid)return'<span class="tag">⬆️ update വേണം</span>';return isOk(d.uid)?'<span class="tag lead">🔐 അനുവദിച്ചത്</span>':'<span class="tag dz">⏳ അനുമതി ഇല്ല</span>'}
+function devApproveBtn(d){if(!SYNC.on||!d.uid)return'';return isOk(d.uid)?(d.uid===myUid()?'':`<button class="btn sec sm" onclick="revokeDev('${d.id}')">🚫 അനുമതി മാറ്റുക</button>`):`<button class="btn sm" onclick="approveDev('${d.id}')">✅ അനുവദിക്കുക</button>`}
+function pendingDevs(){return DEVICES.filter(d=>d.uid&&!isOk(d.uid)&&!(db.blocked&&db.blocked[d.id]))}
+function securityHtml(full){if(!SYNC.on)return'';const me=myUid(),mine=isOk(me),n=Object.keys(db.ok||{}).length,pend=pendingDevs().length,old=DEVICES.filter(d=>!d.uid).length;
+ return`<h3>🔐 Cloud സുരക്ഷ</h3><div class="entry">
+ <div class="small">അനുവദിച്ചത്: <b>${n}</b> · അനുമതി ഇല്ലാത്തത്: <b class="${pend?'bad':''}">${pend}</b> · update ആകാത്തത്: <b>${old}</b></div>
+ <ol class="small" style="margin:8px 0 0 18px;padding:0">
+  <li>എല്ലാ ഫോണുകളിലും app update ചെയ്ത് ഒരിക്കൽ തുറക്കുക.</li>
+  <li>താഴെ “📱 ഫോണുകൾ”-ൽ ഓരോന്നും (ഈ ഫോൺ ഉൾപ്പെടെ) ✅ അനുവദിക്കുക.</li>
+  <li>“🔐 സുരക്ഷിത rules copy” → Firebase → Firestore → Rules → എല്ലാം മാറ്റി paste → Publish.</li></ol>
+ ${mine?'':'<div class="notice" style="margin-top:8px">⚠️ ഈ ഫോൺ ഇതുവരെ അനുവദിച്ചിട്ടില്ല. Rules മാറ്റുന്നതിന് മുമ്പ് താഴെ ഈ ഫോൺ ✅ അനുവദിക്കുക, അല്ലെങ്കിൽ നിങ്ങൾക്ക് തന്നെ കയറാൻ പറ്റില്ല.</div>'}
+ <div class="actions" style="margin-top:8px">${pend?`<button class="btn sm" onclick="approveAll()">✅ എല്ലാവരെയും അനുവദിക്കുക (${pend})</button>`:''}${full?`<button class="btn sm ${mine?'':'sec'}" ${mine?'':'disabled'} onclick="copyText(RULES_SAFE)">🔐 സുരക്ഷിത rules copy</button><button class="btn sec sm" onclick="copyText(RULES_OPEN)">↩️ പഴയ rules copy</button>`:''}</div>
+ <p class="small">പുതിയ ഫോൺ വന്നാൽ ഇവിടെ “⏳ അനുമതി ഇല്ല” എന്ന് കാണിക്കും. പ്രശ്നമുണ്ടായാൽ “പഴയ rules” Firebase-ൽ paste ചെയ്താൽ എല്ലാം പഴയപടിയാകും.</p></div>`}
+/* denied (this phone not approved yet) */
+let _denShown=false,_denT=null;
+function onDenied(){SYNC.denied=true;heartbeat(true);
+ if(!_denShown){_denShown=true;setTimeout(showDenied,700)}
+ if(!_denT)_denT=setTimeout(()=>{_denT=null;if(SYNC.denied&&window.CloudBackend&&SYNC.h){SYNC.denied=false;setSync('connecting');window.CloudBackend.start(SYNC.h)}},30000)}
+function showDenied(){if(!SYNC.denied)return;const c=LS.get('ludoClaim')||'';
+ openSheet(`<div class="row"><h2>🔐 അനുമതി കാത്തിരിക്കുന്നു</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div><p>ഈ ഫോണിൽ app ആദ്യമായാണ് തുറക്കുന്നത്. Admin (Fasal) ഒരു തവണ അനുവദിച്ചാൽ എല്ലാം കാണാം.</p><label>നിങ്ങൾ ആരാണ്? (admin-ന് തിരിച്ചറിയാൻ)</label><div class="chips">${db.players.map(p=>`<button class="chip ${c===p.id?'on':''}" onclick="setClaim('${p.id}')">${esc(p.name)}</button>`).join('')}</div><p class="small">Admin panel → 📱 ഫോണുകൾ → ✅ അനുവദിക്കുക എന്ന് Fasal-നോട് പറയുക. അനുവദിച്ചാൽ 30 സെക്കൻഡിനുള്ളിൽ തനിയെ ശരിയാകും.</p>`)}
+function setClaim(id){LS.set('ludoClaim',id);heartbeat(true);toast('👍 '+pName(id)+' · admin-ന് കാണിക്കും');showDenied()}
+let _pendSeen=new Set();
+function notifyPending(){if(!curUser()||roleOf(curUser())!=='admin')return;const p=pendingDevs().filter(d=>Date.now()-new Date(d.last)<3*864e5&&!_pendSeen.has(d.id));if(!p.length)return;p.forEach(d=>_pendSeen.add(d.id));
+ toast(`🔐 ${p.length} പുതിയ ഫോൺ അനുമതി ചോദിക്കുന്നു · Settings → Admin panel`)}
+
+/* ---------- v7.8: quick add · unsynced warning · tea reminder · notice dot ---------- */
+/* 1. quick add: one tap on the loser saves */
+function isQuick(){return!!db.ui.quick}
+function setQuick(v){db.ui.quick=!!v;persistLocal();renderAdd();if(v)toast('⚡ Quick: തോറ്റയാളുടെ പേരിൽ tap ചെയ്താൽ ഉടനെ സേവ്')}
+let _qBusy=false;
+async function quickLose(id){if(_qBusy)return;if(!guard('addGames'))return;const S=db.settings;
+ if(mSel.size<S.minPlayers)return uiAlert(`ആദ്യം കളിച്ചവരെ (കുറഞ്ഞത് ${S.minPlayers} പേർ) മുകളിൽ select ചെയ്യുക.`);
+ _qBusy=true;mLose=new Set([id]);mWin=null;renderChips();try{if(navigator.vibrate)navigator.vibrate(35)}catch(e){}
+ try{await saveMatch()}finally{_qBusy=false;mLose.clear();renderChips()}}
+function quickUi(){const q=isQuick(),m=$('m-match');if(!m)return;m.classList.toggle('quick',q);const t=$('quickT');if(t)t.checked=q;
+ const l=$('loseLbl');if(l)l.innerHTML=q?'⚡ <b>തോറ്റയാളെ tap ചെയ്യുക</b> · ഉടനെ സേവ് ആകും':'തോറ്റത് (Loss)';
+ const n=$('quickN');if(n){const k=db.entries.filter(e=>e.date===($('addDate').value||today())&&e.kind==='match').length;n.textContent=`${k} കളി`}}
+
+/* 3. games not yet in the cloud */
+function waitingCount(){return SYNC.on?(SYNC.waiting||0):0}
+let _pbT=null;
+function renderPendBar(){const b=$('pendBar');if(!b)return;const n=waitingCount();clearTimeout(_pbT);
+ if(!n){b.classList.remove('show');return}
+ const show=()=>{if(!waitingCount())return;b.innerHTML=`⏳ <b>${waitingCount()}</b> മാറ്റം ഇനിയും cloud-ൽ എത്തിയിട്ടില്ല · ${navigator.onLine?'അയക്കുന്നു…':'network വന്നാൽ തനിയെ പോകും'}`;b.classList.add('show')};
+ if(!navigator.onLine)show();else _pbT=setTimeout(show,4000)}
+async function syncShareOk(){const n=waitingCount();if(!n)return true;
+ return await uiDialog(`⏳ ${n} മാറ്റം ഇതുവരെ cloud-ൽ എത്തിയിട്ടില്ല.\nമറ്റുള്ളവരുടെ ഫോണിൽ ഈ കണക്ക് ഇപ്പോൾ കാണില്ല.\n\nഎന്നിട്ടും share ചെയ്യണോ?`,{ok:'Share ചെയ്യുക',cancel:'കാത്തിരിക്കാം'})}
+
+/* 4. tea reminder when sharing the day report */
+async function teaShareOk(type,o){if(type!=='daily')return true;const d=(o&&o.date)||today();
+ if(!can('accounts'))return true;if(!db.entries.some(e=>e.date===d&&(e.kind==='match'||e.kind==='day')))return true;
+ if(Object.keys(teaOn(d)).length||LS.get('ludoTeaSkip')===d)return true;
+ const add=await uiDialog(`☕ ${dmy(d)}-ലെ ചായ തുക ഇതുവരെ ചേർത്തിട്ടില്ല.`,{ok:'☕ ഇപ്പോൾ ചേർക്കാം',cancel:'ചായ ഇല്ല · share ചെയ്യുക'});
+ if(add){closeModal();$('addDate').value=d;go('add');setTimeout(()=>{const c=$('teaCard');if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),2000)}},250);return false}
+ LS.set('ludoTeaSkip',d);return true}
+async function shareChecks(type,o){return await teaShareOk(type,o)&&await syncShareOk()}
+
+/* 5. unread notices dot on Home */
+function noticeUnread(){const seen=LS.get('ludoNoticeSeen')||'',u=curUser();return(db.notices||[]).filter(n=>n.by!==u&&String(n.t)>seen).length}
+function markNoticesSeen(){const l=(db.notices||[]).reduce((m,n)=>String(n.t)>m?String(n.t):m,'');if(l)LS.set('ludoNoticeSeen',l);renderNavDot()}
+function renderNavDot(){const b=document.querySelector('#nav button[data-p="home"]');if(!b)return;let d=b.querySelector('.ndot');const n=curPage==='home'?0:noticeUnread();
+ if(!n){if(d)d.remove();return}if(!d){d=document.createElement('i');d.className='ndot';b.appendChild(d)}d.textContent=n>9?'9+':n}
+
+/* ---------- v7.8: 🎯 catch-up targets ---------- */
+const EPS=1e-7;
+function bylawOrder(st){const m=db.settings.minStandings||20;return st.filter(r=>r.play>=m).concat(st.filter(r=>r.play<m))}
+/* bylaw: 20+ games = position; 30+ = first prize; food zone = last two of everyone */
+function medalMap(rows,scope){const S=db.settings,minS=S.minStandings||20,minP=S.minPrize||30,m={};
+ const all=rows.slice().sort((a,b)=>b.winPct-a.winPct||b.play-a.play),rk=all.filter(r=>scope==='career'||r.play>=minS);
+ const lead=scope==='career'?rk[0]:rk.find(r=>r.play>=minP);
+ rk.forEach((r,i)=>{m[r.id]=lead&&r.id===lead.id?'🏆':(rk.length>1&&i===rk.length-1)?'🥚':i===0?'🥇':(['🥈','🥉','🏅','🌟','👍'][i-1]||'👍')});
+ all.forEach(r=>{if(!m[r.id])m[r.id]='⏳'});return m}
+function rankInfo(scope){const k='ri_'+scope;if(_cache[k])return _cache[k];const S=db.settings,minS=S.minStandings||20,minP=S.minPrize||30;
+ const src=scope==='career'?careerRows(true):standings(curT());const mm=medalMap(src,scope);
+ const all=src.map(r=>({...r,win:r.play-r.loss,medal:mm[r.id]})).sort((a,b)=>b.winPct-a.winPct||b.play-a.play);
+ const ranked=all.filter(r=>scope==='career'||r.play>=minS),un=all.filter(r=>!(scope==='career'||r.play>=minS));
+ ranked.forEach((r,i)=>{r.pos=i;r.ranked=true;r.prizeOK=scope==='career'||r.play>=minP});un.forEach(r=>{r.ranked=false;r.need=minS-r.play});
+ const lead=ranked.find(r=>r.prizeOK);return _cache[k]={all,ranked,un,lead,dz:scope==='tour'?all.filter(r=>r.danger):[]}}
+function catchRows(scope){return rankInfo(scope).ranked}
+function lossesToDrop(r,b){const B=b.winPct/100;if(B<=0)return Infinity;return Math.max(1,Math.floor(r.win/B-r.play+EPS)+1)}
+function formGames(r,a,f){const A=a.winPct/100;if(f==null||f<=A)return null;const g=Math.max(1,Math.floor((A*r.play-r.win)/(f-A)+EPS)+1);return g>400?-1:g}
+function myForm(id){try{const f=formData(id,'30');return f.P>=10?f.wp/100:null}catch(e){return null}}
+function catchInfo(id,scope){const RI=rankInfo(scope),rows=RI.ranked,S=db.settings,f=myForm(id);let r=rows.find(x=>x.id===id);
+ if(!r){const u=RI.un.find(x=>x.id===id);if(!u)return null;const ex=[`⏳ സ്ഥാനത്തിന് ${S.minStandings||20} കളി വേണം · ഇനി *${u.need}* കളി`];if(u.danger)ex.push('🍛 ഇപ്പോൾ food zone-ൽ (ഒരു കളി മാത്രമായാലും ബാധകം)');return{r:u,rows,above:[],below:[],extra:ex,f,scope,unranked:true}}
+ const n=rows.length;
+ const above=rows.slice(0,r.pos).reverse().map(a=>{const o={a,gap:a.winPct-r.winPct,wins:winsNeeded(r,a),form:formGames(r,a,f)};
+   if(scope==='tour'&&!db.tournament.closed){const R=Math.max(0,S.maxGames-r.play),A=a.winPct/100,x=Math.floor(A*(r.play+R)-r.win+EPS)+1;o.rem=R;o.need=x<=0?0:x;o.possible=x<=R}return o});
+ const below=rows.slice(r.pos+1).map(b=>({b,gap:r.winPct-b.winPct,losses:lossesToDrop(r,b),theirWins:winsNeeded(b,r)}));
+ const extra=[];
+ if(scope==='tour'){const dz=RI.dz,safe=RI.all.filter(x=>!x.danger).slice(-1)[0];
+  if(dz.some(x=>x.id===id)){if(safe)extra.push(`🍛 Food zone-ൽ നിന്ന് കടക്കാൻ: *${NM(safe.id)}*-നെ മറികടക്കണം · ${winsNeeded(r,safe)} തുടർജയം`)}
+  else if(dz.length){const z=dz[0];const k=lossesToDrop(r,z);extra.push(`🛡️ Food zone: ${k} തുടർച്ചയായ തോൽവി വന്നാൽ *${NM(z.id)}* മുന്നിൽ കയറി നിങ്ങൾ food zone-ൽ`)}
+  if(RI.lead&&RI.lead.id===id){const nx=rows.filter(x=>x.id!==id)[0]||null;if(nx)extra.push(`🏆 ഒന്നാം സ്ഥാനം: ${lossesToDrop(r,nx)} തുടർച്ചയായ തോൽവി വന്നാൽ *${NM(nx.id)}* മുന്നിൽ കയറും`)}
+  if(!r.prizeOK)extra.push(`ℹ️ ഒന്നാം സമ്മാനത്തിന് ${S.minPrize||30} കളി വേണം · ഇനി ${(S.minPrize||30)-r.play} കളി`);
+  if(!db.tournament.closed)extra.push(`🎲 ${S.maxGames}-ലേക്ക്: ${Math.max(0,S.maxGames-r.play)} കളി ബാക്കി`)}
+ else{const nx=Math.ceil((r.play+1)/500)*500;extra.push(`🎲 അടുത്ത നാഴികക്കല്ല്: ${fmt(nx)} കളി · ${nx-r.play} ബാക്കി`);
+  const tp=Math.floor(r.winPct)+1;if(tp<100){const A=tp/100,k=Math.max(1,Math.floor((A*r.play-r.win)/(1-A)+EPS)+1);extra.push(`📈 ${tp}.00%-ലെത്താൻ: ${k} തുടർജയം`)}}
+ return{r,rows,above,below,extra,f,scope}}
+let _ci={id:null,scope:'tour'};
+function openCatch(id,scope){_ci={id,scope:scope||(_ci.scope||'tour')};renderCatch()}
+function renderCatch(){const{id,scope}=_ci,c=catchInfo(id,scope);
+ if(!c)return openSheet(`<div class="row"><h2>🎯 ${esc(pName(id))}</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div><p class="small">${scope==='tour'?'ഈ tournament-ൽ കളിച്ചിട്ടില്ല.':'കണക്ക് ഇല്ല.'}</p><div class="tabs" style="margin-top:8px"><button onclick="openCatch('${id}','tour')">🏁 Tournament</button><button onclick="openCatch('${id}','career')">🏛️ Career</button></div>`);
+ const{r,rows,above,below,extra,f}=c,med=r.medal,pc2=v=>v.toFixed(2);
+ const aboveH=above.length?above.map((x,i)=>`<div class="ct ${i===0?'next':''}"><div class="row"><b>${av(x.a.id)} ${esc(pName(x.a.id))}</b><span class="small">${pc2(x.gap)}% മുന്നിൽ</span></div>
+   <div class="ctn"><span class="big">${x.wins===Infinity?'—':fmt(x.wins)}</span> തുടർജയം വേണം</div>
+   ${x.form===-1?`<div class="small">📊 ഇപ്പോഴത്തെ ഫോമിൽ (${pc2(f*100)}%) വളരെ കാലം എടുക്കും (400+ കളി)</div>`:x.form!=null?`<div class="small">📊 ഇപ്പോഴത്തെ ഫോമിൽ (${pc2(f*100)}%) ഏകദേശം ${fmt(x.form)} കളി കൊണ്ട്</div>`:f!=null?`<div class="small">📊 ഇപ്പോഴത്തെ ഫോമിൽ (${pc2(f*100)}%) എത്തില്ല · ഫോം കൂട്ടണം</div>`:''}
+   ${x.rem!=null?`<div class="small">${x.need===0?'✅ ഇപ്പോൾ തന്നെ ഒപ്പം':x.possible?`🏁 ബാക്കി ${x.rem} കളിയിൽ കുറഞ്ഞത് <b>${x.need}</b> ജയിച്ചാൽ മുന്നിലെത്താം`:`🏁 ബാക്കി ${x.rem} കളിയിൽ ഇത്തവണ സാധ്യമല്ല`}</div>`:''}</div>`).join(''):'<div class="ct next"><b>👑 ഏറ്റവും മുന്നിൽ!</b></div>';
+ const belowH=below.length?below.map(x=>`<div class="ct"><div class="row"><b>${av(x.b.id)} ${esc(pName(x.b.id))}</b><span class="small">${pc2(x.gap)}% പിന്നിൽ</span></div><div class="small">⚠️ നിങ്ങൾക്ക് ${x.losses===Infinity?'—':fmt(x.losses)} തുടർച്ചയായ തോൽവി വന്നാൽ മുന്നിൽ കയറും · അവർക്ക് ${x.theirWins===Infinity?'—':fmt(x.theirWins)} തുടർജയം വേണം</div></div>`).join(''):'<div class="small">ആരും പിന്നിലില്ല.</div>';
+ openSheet(`<div class="row"><h2>🎯 ${esc(pName(id))} · ലക്ഷ്യങ്ങൾ</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div>
+ <div class="tabs" style="margin:8px 0"><button class="${scope==='tour'?'active':''}" onclick="openCatch('${id}','tour')">🏁 ${ord(curT())} Tournament</button><button class="${scope==='career'?'active':''}" onclick="openCatch('${id}','career')">🏛️ Career</button></div>
+ <div class="cthead"><span class="cm">${med}</span><div><b>${c.unranked?'സ്ഥാനമില്ല':'#'+(r.pos+1)+' / '+rows.length}</b><div class="small">${fmt(r.play)} കളി · ${fmt(r.win)} ജയം · ${fmt(r.loss)} തോൽവി</div></div><b class="gold" style="margin-left:auto;font-size:22px">${pc2(r.winPct)}%</b></div>
+ ${extra.map(e=>`<div class="small" style="margin:4px 0">${e.replace(/\*([^*]+)\*/g,'<b>$1</b>')}</div>`).join('')}${c.unranked?'':''}
+ ${c.unranked?'':`<h3>🎯 മുന്നിലുള്ളവരെ മറികടക്കാൻ</h3>${aboveH}
+ <h3>🛡️ പിന്നിലുള്ളവർ</h3>${belowH}`}
+ <p class="small">“തുടർജയം / തോൽവി” = മറ്റുള്ളവർ ആ സമയം കളിക്കാതിരുന്നാൽ. ഓരോ കളിക്ക് ശേഷവും തനിയെ പുതുക്കും.</p>
+ <div class="actions"><button class="btn wa" onclick="shareCatch('txt')">💬 WhatsApp</button><button class="btn img" onclick="shareCatch('img')">🖼 Image</button><button class="btn sec" onclick="closeModal();openReport('player',{id:'${id}'})">📋 Player report</button></div>`)}
+function catchBlocks(id,scope){const c=catchInfo(id,scope);if(!c)return[];const{r,rows,above,below,extra,f}=c;
+ const bl=[Bk.t(`🎯 ${NM(id)} · ലക്ഷ്യങ്ങൾ`,`${scope==='career'?'🏛️ Career':'🏁 '+ord(curT())+' Tournament'} · ${dmy(today())}`),Bk.l(`${r.medal} *${c.unranked?'സ്ഥാനമില്ല':'#'+(r.pos+1)+'/'+rows.length}* · ${fmt(r.play)} കളി · *${r.winPct.toFixed(2)}%*`)];
+ extra.forEach(e=>bl.push(Bk.l(e)));
+ if(above.length){bl.push(Bk.s('🎯 മുന്നിലുള്ളവരെ മറികടക്കാൻ'),Bk.tb(['NAME','GAP%','WINS'].concat(scope==='tour'&&!db.tournament.closed?['NEED']:[]),above.map(x=>[NM(x.a.id),x.gap.toFixed(2),x.wins===Infinity?'—':x.wins].concat(scope==='tour'&&!db.tournament.closed?[x.possible?(x.need+'/'+x.rem):'✗']:[])),{align:'lrrr',ids:above.map(x=>x.a.id),name:0,mark:above.map((x,i)=>i===0?'gold':'')}));
+  bl.push(Bk.l('_WINS = തുടർജയം വേണം'+(scope==='tour'&&!db.tournament.closed?' · NEED = ബാക്കി കളിയിൽ വേണ്ട ജയം':'')+'_'))}
+ if(below.length){bl.push(Bk.s('🛡️ പിന്നിലുള്ളവർ'),Bk.tb(['NAME','GAP%','LOSSES'],below.map(x=>[NM(x.b.id),x.gap.toFixed(2),x.losses===Infinity?'—':x.losses]),{align:'lrr',ids:below.map(x=>x.b.id),name:0}));bl.push(Bk.l('_LOSSES = ഇത്രയും തുടർച്ചയായ തോൽവി വന്നാൽ അവർ മുന്നിൽ കയറും_'))}
+ return bl}
+async function shareCatch(kind){const{id,scope}=_ci,bl=catchBlocks(id,scope);if(kind==='txt')return waShare(withCredit(blocksText(bl)));curRep={type:'catch',o:{}};await makeOut('img',bl,'ludo-target-'+id+'-'+today())}
+function catchChips(type){const scope=type==='career'?'career':'tour',rows=catchRows(scope);if(!rows.length)return'';
+ return`<div class="small" style="margin:8px 0 4px">🎯 ഒരാളുടെ ലക്ഷ്യം കാണാൻ പേരിൽ tap ചെയ്യുക:</div><div class="chips">${rankInfo(scope).all.map((r,i)=>`<span class="chip" onclick="openCatch('${r.id}','${scope}')">${r.medal} ${esc(pName(r.id))}</span>`).join('')}</div>`}
+
+/* ---------- v7.8: 🎯 Goals page ---------- */
+let _gScope='tour';
+function goalsData(scope){const rows=catchRows(scope),n=rows.length;if(!n)return null;
+ const items=rows.map((r,i)=>{const a=rows[i-1],b=rows[i+1],f=myForm(r.id);return{r,i,up:a?{a,w:winsNeeded(r,a),gap:a.winPct-r.winPct}:null,down:b?{b,l:lossesToDrop(r,b),gap:r.winPct-b.winPct}:null,f,trend:f==null?0:(f*100-r.winPct)}});
+ const pairs=items.filter(x=>x.up).sort((x,y)=>x.up.w-y.up.w);const close=pairs[0];
+ const RI0=rankInfo(scope),ld=RI0.lead,lead=items.find(x=>ld&&x.r.id===ld.id)||items[0],last=items[n-1];const hi=[];
+ if(close)hi.push(['🔥','ഏറ്റവും അടുത്ത പോരാട്ടം',`${pName(close.r.id)} → ${pName(close.up.a.id)}`,`${fmt(close.up.w)} തുടർജയം · ${close.up.gap.toFixed(2)}%`]);
+ if(ld){const nx=items.find(x=>x.r.id!==ld.id);if(nx){const l=lossesToDrop(lead.r,nx.r);hi.push(['🏆','ഒന്നാം സ്ഥാനം',pName(ld.id),`${fmt(l)} തോൽവി വന്നാൽ ${pName(nx.r.id)} മുന്നിൽ`])}}
+ if(scope==='tour'){const RI=rankInfo('tour'),dz=RI.dz,safe=RI.all.filter(x=>!x.danger).slice(-1)[0];if(dz.length)hi.push(['🍛','Food zone',dz.map(x=>pName(x.id)).join(', '),safe?`പുറത്ത് കടക്കാൻ ${fmt(Math.min(...dz.map(x=>winsNeeded(x,safe))))}+ ജയം`:''])}
+ else if(last.up)hi.push(['🥚','മുട്ട ഒഴിവാക്കാൻ',pName(last.r.id),`${pName(last.up.a.id)}-നെ മറികടക്കാൻ ${fmt(last.up.w)} തുടർജയം`]);
+ const rising=items.filter(x=>x.up&&x.f!=null&&x.f*100>x.up.a.winPct).map(x=>pName(x.r.id));
+ hi.push(['📈','ഫോമിൽ മുന്നേറുന്നവർ',rising.length?rising.join(', '):'—',rising.length?'ഇപ്പോഴത്തെ ഫോമിൽ മുകളിലേക്ക് കയറും':'ഇപ്പോൾ ആരും ഇല്ല']);
+ return{items,hi,n}}
+function renderGoals(){const box=$('goalsBox');if(!box)return;const sc=_gScope,g=goalsData(sc);
+ const tabs=`<div class="tabs" style="margin:8px 0 10px"><button class="${sc==='tour'?'active':''}" onclick="_gScope='tour';_vs.sc='tour';renderGoals()">🏁 ${ord(curT())} Tournament</button><button class="${sc==='career'?'active':''}" onclick="_gScope='career';_vs.sc='career';renderGoals()">🏛️ Career</button></div>`;
+ if(!g){box.innerHTML=`<div class="row"><h2>🎯 ലക്ഷ്യങ്ങൾ</h2></div>${tabs}<div class="small">ഈ tournament-ൽ ഇതുവരെ കളികൾ ഇല്ല.</div>`;return}
+ box.innerHTML=`<div class="row"><h2>🎯 ലക്ഷ്യങ്ങൾ</h2><div class="actions" style="margin:0"><button class="btn wa sm" onclick="shareGoals('txt')">💬</button><button class="btn img sm" onclick="shareGoals('img')">🖼 Share</button></div></div>${tabs}
+ <div class="grid">${g.hi.map(h=>`<div class="mini"><small>${h[0]} ${esc(h[1])}</small><b style="font-size:16px">${esc(h[2])}</b><i>${esc(h[3])}</i></div>`).join('')}</div>
+ <div class="ct" id="vsBox" style="cursor:default"></div>
+ <h3>🪜 ഓരോരുത്തരുടെയും നില</h3>
+ ${g.items.map(x=>`<div class="ct gl ${x.i===0?'next':''}" onclick="openCatch('${x.r.id}','${sc}')">
+  <div class="row"><b><span style="font-size:22px">${x.r.medal}</span> ${av(x.r.id)} ${esc(pName(x.r.id))}</b><span><b class="gold">${x.r.winPct.toFixed(2)}%</b> ${x.f==null?'':x.trend>1?'<span class="good">📈</span>':x.trend<-1?'<span class="bad">📉</span>':'➖'}</span></div>
+  <div class="small">${x.up?`⬆️ <b>${esc(pName(x.up.a.id))}</b>-നെ മറികടക്കാൻ <b class="gold">${fmt(x.up.w)}</b> തുടർജയം (${x.up.gap.toFixed(2)}%)`:'👑 ഏറ്റവും മുന്നിൽ'}</div>
+  <div class="small">${x.down?`⬇️ ${fmt(x.down.l)} തോൽവി വന്നാൽ <b>${esc(pName(x.down.b.id))}</b> മുന്നിൽ കയറും`:'🥚 ഏറ്റവും പിന്നിൽ'}</div>
+  <div class="small muted" style="text-align:right">വിശദമായി കാണാൻ tap ചെയ്യുക ›</div></div>`).join('')}
+ ${sc==='tour'&&rankInfo('tour').un.length?`<h3>⏳ സ്ഥാനമില്ലാത്തവർ (${db.settings.minStandings||20} കളിക്ക് താഴെ)</h3>${rankInfo('tour').un.map(r=>`<div class="ct gl" onclick="openCatch('${r.id}','tour')"><div class="row"><b>⏳ ${av(r.id)} ${esc(pName(r.id))}</b><b class="gold">${r.winPct.toFixed(2)}%</b></div><div class="small">${r.play} കളി · സ്ഥാനത്തിന് ഇനി <b>${r.need}</b> കളി${r.danger?' · 🍛 food zone-ൽ':''}</div></div>`).join('')}`:''}
+ <p class="small">🏆 = ഒന്നാം സമ്മാനം (${db.settings.minPrize||30}+ കളി) · സ്ഥാനത്തിന് ${db.settings.minStandings||20}+ കളി · 🍛 food zone എല്ലാവർക്കും ബാധകം.</p>
+ <p class="small">📈/📉 = കഴിഞ്ഞ 30 ദിവസത്തെ ഫോം മൊത്തം %-നെക്കാൾ കൂടുതൽ / കുറവ്. “തുടർജയം / തോൽവി” = മറ്റുള്ളവർ ആ സമയം കളിക്കാതിരുന്നാൽ. ഓരോ കളിക്ക് ശേഷവും തനിയെ പുതുക്കും.</p>`;renderVs()}
+function goalsBlocks(scope){const g=goalsData(scope);if(!g)return[];
+ const bl=[Bk.t('🎯 ലക്ഷ്യങ്ങൾ',`${scope==='career'?'🏛️ Career':'🏁 '+ord(curT())+' Tournament'} · ${dmy(today())}`),
+  Bk.tb(['  ','NAME','WIN%','⬆️ WINS','⬇️ LOSS'],g.items.map(x=>[x.r.medal,NM(x.r.id),x.r.winPct.toFixed(2),x.up?String(x.up.w):'👑',x.down?String(x.down.l):'—']),{align:'llrrr',ids:g.items.map(x=>x.r.id),name:1,mark:g.items.map(x=>x.i===0?'gold':x.i===g.n-1?'red':'')})];
+ g.hi.forEach(h=>bl.push(Bk.l(`${h[0]} ${h[1]}: *${h[2]}* · ${h[3]}`)));
+ bl.push(Bk.l('_⬆️ WINS = മുകളിലുള്ളയാളെ മറികടക്കാൻ തുടർജയം · ⬇️ LOSS = ഇത്രയും തോൽവി വന്നാൽ താഴെയുള്ളയാൾ മുന്നിൽ_'));return bl}
+async function shareGoals(kind){const bl=goalsBlocks(_gScope);if(!bl.length)return;if(kind==='txt')return waShare(withCredit(blocksText(bl)));curRep={type:'goals',o:{}};await makeOut('img',bl,'ludo-goals-'+_gScope+'-'+today())}
+
+/* ---------- v7.8: ⚔️ VS card ---------- */
+let _vs={a:null,b:null,sc:'tour',n:10,w:7};
+function vsIds(){return catchRows('career').map(r=>r.id)}
+function vsInit(){const ids=vsIds();if(!_vs.a||!ids.includes(_vs.a))_vs.a=(curUser()&&ids.includes(curUser()))?curUser():ids[ids.length-1];
+ if(!_vs.b||!ids.includes(_vs.b)||_vs.b===_vs.a){const rows=catchRows(_vs.sc),i=rows.findIndex(r=>r.id===_vs.a);_vs.b=(i>0?rows[i-1].id:(rows[1]||{}).id)||ids.find(x=>x!==_vs.a)}}
+function vsSet(k,id){_vs[k]=id;if(_vs.a===_vs.b){const o=vsIds().find(x=>x!==id);if(k==='a')_vs.b=o;else _vs.a=o}closeModal();renderVs()}
+function vsSwap(){const t=_vs.a;_vs.a=_vs.b;_vs.b=t;renderVs()}
+function vsScope(s){_vs.sc=s;renderVs()}
+function vsQuick(k){const rows=catchRows(_vs.sc),i=rows.findIndex(r=>r.id===_vs.a);if(i<0)return toast('ഈ tournament-ൽ കളിച്ചിട്ടില്ല');
+ const t=k==='up'?rows[i-1]:k==='top'?rows[0]:rows[i+1];if(!t||t.id===_vs.a)return toast(k==='down'?'പിന്നിൽ ആരുമില്ല':'ഇതിനകം ഏറ്റവും മുന്നിൽ 👑');_vs.b=t.id;renderVs()}
+function vsPick(k){const rows=catchRows('career');openSheet(`<div class="row"><h2>${k==='a'?'ആര്?':'ആരെ മറികടക്കാൻ?'}</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div>
+ <div class="vspick">${rows.map((r,i)=>`<div class="vpi ${_vs[k]===r.id?'on':''} ${(k==='a'?_vs.b:_vs.a)===r.id?'dis':''}" onclick="vsSet('${k}','${r.id}')">${avBig(r.id)}<b>${esc(pName(r.id))}</b><small>${r.medal} ${r.winPct.toFixed(2)}%</small></div>`).join('')}</div>`)}
+function avBig(id){const p=db.players.find(x=>x.id===id);return p&&p.photo?`<img class="avb" src="${p.photo}" alt="">`:`<span class="avb" style="background:${colorOf(id)}">${esc((pName(id)||'?')[0])}</span>`}
+function vsCalc(scope){const RI=rankInfo(scope),rows=RI.ranked,A=rows.find(r=>r.id===_vs.a),B=rows.find(r=>r.id===_vs.b),S=db.settings;
+ if(!A||!B){const id=!A?_vs.a:_vs.b,u=RI.un.find(x=>x.id===id);return{scope,none:id,un:u,rows}}
+ const behind=A.winPct<B.winPct||(A.winPct===B.winPct&&A.play<B.play),gap=Math.abs(B.winPct-A.winPct),o={scope,A,B,behind,gap,rows};
+ if(behind){o.wins=winsNeeded(A,B);const f=myForm(A.id);o.f=f;o.form=formGames(A,B,f);
+  if(scope==='tour'&&!db.tournament.closed){const R=Math.max(0,S.maxGames-A.play),x=Math.floor(B.winPct/100*(A.play+R)-A.win)+1;o.rem=R;o.need=Math.max(0,x);o.possible=x<=R}}
+ else{o.theirWins=winsNeeded(B,A);o.losses=lossesToDrop(A,B)}
+ if(scope==='tour'){const p=predict();if(p&&p.abv){const k=A.id+'|'+B.id;if(p.abv[k]!=null)o.prob=p.abv[k]}}
+ return o}
+function vsH2H(){const a=_vs.a,b=_vs.b;let n=0,la=0,lb=0,first=null;db.entries.forEach(e=>{if(e.kind!=='match')return;const pa=e.players.find(x=>x.id===a),pb=e.players.find(x=>x.id===b);if(!pa||!pb)return;n++;if(+pa.loss)la++;if(+pb.loss)lb++;if(!first||e.date<first)first=e.date});return{n,la,lb,first}}
+function vsHeadline(o){const a=pName(_vs.a),b=pName(_vs.b);if(o.none)return o.un?`⏳ ${pName(o.none)}-ന് ഇതുവരെ സ്ഥാനമില്ല · ഇനി ${o.un.need} കളി`:`${pName(o.none)} ഈ ${o.scope==='career'?'കണക്കിൽ':'tournament-ൽ'} കളിച്ചിട്ടില്ല`;
+ return o.behind?`${a}-ന് ${b}-നെ മറികടക്കാൻ <b class="gold">${o.wins===Infinity?'—':fmt(o.wins)}</b> തുടർജയം`:`${a} ഇതിനകം <b class="good">${o.gap.toFixed(2)}%</b> മുന്നിൽ ✅`}
+function vsBars(o){if(o.none)return'';const lo=Math.min(o.A.winPct,o.B.winPct),hi=Math.max(o.A.winPct,o.B.winPct),min=Math.max(0,lo-Math.max(1,(hi-lo)*1.2)),span=Math.max(.5,hi-min);
+ const bar=(r)=>`<div class="vbar"><span class="vn">${esc(pName(r.id))}</span><div class="vt"><i style="width:${Math.max(4,(r.winPct-min)/span*100)}%;background:${colorOf(r.id)}"></i></div><b>${r.winPct.toFixed(2)}%</b></div>`;
+ return bar(o.A)+bar(o.B)}
+function vsDetails(o){if(o.none)return'';const a=esc(pName(o.A.id)),b=esc(pName(o.B.id)),L=[];
+ if(o.behind){L.push(`📏 ${o.gap.toFixed(2)}% പിന്നിൽ`);
+  if(o.form>0)L.push(`📊 ഇപ്പോഴത്തെ ഫോമിൽ (${(o.f*100).toFixed(1)}%) ഏകദേശം ${fmt(o.form)} കളി`);else if(o.form===-1)L.push('📊 ഇപ്പോഴത്തെ ഫോമിൽ 400+ കളി എടുക്കും');else if(o.f!=null)L.push(`📊 ഇപ്പോഴത്തെ ഫോമിൽ (${(o.f*100).toFixed(1)}%) എത്തില്ല · ഫോം കൂട്ടണം`);
+  if(o.rem!=null)L.push(o.possible?`🏁 ബാക്കി ${o.rem} കളിയിൽ കുറഞ്ഞത് <b>${o.need}</b> ജയം`:`🏁 ബാക്കി ${o.rem} കളിയിൽ ഇത്തവണ സാധ്യമല്ല`)}
+ else{L.push(`⚠️ ${a}-ന് ${o.losses===Infinity?'—':fmt(o.losses)} തുടർച്ചയായ തോൽവി വന്നാൽ ${b} മുന്നിൽ`);L.push(`🎯 ${b}-ന് മറികടക്കാൻ ${o.theirWins===Infinity?'—':fmt(o.theirWins)} തുടർജയം വേണം`)}
+ if(o.prob!=null)L.push(`🎲 Tournament അവസാനിക്കുമ്പോൾ ${a} മുന്നിൽ: <b class="gold">${Math.round(o.prob)}%</b> സാധ്യത`);
+ return L.map(x=>`<div class="small">${x}</div>`).join('')}
+function vsWhatIfHtml(){const{n,w}=_vs,rows=catchRows(_vs.sc),A=rows.find(r=>r.id===_vs.a),B=rows.find(r=>r.id===_vs.b);if(!A||!B)return'';
+ const np=pct(A.win+w,A.play+n),pass=np>B.winPct;
+ return`<div class="small">${esc(pName(A.id))}: ${A.winPct.toFixed(2)}% → <b>${np.toFixed(2)}%</b></div><div class="small">${pass?`<span class="good">✅ ${esc(pName(B.id))}-നെക്കാൾ മുന്നിൽ (${(np-B.winPct).toFixed(2)}%)</span>`:`<span class="bad">❌ ${esc(pName(B.id))}-നെക്കാൾ ${(B.winPct-np).toFixed(2)}% പിന്നിൽ</span>`}</div><div class="small muted">(${esc(pName(B.id))} ആ സമയം കളിക്കാതിരുന്നാൽ)</div>`}
+function vsSlide(){const n=+$('vsN').value,w=Math.min(+$('vsW').value,n);_vs.n=n;_vs.w=w;$('vsW').max=n;$('vsW').value=w;$('vsNl').textContent=n;$('vsWl').textContent=w;$('vsWI').innerHTML=vsWhatIfHtml()}
+function renderVs(){const el=$('vsBox');if(!el)return;_vs.sc=_gScope;vsInit();const o=vsCalc(_vs.sc)
+ const side=(k)=>{const id=_vs[k],r=(o.rows||[]).find(x=>x.id===id);return`<div class="vsp" onclick="vsPick('${k}')">${avBig(id)}<b>${esc(pName(id))} ▾</b><small>${(()=>{const x=rankInfo(_vs.sc).all.find(z=>z.id===id);return x?x.medal+' '+x.winPct.toFixed(2)+'%':'—'})()}</small></div>`};
+ const h=vsH2H();
+ el.innerHTML=`<h3 style="margin-top:0">⚔️ ആര് ആരെ മറികടക്കും?</h3>
+ <div class="vs">${side('a')}<button class="vsx" onclick="vsSwap()" title="മാറ്റുക">VS<small>⇅</small></button>${side('b')}</div>
+ <div class="vsq"><button onclick="vsQuick('up')">⬆️ തൊട്ടുമുന്നിൽ</button><button onclick="vsQuick('top')">👑 ഒന്നാമൻ</button><button onclick="vsQuick('down')">⬇️ തൊട്ടുപിന്നിൽ</button></div>
+ <div class="vslbl">${_vs.sc==='career'?'🏛️ Career കണക്ക്':'🏁 '+ord(curT())+' Tournament കണക്ക്'} <span class="small muted">· മുകളിലെ switch-ൽ മാറ്റാം</span></div>
+ <div class="vsans">${vsHeadline(o)}</div>
+ ${vsBars(o)}
+ <div style="margin-top:8px">${vsDetails(o)}</div>
+ <div class="vsh2h"><b>🤝 നേർക്കുനേർ</b> ${h.n?`<span class="small">app-ൽ ചേർത്ത ${h.n} കളിയിൽ ഒരുമിച്ച്${h.first?' (from '+dmy(h.first)+')':''}</span><div class="h2r"><span>${esc(pName(_vs.a))}: <b>${h.la}</b> തോൽവി</span><span>${esc(pName(_vs.b))}: <b>${h.lb}</b> തോൽവി</span></div>`:'<span class="small">ഇനി app-ൽ ഓരോ കളിയായി ചേർക്കുമ്പോൾ മുതൽ ഇവിടെ കാണാം.</span>'}</div>
+ <details class="vswi"><summary>🔮 ഇനി ഇത്ര കളിയിൽ ഇത്ര ജയിച്ചാൽ?</summary>
+  <label>കളി: <b id="vsNl">${_vs.n}</b></label><input type="range" id="vsN" min="1" max="50" value="${_vs.n}" oninput="vsSlide()">
+  <label>ജയം: <b id="vsWl">${Math.min(_vs.w,_vs.n)}</b></label><input type="range" id="vsW" min="0" max="${_vs.n}" value="${Math.min(_vs.w,_vs.n)}" oninput="vsSlide()">
+  <div id="vsWI">${vsWhatIfHtml()}</div></details>
+ <div class="actions"><button class="btn wa sm" onclick="vsShare()">💬 WhatsApp</button><button class="btn img sm" onclick="vsPoster()">🖼 VS poster</button></div>`}
+function vsShare(){const L=['🎲 *LUDO CHAMPIONSHIP*',`*⚔️ ${pName(_vs.a)} vs ${pName(_vs.b)}*`,dmy(today()),''];
+ ['tour','career'].forEach(sc=>{const o=vsCalc(sc);L.push(sc==='career'?'*🏛️ Career*':`*🏁 ${ord(curT())} Tournament*`);
+  if(o.none){L.push(o.un?`⏳ ${pName(o.none)}: സ്ഥാനത്തിന് ഇനി ${o.un.need} കളി`:`${pName(o.none)} കളിച്ചിട്ടില്ല`,'');return}
+  L.push(`${pName(o.A.id)} ${o.A.winPct.toFixed(2)}% · ${pName(o.B.id)} ${o.B.winPct.toFixed(2)}%`);
+  if(o.behind){L.push(`🎯 ${o.gap.toFixed(2)}% പിന്നിൽ · *${o.wins} തുടർജയം* വേണം`);if(o.rem!=null)L.push(o.possible?`🏁 ബാക്കി ${o.rem} കളിയിൽ ${o.need} ജയം`:`🏁 ഇത്തവണ സാധ്യമല്ല`)}
+  else L.push(`✅ ${o.gap.toFixed(2)}% മുന്നിൽ · ${o.losses} തോൽവി വന്നാൽ ${pName(o.B.id)} മുന്നിൽ`);
+  if(o.prob!=null)L.push(`🎲 ${pName(o.A.id)} മുന്നിൽ അവസാനിക്കാൻ ${Math.round(o.prob)}% സാധ്യത`);L.push('')});
+ const h=vsH2H();if(h.n)L.push(`🤝 നേർക്കുനേർ (${h.n} കളി): ${pName(_vs.a)} ${h.la} · ${pName(_vs.b)} ${h.lb} തോൽവി`);
+ waShare(withCredit(L.join('\n').trim()))}
+async function vsPoster(){toast('🖼 Poster തയ്യാറാക്കുന്നു…');const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#173f75');g.addColorStop(.5,'#0b1f3d');g.addColorStop(1,'#4b2a6e');x.fillStyle=g;x.fillRect(0,0,W,H);
+ ['#e1bd64','#3bc18b','#72b7ff','#ff8793'].forEach((col,i)=>{x.fillStyle=col;x.fillRect(i*W/4,0,W/4,10)});
+ x.textAlign='center';x.fillStyle='#f7dfa0';x.font=`800 38px ${FONT}`;x.fillText('LUDO CHAMPIONSHIP',W/2,90);x.fillStyle='#fff';x.font=`900 60px ${FONT}`;x.fillText('⚔️  FACE-OFF',W/2,170);
+ const o=vsCalc(_vs.sc),oc=vsCalc('career');
+ const circ=async(id,cx)=>{const cy=400,R=140;x.save();x.beginPath();x.arc(cx,cy,R+10,0,7);x.fillStyle='#e1bd64';x.fill();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();const p=db.players.find(z=>z.id===id),im=await loadImg(p&&p.photo);
+  if(im){const s=Math.max(2*R/im.width,2*R/im.height);x.drawImage(im,cx-im.width*s/2,cy-im.height*s/2,im.width*s,im.height*s)}else{x.fillStyle=colorOf(id);x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle='#0b1d36';x.font=`900 140px ${FONT}`;x.fillText(pName(id)[0],cx,cy+50)}x.restore();
+  x.fillStyle='#fff';x.font=`900 50px ${FONT}`;x.fillText(pName(id).toUpperCase(),cx,cy+R+80)};
+ await circ(_vs.a,W*0.27);await circ(_vs.b,W*0.73);
+ x.fillStyle='#e1bd64';x.beginPath();x.arc(W/2,400,70,0,7);x.fill();x.fillStyle='#14284a';x.font=`900 60px ${FONT}`;x.fillText('VS',W/2,422);
+ const row=(o,y,lbl)=>{x.fillStyle='rgba(255,255,255,.06)';rr(x,60,y,W-120,190,24);x.fill();x.fillStyle='#f7dfa0';x.font=`800 34px ${FONT}`;x.fillText(lbl,W/2,y+52);
+  if(o.none){x.fillStyle='#c6d3e6';x.font=`600 32px ${FONT}`;x.fillText('—',W/2,y+120);return}
+  x.fillStyle='#fff';x.font=`800 44px ${FONT}`;x.fillText(`${o.A.winPct.toFixed(2)}%   vs   ${o.B.winPct.toFixed(2)}%`,W/2,y+112);
+  x.fillStyle=o.behind?'#f7dfa0':'#7ee2b0';x.font=`700 34px ${FONT}`;x.fillText(o.behind?`🎯 ${o.wins===Infinity?'—':o.wins} തുടർജയം വേണം${o.prob!=null?` · ${Math.round(o.prob)}% സാധ്യത`:''}`:`✅ ${o.gap.toFixed(2)}% മുന്നിൽ${o.prob!=null?` · ${Math.round(o.prob)}% സാധ്യത`:''}`,W/2,y+164)};
+ row(vsCalc('tour'),740,`🏁 ${ord(curT())} Tournament`);row(oc,960,'🏛️ Career');
+ const h=vsH2H();x.fillStyle='#c6d3e6';x.font=`600 30px ${FONT}`;if(h.n)x.fillText(`🤝 നേർക്കുനേർ ${h.n} കളി: ${pName(_vs.a)} ${h.la} · ${pName(_vs.b)} ${h.lb} തോൽവി`,W/2,1200);
+ x.fillStyle='#1b3a63';x.fillRect(0,H-64,W,64);x.fillStyle='#b9c8dc';x.font=`500 24px ${FONT}`;x.fillText('Ludo Championship Manager · Developed by Fasal UK · '+dmy(today()),W/2,H-24);x.textAlign='left';
+ curRep=null;showCanvasOut(c,'img','ludo-vs-'+_vs.a+'-'+_vs.b+'-'+today())}
+
+/* ---------- v7.8: 💡 Ludo King tips (Classic mode + our bylaw) ---------- */
+const TIPS=[
+ ['📏','അടിസ്ഥാനം: Ludo King Classic',0,[
+  '6 വീണാൽ മാത്രമേ കരു പുറത്തിറക്കാൻ പറ്റൂ. 6 വീണാൽ ഒരു roll കൂടി.',
+  'എതിരാളിയുടെ കരു വെട്ടിയാൽ അത് base-ലേക്ക് പോകും, നിങ്ങൾക്ക് ഒരു extra roll.',
+  'കരു വീട്ടിലെത്തിയാൽ (നടുവിൽ കയറിയാൽ) ഒരു extra roll.',
+  '8 safe കളങ്ങൾ: 4 നിറമുള്ള തുടക്ക കളങ്ങളും 4 നക്ഷത്ര (⭐) കളങ്ങളും. അവിടെ ആരെയും വെട്ടാൻ പറ്റില്ല.',
+  'വീട്ടിലേക്ക് കയറാൻ കൃത്യമായ എണ്ണം വീഴണം.']],
+ ['📜','നമ്മുടെ ഗ്രൂപ്പ് നിയമങ്ങൾ ഓർക്കുക',0,[
+  '<b>വെട്ടാൻ അവസരമുണ്ടെങ്കിൽ നിർബന്ധമായും വെട്ടണം.</b> അതുകൊണ്ട് എതിരാളിക്കും അതുതന്നെ. അവർക്ക് വെട്ടാൻ പറ്റുന്ന അകലത്തിൽ ചെന്ന് നിന്നാൽ അവർ ഉറപ്പായും വെട്ടും.',
+  'അവസാനത്തെ 12 കളങ്ങളിൽ എങ്ങനെ നീക്കണമെന്ന് ഓരോരുത്തർക്കും സ്വയം തീരുമാനിക്കാം. ആ ഭാഗം നന്നായി ആസൂത്രണം ചെയ്യുക.',
+  'ഒരു കളിയിൽ ഒരാളാണ് തോൽക്കുന്നത്. ഒന്നാമതാകുന്നതിനേക്കാൾ പ്രധാനം അവസാനമാകാതിരിക്കലാണ്.']],
+ ['🚀','തുടക്കം',1,[
+  'രണ്ടാമത്തെ കരുവും നേരത്തെ ഇറക്കുക. ഒരു കരു മാത്രമുള്ളപ്പോൾ ഓരോ roll-നും choice ഇല്ല.',
+  'ആദ്യത്തെ നക്ഷത്രത്തിലേക്ക് (തുടക്കത്തിൽ നിന്ന് 8 കളം) എത്രയും വേഗം എത്തുക. അവിടെ നിന്നാണ് സുരക്ഷിതമായി മുന്നോട്ട് പോകേണ്ടത്.',
+  'മറ്റൊരാളുടെ തുടക്ക കളത്തിന് തൊട്ടുമുന്നിലുള്ള 1–6 കളങ്ങളിൽ നിൽക്കരുത്. അവർക്ക് 6 വീണാൽ പുതിയ കരു ഇറക്കി, കിട്ടുന്ന roll-ൽ വെട്ടും. വെട്ട് നിർബന്ധമായതുകൊണ്ട് ഇത് ഉറപ്പാണ്.',
+  'Base-ൽ ഇനിയും കരുക്കൾ ബാക്കിയുള്ള കളിക്കാരന്റെ തുടക്ക കളം ഒരു "കെണി" ആയി കാണുക.']],
+ ['📐','അകലത്തിന്റെ കണക്ക് (advanced)',1,[
+  'എതിരാളി 1–6 കളം പിന്നിലാണെങ്കിൽ ഒറ്റ roll-ൽ വെട്ടാം. ഓരോന്നിനും ഏകദേശം 6-ൽ ഒന്ന് സാധ്യത.',
+  '7–12 കളം പിന്നിലാണെങ്കിൽ ആദ്യം ഒരു 6, പിന്നെ കൃത്യമായ എണ്ണം വേണം. സാധ്യത വളരെ കുറവ് (ഏകദേശം 36-ൽ ഒന്ന്).',
+  'ഒരു കളത്തിലേക്ക് നീക്കുന്നതിന് മുമ്പ് എണ്ണുക: എത്ര എതിർ കരുക്കൾക്ക് അവിടെ 1–6 അകലത്തിൽ എത്താം? രണ്ട് പേരുടെ പരിധിയിൽ വരുന്ന കളം ഏറ്റവും അപകടം.',
+  'രണ്ട് നീക്കങ്ങൾ തുല്യമാണെങ്കിൽ, ഏറ്റവും കുറച്ച് എതിർ കരുക്കളുടെ പരിധിയിൽ വരുന്നത് തിരഞ്ഞെടുക്കുക.',
+  'നിങ്ങളുടെ കരു എതിരാളിയുടെ 1–6 കളം പിന്നിലാണെങ്കിൽ നിങ്ങൾക്ക് വെട്ടാനുള്ള അവസരമാണ്. അവരെ ആ സ്ഥലത്ത് നിർത്താൻ ശ്രമിക്കുക.']],
+ ['⏱️','Tempo: ഒരു roll പോലും വെറുതെയാക്കാതിരിക്കൽ',1,[
+  'ഏറ്റവും നല്ല നീക്കം: ഒറ്റ നീക്കത്തിൽ safe കളത്തിലോ home column-ലോ എത്തുന്നത്.',
+  'ചെറിയ എണ്ണങ്ങൾ (1, 2, 3) സ്ഥാനം ശരിയാക്കാനും പിന്നിലുള്ള കരുവിനും. വലിയ എണ്ണങ്ങൾ ഓടുന്ന കരുവിന്.',
+  'കരുക്കൾ പല അകലത്തിൽ വെക്കുക. അപ്പോൾ ഏത് എണ്ണം വീണാലും ഉപയോഗമുണ്ട്, നിർബന്ധിത മോശം നീക്കം ഒഴിവാകും.',
+  'വീട്ടിലെത്താൻ ഒരു കരുവിന് കൃത്യമായ എണ്ണം വീണാൽ അതിന് മുൻഗണന. കിട്ടുന്ന extra roll അപകടത്തിലുള്ള മറ്റൊരു കരുവിനെ രക്ഷിക്കാൻ ഉപയോഗിക്കുക.']],
+ ['🎯','വേട്ട (വെട്ട് നിർബന്ധമായ നമ്മുടെ കളിയിൽ)',1,[
+  'നക്ഷത്രത്തിൽ ഇരുന്ന് കാത്തിരിക്കുക: എതിരാളി നിങ്ങളുടെ 1–6 കളം മുന്നിൽ വന്നാൽ വെട്ട്. നിങ്ങൾ safe-ൽ ആയതുകൊണ്ട് അവർക്ക് തിരിച്ച് വെട്ടാൻ പറ്റില്ല.',
+  'ഒരേ roll-ൽ രണ്ട് വെട്ട് അവസരമുണ്ടെങ്കിൽ: കൂടുതൽ മുന്നേറിയ കരുവിനെ, അല്ലെങ്കിൽ വെട്ടിയ ശേഷം നിങ്ങൾ safe ആകുന്നതിനെ തിരഞ്ഞെടുക്കുക.',
+  'വെട്ടിയ ശേഷം കിട്ടുന്ന extra roll കൊണ്ട് ആദ്യം വെട്ടിയ കരുവിനെ അപകടത്തിൽ നിന്ന് മാറ്റുക.',
+  'വെട്ട് നിർബന്ധമായതുകൊണ്ട് ചിലപ്പോൾ മോശം വെട്ട് ചെയ്യേണ്ടിവരും. അങ്ങനെ സംഭവിക്കാവുന്ന സ്ഥാനങ്ങൾ മുൻകൂട്ടി കണ്ട് ഒഴിവാക്കുക.']],
+ ['🏠','അവസാന ഘട്ടം (അവസാനത്തെ 12 കളം)',1,[
+  'എല്ലാ കരുക്കളും ഒരേ സമയം home column-ൽ കയറ്റരുത്. ഒരു കരു പുറത്ത് ഉണ്ടെങ്കിൽ ഉപകാരമില്ലാത്ത എണ്ണങ്ങൾ അതിന് ഉപയോഗിക്കാം.',
+  'Home column-ൽ കരുക്കളെ വ്യത്യസ്ത അകലത്തിൽ വെക്കുക. അപ്പോൾ കൂടുതൽ എണ്ണങ്ങൾക്ക് ഉപയോഗമുണ്ടാകും.',
+  'Home column-ന്റെ വാതിൽക്കൽ ഒരു കരു നിർത്തിയാൽ, വീട്ടിലേക്ക് കയറാൻ വരുന്ന എതിരാളികൾക്ക് ഭീഷണിയാകും. പക്ഷേ അത് safe കളത്തിലാണെന്ന് ഉറപ്പാക്കുക.',
+  'Home column-ൽ കയറിയ കരു സുരക്ഷിതം. അവസാന നീക്കങ്ങൾക്ക് ധൃതി വേണ്ട, പുറത്തുള്ള കരുക്കളെ ആദ്യം നോക്കുക.']],
+ ['🍛','അവസാനമാകാതിരിക്കാൻ',1,[
+  'ഏറ്റവും പിന്നിലുള്ള കളിക്കാരനാണ് നിങ്ങളുടെ ഏറ്റവും വലിയ ഭീഷണി. അവർക്ക് നഷ്ടപ്പെടാൻ ഒന്നുമില്ല, വെട്ടാനാണ് ശ്രമിക്കുക.',
+  'ഒരാൾ ജയിച്ച് പോയാൽ കളി മാറും. ബാക്കിയുള്ളവരിൽ ആരാണ് പിന്നിൽ എന്ന് നോക്കി കളിക്കുക.',
+  'രണ്ട് പേർ മാത്രം ബാക്കിയാകുമ്പോൾ എല്ലാ കരുക്കളും safe-ൽ വെച്ച്, ഒന്നൊന്നായി മുന്നോട്ട്.',
+  'നിങ്ങൾ മുന്നിലാണെങ്കിൽ റിസ്ക് കുറയ്ക്കുക. പിന്നിലാണെങ്കിൽ മാത്രം റിസ്ക് എടുക്കുക.']],
+ ['🧠','മനസ്സ്',0,[
+  'ഓരോ നീക്കത്തിനും മുമ്പ് ഒരു നിമിഷം: "ഈ നീക്കം കഴിഞ്ഞാൽ എന്റെ ഏത് കരുവാണ് അപകടത്തിൽ?"',
+  'വെട്ടുകൊണ്ടാൽ ദേഷ്യത്തിൽ റിസ്ക് എടുക്കരുത്. അടുത്ത നീക്കവും ശാന്തമായി.',
+  'Dice random ആണ്. "6 കിട്ടാനുള്ള trick", hack app എന്നൊക്കെ പറയുന്നത് സത്യമല്ല, account-ന് അപകടവുമാണ്.',
+  'ഭാഗ്യത്തിന് വലിയ പങ്കുണ്ട്. നല്ല തന്ത്രം ജയിക്കാനുള്ള സാധ്യത കൂട്ടും എന്ന് മാത്രം.']]];
+function renderTips(){const b=$('tipsBox');if(!b)return;const n=TIPS.reduce((a,s)=>a+s[3].length,0);
+ b.innerHTML=`<div class="row"><h2>💡 Ludo King tips</h2><button class="btn wa sm" onclick="shareTip()">💬 ഒരു tip share</button></div>
+ <p class="small">Classic mode-നും നമ്മുടെ ഗ്രൂപ്പ് നിയമങ്ങൾക്കും അനുസരിച്ച് · ${n} tips · <span class="tag lead">ADV</span> = advanced</p>
+ ${TIPS.map((s,i)=>`<details class="tipd" ${i<2?'open':''}><summary><span>${s[0]}</span> ${s[1]} ${s[2]?'<span class="tag lead">ADV</span>':''}</summary><ol>${s[3].map(t=>`<li>${t}</li>`).join('')}</ol></details>`).join('')}
+ <p class="small muted">ആധാരം: Ludo King guides (Sportskeeda, BlueStacks, Rare Pike), Ludo (Wikipedia), നമ്മുടെ bylaw.</p>`}
+function shareTip(){const all=TIPS.slice(2).flatMap(s=>s[3].map(t=>[s[0],t.replace(/<[^>]+>/g,'')]));const k=Math.floor(Math.random()*all.length);
+ waShare(`🎲 *LUDO CHAMPIONSHIP*\n*💡 ഇന്നത്തെ Ludo tip*\n\n${all[k][0]} ${all[k][1]}`)}
+
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
 function closeModal(){$('modal').classList.remove('open');if(_pendCele)queueCele([])}
@@ -1892,8 +2292,8 @@ function closeModal(){$('modal').classList.remove('open');if(_pendCele)queueCele
 /* ---------- start ---------- */
 $('addDate').value=today();$('accDate').value=today();
 applyMode();renderHeader();renderHome();
-if(/^#(add|reports|history|players|accounts|settings|awards|calendar|menu)$/.test(location.hash))go(location.hash.slice(1));
-applyFont();try{const n=checkFeats();persistLocal();if(n.length)queueCele(n)}catch(e){console.warn(e)}setTimeout(checkVersion,3000);setTimeout(maybeLogin,1500);setTimeout(()=>heartbeat(),3000);setInterval(()=>{if(document.visibilityState==='visible')heartbeat()},10*60*1000);
+if(/^#(add|reports|history|players|accounts|settings|awards|calendar|goals|tips|menu)$/.test(location.hash))go(location.hash.slice(1));
+applyFont();try{const n=checkFeats();persistLocal();if(n.length)queueCele(n)}catch(e){console.warn(e)}setTimeout(checkVersion,3000);setTimeout(maybeWhatsNew,2500);setTimeout(maybeLogin,1500);setTimeout(()=>heartbeat(),3000);setInterval(()=>{if(document.visibilityState==='visible')heartbeat()},10*60*1000);
 setSync('local');if(window.CloudBackend)startCloud();else addEventListener('cloud-ready',startCloud);addEventListener('cloud-failed',()=>{setSync('error',window.CLOUD_ERROR);});
 setTimeout(()=>{$('splash').classList.add('hide');setTimeout(()=>$('splash').remove(),500)},650);setTimeout(showInstallBanner,4000);
 let _wasAdmin=isAdmin();setInterval(()=>{const n=isAdmin();if(n!==_wasAdmin){_wasAdmin=n;renderAll();if(!n)toast('🔒 Admin auto-locked')}},20000);
@@ -1911,7 +2311,7 @@ if(C&&C.apiKey&&!/^PASTE/.test(C.apiKey)&&!window.CloudBackend){
   try{await au.signInAnonymously(au.getAuth(app))}catch(e){console.warn('anon auth',e)}
   window.CloudBackend={
    start(h){
-    const err=e=>h.onStatus('error',e&&e.message);
+    const err=e=>h.onStatus(e&&e.code==='permission-denied'?'denied':'error',e&&e.message);
     fs.onSnapshot(fs.doc(fdb,'ludo','meta'),{includeMetadataChanges:true},s=>h.onMeta(s.exists()?s.data():null,s.metadata.fromCache,s.metadata.hasPendingWrites),err);
     const sub=(q,n)=>fs.onSnapshot(q,{includeMetadataChanges:true},s=>h.onCol(n,s.docs.map(d=>d.data()),s.metadata.fromCache,s.metadata.hasPendingWrites),err);
     sub(fs.collection(fdb,'ludo_t'),'entries');sub(fs.collection(fdb,'ludo_acc'),'accounts');
@@ -1919,6 +2319,7 @@ if(C&&C.apiKey&&!/^PASTE/.test(C.apiKey)&&!window.CloudBackend){
    },
    async commit(ops){for(let i=0;i<ops.length;i+=400){const b=fs.writeBatch(fdb);ops.slice(i,i+400).forEach(o=>{const r=fs.doc(fdb,o.col,o.id);
      if(o.type==='set')o.merge?b.set(r,o.data,{merge:true}):b.set(r,o.data);else if(o.type==='update')b.update(r,o.data);else if(o.type==='del')b.delete(r);else if(o.type==='delField')b.update(r,new fs.FieldPath(o.path[0],o.path[1]),fs.deleteField())});await b.commit()}},
+   uid:()=>{const u=au.getAuth(app).currentUser;return u?u.uid:null},
    putBackup:(id,data)=>fs.setDoc(fs.doc(fdb,'ludo_backup',id),data),
    listBackups:async()=>(await fs.getDocs(fs.collection(fdb,'ludo_backup'))).docs.map(d=>d.id),
    getBackup:async id=>(await fs.getDoc(fs.doc(fdb,'ludo_backup',id))).data(),
