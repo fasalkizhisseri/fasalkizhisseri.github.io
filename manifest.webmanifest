@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Ludo Championship",
   "short_name": "Ludo",
-  "description": "Daily Ludo championship manager — games, reports, tea/food accounts and history. Developed by Fasal UK.",
+  "description": "Daily Ludo championship manager — games, reports, tea/food accounts and history.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
