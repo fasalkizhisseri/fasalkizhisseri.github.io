@@ -186,8 +186,47 @@ td.bad{color:#ff8793}
 .lapcard{border:1px solid rgba(225,189,100,.5)}.laprow{padding:10px 12px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.05);font-weight:600;cursor:pointer}.laprow .go{float:right;opacity:.6}
 .laprow.food,.laprow.sure{background:rgba(229,72,77,.16)}.laprow.warn{background:rgba(255,162,107,.15)}.laprow.safe,.laprow.idle{background:rgba(59,193,139,.12)}.laprow.crown{background:rgba(225,189,100,.18)}
 .lapd{padding:9px 0;border-bottom:1px dotted rgba(128,128,128,.35);font-size:15px;line-height:1.45}
+#mypop{position:fixed;inset:0;background:rgba(3,10,25,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;animation:mpin .25s ease}@keyframes mpin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.mpbox{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:linear-gradient(180deg,#16305c,#0d1d3b);border:1px solid rgba(225,189,100,.55);border-radius:22px;padding:18px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.mphead{display:flex;justify-content:space-between;align-items:center}.mphead small{display:block;color:#9fb3cf}.mphead b{font-size:26px}.mphead button{background:#1d3a6b;color:#fff;border:0;border-radius:12px;width:42px;height:42px;font-size:20px}
+.mpstat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;text-align:center}.mpstat div{background:rgba(255,255,255,.06);border-radius:14px;padding:8px 4px}.mpstat small{display:block;color:#9fb3cf;font-size:12px}.mpstat b{font-size:22px}.mpstat i{font-size:13px;color:#9fb3cf;font-style:normal}.mpstat.dz div:first-child{background:rgba(229,72,77,.25)}
+.mpy{color:#bcd0ea;margin-bottom:8px;font-size:14px}.mpt{color:#f7dfa0;font-weight:800;margin:6px 0}.mpi{background:rgba(255,255,255,.05);border-radius:12px;padding:9px 11px;margin:6px 0;font-size:15px;line-height:1.4}.mpl{margin:10px 0 12px;font-weight:600}
+.mpbar{height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}.mpbar span{display:block;height:100%;width:100%;background:#e1bd64;transition:width 8s linear}.mpc{display:block;color:#8ea3c2;margin-top:6px;font-size:12px;text-align:center}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.repgrid{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){nav.nav{position:sticky;top:0;bottom:auto;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}body{padding-bottom:0}}
+.hero{background:linear-gradient(150deg,#3a2f12 0%,#2a2416 40%,#14284a 100%);border:1px solid #8b7442;margin-bottom:10px}
+.hero h2{margin:0;font-size:17px}.hlive{font-size:11px;font-weight:800;color:#3bc18b}.hlive.off{color:#ffb3bd}
+.hrow{display:flex;gap:16px;align-items:center;margin-top:10px}
+.hring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;flex:none}
+.hring div{width:74px;height:74px;border-radius:50%;background:#1d1c1a;display:grid;place-items:center;text-align:center;align-content:center}
+.hring b{font-size:24px;line-height:1;color:#f7dfa0}.hring small{font-size:10px;color:#a9bad0}
+.hlead small{display:block;font-size:11.5px;color:#e1bd64;font-weight:700}.hlead b{display:block;font-size:23px;line-height:1.15}.hlead span{display:block;font-size:13px;color:#a9bad0}
+.hme{display:inline-block!important;margin-top:7px;background:#123b35;color:#c9f7e2!important;border-radius:20px;padding:3px 10px;font-size:12.5px!important;font-weight:800}
+.hme .up{display:inline;font-size:13px;color:#3bc18b}.hme .dn{display:inline;font-size:13px;color:#ff8793}
+.heta{font-size:11.5px;color:#a9bad0;margin-top:8px}
+.hbtns{display:flex;gap:8px;margin-top:12px}.hbtns .btn{flex:1;padding:12px 6px;font-size:14px}
+.noticecard{padding:11px 14px;margin-bottom:10px}.noticecard h2{margin:0;font-size:15px}
+.adots{display:flex;cursor:pointer}.adot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;margin-left:-5px;border:2px solid #0d2749;opacity:.5}
+.adot.in{opacity:1;box-shadow:0 0 0 2px #3bc18b}.adot.late{opacity:1;box-shadow:0 0 0 2px #f2c96d}.adot.out{opacity:.25;text-decoration:line-through}.adot.note{opacity:1}
+.nbtn.n3{display:grid;grid-template-columns:1fr 1fr 1fr 46px;gap:6px;margin-top:9px}.nbtn.n3 button{padding:8px 2px;font-size:13px}
+.noticecard .note{font-size:13px;padding:6px 0 0}
+.hpills{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}.hpills::-webkit-scrollbar{display:none}
+.hpill{flex:none;white-space:nowrap;font:inherit;font-size:12.5px;padding:7px 12px;border-radius:20px;background:#0d2749;border:1px solid #26466b;color:#f7f5ee;cursor:pointer}
+.hpill.warn{border-color:#8b7442;color:#f7dfa0}.hpill b{margin-left:8px;padding-left:8px;border-left:1px solid #26466b;color:#a9bad0;font-weight:700}
+.htick{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#0d2749;border:1px solid #26466b;border-left:3px solid #e1bd64;font-size:13px;cursor:pointer}
+.htick span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s}.htick em{font-style:normal;font-size:11px;color:#a9bad0}
+.qt{gap:8px;margin:0 0 12px}.qt button{background:#0d2749;border-radius:16px;padding:12px 4px 9px;font-size:22px}
+.srow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #1c3558;font-size:14px;cursor:pointer}.srow:first-child{border:0}
+.srow .sm_{width:24px;text-align:center;font-size:17px}.srow .snm{width:76px;font-weight:700;white-space:nowrap;overflow:hidden}.srow .snm i{font-style:normal;font-size:12px}
+.sbar{flex:1;height:7px;border-radius:5px;background:#1c3558;overflow:hidden}.sbar b{display:block;height:100%;border-radius:5px;background:#72b7ff}.srow.top .sbar b{background:#e1bd64}
+.srow .spc{width:50px;text-align:right;font-weight:800}.srow .spl{width:28px;text-align:right;font-size:11px;color:#a9bad0}
+.thgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 12px}
+.thsw{background:#0a203e;border:2px solid #26466b;border-radius:14px;padding:8px 2px 6px;color:#f7f5ee;font:inherit;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.thsw i{width:34px;height:34px;border-radius:50%;display:block;border:1px solid rgba(128,128,128,.35)}.thsw.on{border-color:#e1bd64}
+.seg{display:flex;gap:6px;margin:6px 0 12px}.seg button{flex:1;padding:9px;border-radius:10px;border:1px solid #26466b;background:#0a203e;color:#a9bad0;font:inherit;font-weight:700}.seg button.on{background:#e1bd64;color:#122644;border-color:#e1bd64}
+body.fzBig .wrap,body.fzBig #modal,body.fzBig #dlg{zoom:1.12}
+body:has(#pg-home.active) #tBadge{display:none}
+.brand h1{white-space:nowrap}.brand small{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -200,16 +239,17 @@ td.bad{color:#ff8793}
 
 <!-- HOME -->
 <section class="page active" id="pg-home">
+  <div id="heroCard"></div>
   <div class="card noticecard" id="noticeCard"></div>
-  <div id="funBox"></div><div id="lapBox"></div>
-  <div id="spendTick"></div><div class="qt"><button onclick="go('accounts')">₹<span>Tea/Food</span></button><button onclick="go('goals')">🎯<span>ലക്ഷ്യങ്ങൾ</span></button><button onclick="go('players')">👥<span>Players</span></button><button onclick="go('history')">🏛️<span>History</span></button></div>
+  <div id="homeExtra"></div><div id="spendTick"></div><div id="lapBox"></div><div id="funBox" style="display:none"></div>
+  <div class="qt"><button onclick="go('accounts')">₹<span>Tea/Food</span></button><button onclick="go('goals')">🎯<span>ലക്ഷ്യങ്ങൾ</span></button><button onclick="go('players')">👥<span>Players</span></button><button onclick="go('history')">🏛️<span>History</span></button></div>
   <div id="closeBanner"></div>
-  <div class="card hl">
+  <div class="card hl" style="display:none">
     <div class="row"><h2 id="homeTitle">Tournament</h2><span class="small" id="homeDates"></span></div>
     <div class="grid" id="homeKpis"></div>
   </div>
   <div class="card">
-    <div class="row"><h2>നിലവിലെ നില</h2><button class="btn wa sm" onclick="quickShare('daily')">WhatsApp റിപ്പോർട്ട്</button></div>
+    <div class="row"><h2>📊 നിലവിലെ നില</h2><button class="btn wa sm" onclick="quickShare('daily')">Share</button></div>
     <div id="homeStand"></div>
   </div>
   <div class="card">
@@ -398,6 +438,7 @@ td.bad{color:#ff8793}
 </section>
 <!-- SETTINGS -->
 <section class="page" id="pg-settings">
+  <div class="card" id="phoneCard"></div>
   <div class="card" id="cloudCard"></div>
   <div class="card hl" id="adminCard"></div>
   <div class="card">
@@ -427,10 +468,10 @@ td.bad{color:#ff8793}
   </div>
   <div class="card" id="dangerCard"></div>
   <div class="card"><h2>🔠 Display</h2><label>അക്ഷര വലിപ്പം (ഈ ഫോണിൽ മാത്രം)</label><select id="fontSel" onchange="setFont(this.value)"><option value="n">Normal</option><option value="l">Large</option><option value="x">Extra large</option></select></div>
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.4.0</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.6.0</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
-<div class="foot">Ludo Championship Manager v8.4 · offline</div>
+<div class="foot">Ludo Championship Manager v8.6 · offline</div>
 </div>
 
 <nav class="nav" id="nav">
@@ -844,10 +885,10 @@ function saveTea(silent,vals,date){if(!guard('accounts'))return;const d=date||$(
 const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo?`<img class="av ${sz||''}" src="${p.photo}" alt="">`:`<span class="av ${sz||''}" style="background:${colorOf(id)}">${esc(pName(id)[0]||'?')}</span>`};
 
 /* =====================================================================
-   v8.4 · achievements, badges, records, challenges, points, awards,
+   v8.6 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='8.4.0';
+const APP_VERSION='8.6.0';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -1059,7 +1100,7 @@ async function foodPoster(no){const a=allTours().find(t=>t.no===+no);if(!a)retur
   x.restore();x.strokeStyle='#ffd08a';x.lineWidth=8;x.beginPath();x.arc(X,cy,R+5,0,7);x.stroke();
   const r=a.rows.find(z=>z.id===id);x.fillStyle='#ffd08a';x.font=`900 50px ${FONT}`;x.fillText(pName(id).toUpperCase(),X,760);x.fillStyle='#e9eef6';x.font=`500 28px ${FONT}`;x.fillText(`${r.play} കളി · ${p2(pct(r.play-r.loss,r.play))}%`,X,804);
   const amt=db.accounts.filter(z=>z.type==='Food'&&!z.payment&&z.player===id&&String(z.note||'').includes(ord(a.no))).reduce((n,z)=>n+z.amount,0);if(amt){x.fillStyle='#ffffff';x.font=`800 40px ${FONT}`;x.fillText('₹'+fmt(amt),X,860)}}
- x.fillStyle='#c6d3e6';x.font=`500 30px ${FONT}`;x.fillText('അടുത്ത tournament-ൽ നന്നായി കളിക്കൂ 😄',W/2,960);x.fillStyle='#7f95b5';x.font=`500 20px ${FONT}`;x.fillText('Ludo Championship',W/2,H-40);x.textAlign='left';
+ x.fillStyle='#c6d3e6';x.font=`500 30px ${FONT}`;x.fillText('അടുത്ത tournament-ൽ നന്നായി കളിക്കൂ 😄',W/2,960);x.fillStyle='#7f95b5';x.font=`500 20px ${FONT}`;x.fillText(footText()||'Ludo Championship',W/2,H-40);c._ft=1;x.textAlign='left';
  curRep=null;showCanvasOut(c,'img','food-'+a.no)}
 /* dues + UPI + phone */
 function duesRows(){return db.players.map(p=>({id:p.id,tea:balance(p.id,'Tea'),food:balance(p.id,'Food')})).map(r=>({...r,tot:r.tea+r.food})).filter(r=>r.tot>0).sort((a,b)=>b.tot-a.tot)}
@@ -1438,6 +1479,8 @@ function repOptsHtml(type,o){
   case'awards':return`<div><label>Period</label><select id="ro-ap">${Object.entries(AP_LBL).map(([k,l])=>`<option value="${k}" ${o.ap===k?'selected':''}>${l}</option>`).join('')}</select></div>`;
   case'form':return psel(o.id)+`<div><label>Period</label>${perSel('ro-per',o.per||'30')}</div>`;
   case'spend':return`<div><label>ക്രമം</label><select id="ro-sort"><option value="pg">🎯 ഒരു കളിക്ക്</option><option value="tot" ${o.sort==='tot'?'selected':''}>💰 ആകെ ₹</option></select></div>`;
+  case'nila':return`<div><label>എത്ര ദിവസം</label><select id="ro-n">${[2,3,4,5,7].map(n=>`<option value="${n}" ${(+o.n||nilaDays())===n?'selected':''}>${n} ദിവസം</option>`).join('')}</select></div>`;
+  case'year':{const ys=[...new Set(allTours().map(a=>(a.end||'').slice(0,4)).filter(Boolean))].sort().reverse();const cy=String(o.n||ys[0]);return`<div><label>വർഷം</label><select id="ro-n">${ys.map(y=>`<option value="${y}" ${cy===y?'selected':''}>${y}</option>`).join('')}</select></div>`}
   case'wrap':return`<div><label>Tournament</label><select id="ro-no">${allTours().slice().reverse().map(a=>`<option value="${a.no}" ${+o.no===a.no?'selected':''}>${ord(a.no)}</option>`).join('')}</select></div>`;
   case'bill':return psel(o.id||spPick());
   case'svs':{const[a0,b0]=spVsDef();const A=o.a||a0,B=o.b||b0;return`<div><label>Player 1</label><select id="ro-a">${db.players.map(p=>`<option value="${p.id}" ${A===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div><div><label>Player 2</label><select id="ro-b">${db.players.map(p=>`<option value="${p.id}" ${B===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`}
@@ -1496,7 +1539,7 @@ function blocksCanvas(bl){
  x.fillStyle='#071a35';x.fillRect(0,0,W,cv.height);
  const bg=x.createRadialGradient(W*.85,cv.height*.6,10,W*.85,cv.height*.6,W*.9);bg.addColorStop(0,'#12345f');bg.addColorStop(1,'#071a35');x.fillStyle=bg;x.fillRect(0,0,W,cv.height);
  run(true);
- x.fillStyle='#1b3a63';x.fillRect(0,cv.height-64,W,64);x.fillStyle='#b9c8dc';x.font=`500 22px ${FONT}`;x.fillText('🎲 Ludo Championship',P,cv.height-24);
+ x.fillStyle='#1b3a63';x.fillRect(0,cv.height-64,W,64);x.fillStyle='#b9c8dc';x.font=`500 22px ${FONT}`;x.fillText('🎲 '+(footText()||'Ludo Championship'),P,cv.height-24);
  x.textAlign='right';x.fillText(dmy(today()),W-P,cv.height-24);x.textAlign='left';
  return cv}
 function canvasPdf(cv){
@@ -1941,6 +1984,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
+ {v:'8.6.0',items:['🏠 പുതിയ Home: മുകളിൽ Tournament, ചെറിയ ഹാജർ, ഓർമ്മപ്പെടുത്തലുകൾ ഒറ്റ വരിയിൽ','🎨 More → Settings → 📱 എന്റെ ഫോൺ: 8 തീമുകൾ, അക്ഷര വലിപ്പം, popup ഓൺ/ഓഫ്','💬 WhatsApp text റിപ്പോർട്ടിന്റെ അവസാനവും Managed by പേര്','🧾 പൈസ കിട്ടിയാൽ ആ ആൾക്ക് WhatsApp രസീത് അയക്കാം','🤔 ദിവസവും കളിക്കുന്നവരുടെ കളി ചേർക്കാൻ മറന്നാൽ റിപ്പോർട്ട് അയക്കും മുമ്പ് ഓർമ്മിപ്പിക്കും','☕ രാത്രി 9 കഴിഞ്ഞും ചായ ചേർത്തില്ലെങ്കിൽ Home-ൽ ഓർമ്മപ്പെടുത്തൽ','💾 7 ദിവസമായി backup ഇല്ലെങ്കിൽ admin-ന് ഓർമ്മപ്പെടുത്തൽ','😂 ദിവസ റിപ്പോർട്ടിൽ ചായക്ക് പുറമെ കളിയുടെ ട്രോൾ: കൂടുതൽ തോറ്റവൻ, അല്ലെങ്കിൽ വലിയ കുതിപ്പ് നടത്തിയവന് അഭിനന്ദനം','🖼 എല്ലാ ഇമേജുകളുടെയും താഴെ share ചെയ്യുന്ന ആളുടെ പേര്: “Managed by …”']},
+ {v:'8.5.0',items:['👋 ദിവസം ആദ്യം app തുറക്കുമ്പോൾ നിന്റെ നില: സ്ഥാനം, ശ്രദ്ധിക്കേണ്ടത്, അടക്കാനുള്ള പൈസ (8 സെക്കൻഡിൽ തനിയെ അടയും)','☕ ദിവസ റിപ്പോർട്ടിൽ മുഴുവൻ ചായ കണക്ക്: പഴയത് + ഇന്ന് = ബാക്കി','🧭 പുതിയ നില റിപ്പോർട്ട്: 2–4 ദിവസം കൂടുമ്പോൾ ഓരോരുത്തരും എവിടെ, അടുത്ത ലക്ഷ്യം','🎆 ഡിസംബർ 31-ന് വർഷ റിപ്പോർട്ട് Home-ൽ തനിയെ വരും']},
  {v:'8.4.0',items:['🏁 അവസാന ലാപ്പ്: 80 കളി കഴിഞ്ഞാൽ Home-ൽ — ആര് ഉറപ്പായും സേഫ്, എത്ര തോൽവി വന്നാൽ food zone, എത്ര ജയം വേണം മുന്നിലെത്താൻ, കിരീടം ഇനിയും സാധ്യമോ','🎖️ ബാഡ്ജിൽ നേടിയ ദിവസവും കാരണവും · പുതിയ ബാഡ്ജുകൾ: 🥚 മുട്ട രാജാവ്, 🏃 Escape artist, ☕ ചായക്കട പാർട്ണർ','➕ ആഡ് ചെയ്യുമ്പോൾ “ദിവസത്തെ മൊത്തം” ആദ്യം · ടൈപ്പ് ചെയ്യുമ്പോൾ തന്നെ പുതിയ %-ഉം സ്ഥാനവും','⚠️ ഒരേ ദിവസം രണ്ട് രീതിയിൽ ചേർക്കുമ്പോൾ മുന്നറിയിപ്പ്']},
  {v:'8.3.0',items:['🏛️ Total match result-ൽ career സ്ഥാനമാറ്റം: പച്ച ↑ കയറിയവർ, ചുവപ്പ് ↓ ഇറങ്ങിയവർ','🏁 പുതിയ “ടൂർണമെന്റ് സമാപനം” റിപ്പോർട്ട്: career മാറ്റം, ട്രോളുകൾ, ടൂർണമെന്റിലെ ചായ, റെക്കോർഡുകൾ','💾 കളികൾ മാത്രം / കളികളും ചായയും എന്ന് രണ്ട് സേവ് ബട്ടണുകൾ']},
  {v:'8.2.0',items:['🖼 പുതിയ ദിവസ റിപ്പോർട്ട് ഇമേജ്: ഇന്നത്തെ കളി, ☕ ഇന്നത്തെ ചായ, ട്രോളുകൾ എല്ലാം ഒരു ഫോട്ടോയിൽ','😂 ആയിരക്കണക്കിന് വ്യത്യസ്ത രസവരികൾ · ഓരോ ദിവസവും പുതിയത്','✂️ Share ചെയ്യുന്ന ഇമേജുകളിൽ നിന്നും text-ൽ നിന്നും developer പേര് മാറ്റി']},
@@ -2056,7 +2101,7 @@ let _pendSeen=new Set();
 function notifyPending(){if(!curUser()||roleOf(curUser())!=='admin')return;const p=pendingDevs().filter(d=>Date.now()-new Date(d.last)<3*864e5&&!_pendSeen.has(d.id));if(!p.length)return;p.forEach(d=>_pendSeen.add(d.id));
  toast(`🔐 ${p.length} പുതിയ ഫോൺ അനുമതി ചോദിക്കുന്നു · Settings → Admin panel`)}
 
-/* ---------- v8.4: quick add · unsynced warning · tea reminder · notice dot ---------- */
+/* ---------- v8.6: quick add · unsynced warning · tea reminder · notice dot ---------- */
 /* 1. quick add: one tap on the loser saves */
 function isQuick(){return!!db.ui.quick}
 function setQuick(v){db.ui.quick=!!v;persistLocal();renderAdd();if(v)toast('⚡ Quick: തോറ്റയാളുടെ പേരിൽ tap ചെയ്താൽ ഉടനെ സേവ്')}
@@ -2094,7 +2139,7 @@ function markNoticesSeen(){const l=(db.notices||[]).reduce((m,n)=>String(n.t)>m?
 function renderNavDot(){const b=document.querySelector('#nav button[data-p="home"]');if(!b)return;let d=b.querySelector('.ndot');const n=curPage==='home'?0:noticeUnread();
  if(!n){if(d)d.remove();return}if(!d){d=document.createElement('i');d.className='ndot';b.appendChild(d)}d.textContent=n>9?'9+':n}
 
-/* ---------- v8.4: 🎯 catch-up targets ---------- */
+/* ---------- v8.6: 🎯 catch-up targets ---------- */
 const EPS=1e-7;
 function bylawOrder(st){const m=db.settings.minStandings||20;return st.filter(r=>r.play>=m).concat(st.filter(r=>r.play<m))}
 /* bylaw: 20+ games = position; 30+ = first prize; food zone = last two of everyone */
@@ -2158,7 +2203,7 @@ async function shareCatch(kind){const{id,scope}=_ci,bl=catchBlocks(id,scope);if(
 function catchChips(type){const scope=type==='career'?'career':'tour',rows=catchRows(scope);if(!rows.length)return'';
  return`<div class="small" style="margin:8px 0 4px">🎯 ഒരാളുടെ ലക്ഷ്യം കാണാൻ പേരിൽ tap ചെയ്യുക:</div><div class="chips">${rankInfo(scope).all.map((r,i)=>`<span class="chip" onclick="openCatch('${r.id}','${scope}')">${r.medal} ${esc(pName(r.id))}</span>`).join('')}</div>`}
 
-/* ---------- v8.4: 🎯 Goals page ---------- */
+/* ---------- v8.6: 🎯 Goals page ---------- */
 let _gScope='tour';
 function goalsData(scope){const rows=catchRows(scope),n=rows.length;if(!n)return null;
  const items=rows.map((r,i)=>{const a=rows[i-1],b=rows[i+1],f=myForm(r.id);return{r,i,up:a?{a,w:winsNeeded(r,a),gap:a.winPct-r.winPct}:null,down:b?{b,l:lossesToDrop(r,b),gap:r.winPct-b.winPct}:null,f,trend:f==null?0:(f*100-r.winPct)}});
@@ -2193,7 +2238,7 @@ function goalsBlocks(scope){const g=goalsData(scope);if(!g)return[];
  bl.push(Bk.l('_⬆️ WINS = മുകളിലുള്ളയാളെ മറികടക്കാൻ തുടർജയം · ⬇️ LOSS = ഇത്രയും തോൽവി വന്നാൽ താഴെയുള്ളയാൾ മുന്നിൽ_'));return bl}
 async function shareGoals(kind){const bl=goalsBlocks(_gScope);if(!bl.length)return;if(kind==='txt')return waShare(withCredit(blocksText(bl)));curRep={type:'goals',o:{}};await makeOut('img',bl,'ludo-goals-'+_gScope+'-'+today())}
 
-/* ---------- v8.4: ⚔️ VS card ---------- */
+/* ---------- v8.6: ⚔️ VS card ---------- */
 let _vs={a:null,b:null,sc:'tour',n:10,w:7};
 function vsIds(){return catchRows('career').map(r=>r.id)}
 function vsInit(){const ids=vsIds();if(!_vs.a||!ids.includes(_vs.a))_vs.a=(curUser()&&ids.includes(curUser()))?curUser():ids[ids.length-1];
@@ -2272,10 +2317,10 @@ async function vsPoster(){toast('🖼 Poster തയ്യാറാക്കു�
   x.fillStyle=o.behind?'#f7dfa0':'#7ee2b0';x.font=`700 34px ${FONT}`;x.fillText(o.behind?`🎯 ${o.wins===Infinity?'—':o.wins} തുടർജയം വേണം${o.prob!=null?` · ${Math.round(o.prob)}% സാധ്യത`:''}`:`✅ ${o.gap.toFixed(2)}% മുന്നിൽ${o.prob!=null?` · ${Math.round(o.prob)}% സാധ്യത`:''}`,W/2,y+164)};
  row(vsCalc('tour'),740,`🏁 ${ord(curT())} Tournament`);row(oc,960,'🏛️ Career');
  const h=vsH2H();x.fillStyle='#c6d3e6';x.font=`600 30px ${FONT}`;if(h.n)x.fillText(`🤝 നേർക്കുനേർ ${h.n} കളി: ${pName(_vs.a)} ${h.la} · ${pName(_vs.b)} ${h.lb} തോൽവി`,W/2,1200);
- x.fillStyle='#1b3a63';x.fillRect(0,H-64,W,64);x.fillStyle='#b9c8dc';x.font=`500 24px ${FONT}`;x.fillText('🎲 Ludo Championship · '+dmy(today()),W/2,H-24);x.textAlign='left';
+ x.fillStyle='#1b3a63';x.fillRect(0,H-64,W,64);x.fillStyle='#b9c8dc';x.font=`500 24px ${FONT}`;x.fillText('🎲 '+(footText()||'Ludo Championship')+' · '+dmy(today()),W/2,H-24);c._ft=1;x.textAlign='left';
  curRep=null;showCanvasOut(c,'img','ludo-vs-'+_vs.a+'-'+_vs.b+'-'+today())}
 
-/* ---------- v8.4: 💡 Ludo King tips (Classic mode + our bylaw) ---------- */
+/* ---------- v8.6: 💡 Ludo King tips (Classic mode + our bylaw) ---------- */
 const TIPS=[
  ['📏','അടിസ്ഥാനം: Ludo King Classic',0,[
   '6 വീണാൽ മാത്രമേ കരു പുറത്തിറക്കാൻ പറ്റൂ. 6 വീണാൽ ഒരു roll കൂടി.',
@@ -2331,7 +2376,7 @@ function renderTips(){const b=$('tipsBox');if(!b)return;const n=TIPS.reduce((a,s
 function shareTip(){const all=TIPS.slice(2).flatMap(s=>s[3].map(t=>[s[0],t.replace(/<[^>]+>/g,'')]));const k=Math.floor(Math.random()*all.length);
  waShare(`🎲 *LUDO CHAMPIONSHIP*\n*💡 ഇന്നത്തെ Ludo tip*\n\n${all[k][0]} ${all[k][1]}`)}
 
-/* ---------- v8.4: 🔮 പ്രവചനം 2.0 + പ്രവചന മത്സരം ---------- */
+/* ---------- v8.6: 🔮 പ്രവചനം 2.0 + പ്രവചന മത്സരം ---------- */
 const PW={form:.40,tour:.35,career:.25,cb:.08};
 function sRand(str){let h=2166136261;for(const c of String(str)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%10000)/10000}
 function pickS(arr,seed){return arr[Math.floor(sRand(seed)*arr.length)%arr.length]}
@@ -2511,7 +2556,7 @@ async function predPoster(){const p=predict2();if(!p)return;toast('🖼 Poster �
   const cx=135,cy=y+72,R=52;x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();const pl=db.players.find(z=>z.id===r.id),im=await loadImg(pl&&pl.photo);if(im){const s=Math.max(2*R/im.width,2*R/im.height);x.drawImage(im,cx-im.width*s/2,cy-im.height*s/2,im.width*s,im.height*s)}else{x.fillStyle=colorOf(r.id);x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle='#0b1d36';x.font=`900 54px ${FONT}`;x.textAlign='center';x.fillText(pName(r.id)[0],cx,cy+19);x.textAlign='left'}x.restore();
   x.fillStyle='#fff';x.font=`800 40px ${FONT}`;x.fillText(pName(r.id).toUpperCase(),210,y+58);x.font=`800 34px ${FONT}`;x.fillStyle='#f7dfa0';x.fillText(`🏆 ${Math.round(r.win)}%`,600,y+58);x.fillStyle='#ff9aa6';x.fillText(`🍛 ${Math.round(r.food)}%`,800,y+58);
   if(fun){x.fillStyle='#c6d3e6';x.font=`500 27px ${FONT}`;x.fillText(funLine('food',r.food,d+r.id+'f'),210,y+108)}}
- x.fillStyle='#1b3a63';x.fillRect(0,H-64,W,64);x.fillStyle='#b9c8dc';x.font=`500 24px ${FONT}`;x.textAlign='center';x.fillText('വെറും രസത്തിന് 😄 · Ludo Championship',W/2,H-24);x.textAlign='left';
+ x.fillStyle='#1b3a63';x.fillRect(0,H-64,W,64);x.fillStyle='#b9c8dc';x.font=`500 24px ${FONT}`;x.textAlign='center';x.fillText('വെറും രസത്തിന് 😄 · '+(footText()||'Ludo Championship'),W/2,H-24);c._ft=1;x.textAlign='left';
  curRep=null;showCanvasOut(c,'img','ludo-prediction-'+d)}
 function predLeagueHtml(){const t=curT(),d=today(),me=curUser(),act=db.players.filter(x=>x.active),opt=(sel)=>`<option value="">—</option>`+act.map(p=>`<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
  const dl=dayLocked(d),dp=predsOf(t).filter(p=>p.kind==='day'&&p.date===d),mine=dp.find(p=>p.by===me);
@@ -2547,7 +2592,7 @@ function predBanner(){const me=curUser(),d=today();if(!me||db.tournament.closed|
  return has?`<div class="pbanner done" onclick="_pTab='league';go('predict')">🔮 ഇന്നത്തെ പ്രവചനം വെച്ചു ✅ · ആദ്യ കളി വരെ മാറ്റാം</div>`:`<div class="pbanner" onclick="_pTab='league';go('predict')">🔮 ഇന്നത്തെ പ്രവചനം വെക്കൂ! · ആദ്യ കളിക്ക് മുമ്പ് മാത്രം ›</div>`}
 function trollLine(d){if(!funOn())return'';const dd=dayDelta(d).rows.filter(r=>r.play>=3&&r.loss>=2);if(!dd.length)return'';const w=dd.slice().sort((a,b)=>b.loss-a.loss||pct(a.win,a.play)-pct(b.win,b.play))[0];return`😂 ${pName(w.id)}: ${deckLine(FUN.troll,'troll',w.id)}`}
 
-/* ===================== v8.4 ചിലവ് (Tea + Food spend) ===================== */
+/* ===================== v8.6 ചിലവ് (Tea + Food spend) ===================== */
 const SPEND={"cut":"2026-12-16","teaStart":"2023-09-17","foodStart":15,"tea":{"kabeer":[["2023-09-17",90],["2023-09-18",20],["2023-10-06",-70],["2023-10-07",40],["2023-10-11",90],["2023-10-12",40],["2023-10-13",80],["2023-10-15",85],["2023-10-17",40],["2023-10-19",40],["2023-10-21",70],["2023-10-25",40],["2023-10-26",20],["2023-10-28",55],["2023-11-10",40],["2023-11-13",30],["2024-02-15",105],["2024-02-19",317],["2024-04-26",85],["2024-04-27",40],["2024-05-02",60],["2024-05-08",20],["2024-05-09",40],["2024-05-11",130],["2025-04-22",50],["2025-04-24",50],["2025-04-26",80],["2025-05-04",80],["2025-05-10",65],["2025-05-15",10],["2025-05-16",40],["2025-05-17",40],["2025-05-18",90],["2025-05-30",31],["2025-06-01",85],["2025-06-02",50],["2025-06-03",50],["2025-06-05",50],["2025-06-09",30],["2025-06-13",90],["2025-06-16",80],["2025-06-18",40],["2025-06-26",20],["2025-06-27",40],["2025-07-27",90],["2025-09-05",35],["2025-09-07",45],["2025-09-09",35],["2025-09-12",100],["2025-09-13",60],["2025-09-16",35],["2025-09-17",40],["2025-09-20",40],["2025-09-21",30],["2025-09-24",40],["2025-09-25",40],["2025-09-30",30],["2025-10-07",40],["2025-10-11",40],["2025-10-12",80],["2025-10-15",40],["2025-10-17",40],["2025-10-20",40],["2025-10-24",40],["2025-10-25",50],["2025-10-26",40],["2025-10-27",70],["2025-10-29",50],["2025-11-01",40],["2025-11-05",60],["2025-12-03",40],["2025-12-04",100],["2025-12-05",30],["2025-12-18",100],["2025-12-28",271],["2026-01-07",90],["2026-01-09",50],["2026-01-18",50],["2026-01-19",30],["2026-01-30",30],["2026-01-31",45],["2026-02-02",40],["2026-02-03",50],["2026-02-07",40],["2026-02-12",30],["2026-02-13",80],["2026-02-18",80],["2026-04-09",90],["2026-04-13",50],["2026-04-14",40],["2026-04-16",40],["2026-04-21",40],["2026-04-22",40],["2026-04-28",90],["2026-05-05",30],["2026-05-09",60],["2026-05-18",35],["2026-05-19",70],["2026-05-22",100],["2026-05-23",30],["2026-05-25",30],["2026-05-27",40],["2026-05-30",40],["2026-06-04",100],["2026-06-06",40],["2026-06-08",30],["2026-06-09",30],["2026-06-12",50],["2026-06-15",80],["2026-06-16",50],["2026-06-17",90],["2026-07-12",40],["2026-07-16",40],["2026-07-17",50],["2026-07-18",30],["2026-07-21",50],["2026-07-22",40],["2026-07-25",50],["2026-07-26",100],["2026-07-29",50],["2026-08-03",50],["2026-08-08",50],["2026-08-09",60],["2026-08-13",100],["2026-08-15",100],["2026-08-16",50],["2026-08-17",80],["2026-08-18",40],["2026-08-19",30],["2026-08-20",40],["2026-08-21",80],["2026-08-22",100],["2026-08-23",50],["2026-08-24",80],["2026-08-28",40],["2026-09-01",40],["2026-09-08",120],["2026-09-11",30],["2026-09-13",50],["2026-09-15",40],["2026-09-16",40],["2026-09-21",95],["2026-09-26",50],["2026-09-27",50],["2026-09-29",40],["2026-10-02",50],["2026-10-05",40],["2026-10-06",80],["2026-10-10",50],["2026-10-12",50],["2026-10-14",40],["2026-10-15",50],["2026-10-16",40],["2026-10-17",100],["2026-10-19",80],["2026-10-21",50],["2026-10-25",70],["2026-10-26",40],["2026-10-27",50],["2026-10-29",50],["2026-10-30",65],["2026-10-31",100],["2026-11-02",40],["2026-11-03",40],["2026-11-04",50],["2026-11-05",40],["2026-11-06",40],["2026-11-07",50],["2026-11-08",40],["2026-11-09",40],["2026-11-10",40],["2026-11-11",40],["2026-11-12",40],["2026-11-16",80],["2026-11-19",40],["2026-11-21",50],["2026-11-22",50],["2026-11-25",30],["2026-11-26",50],["2026-11-28",40],["2026-11-29",50],["2026-12-02",80],["2026-12-06",80],["2026-12-08",100],["2026-12-09",40],["2026-12-15",40],["2026-12-16",40]],"sulfi":[["2023-09-17",90],["2023-09-18",40],["2023-09-21",40],["2023-10-21",30],["2025-04-18",55],["2025-04-22",45],["2025-04-23",100],["2025-04-30",55],["2025-05-04",40],["2025-05-06",30],["2026-07-12",50],["2026-07-13",40],["2026-07-20",50],["2026-07-27",50],["2026-07-28",50],["2026-07-30",50],["2026-08-03",50],["2026-08-04",40],["2026-08-09",110],["2026-08-11",80],["2026-08-19",40],["2026-08-26",50],["2026-08-27",50],["2026-08-28",30],["2026-09-01",40],["2026-09-11",40],["2026-09-16",40],["2026-09-20",60],["2026-09-22",50],["2026-09-26",50],["2026-10-02",40],["2026-10-04",40]],"jithesh":[["2023-09-17",50],["2024-02-19",93],["2024-04-27",30],["2025-09-04",30],["2025-09-10",30],["2025-09-13",45],["2025-09-18",40],["2025-10-05",50],["2025-10-12",100],["2025-10-21",50],["2025-10-22",35],["2025-10-25",50],["2025-10-30",50],["2025-11-01",40],["2025-11-08",35],["2025-12-10",80],["2025-12-11",40],["2025-12-18",45],["2025-12-21",50],["2026-01-27",40],["2026-01-28",40],["2026-01-30",30],["2026-02-05",40],["2026-02-07",40],["2026-03-28",80],["2026-04-02",80],["2026-04-21",40],["2026-04-23",40],["2026-04-28",40],["2026-05-14",70],["2026-06-02",250],["2026-06-05",50],["2026-09-10",80],["2026-09-15",75],["2026-09-17",90],["2026-09-22",50],["2026-09-23",50],["2026-09-26",90],["2026-10-03",40],["2026-10-09",50],["2026-10-10",50],["2026-10-21",50],["2026-10-23",50],["2026-10-24",60],["2026-10-26",40],["2026-10-27",40],["2026-11-02",40],["2026-11-04",50],["2026-11-05",70],["2026-11-06",40],["2026-11-10",40],["2026-11-19",40],["2026-11-22",40],["2026-11-28",40],["2026-11-29",40],["2026-11-30",80],["2026-12-09",40],["2026-12-12",50],["2026-12-14",60]],"fasal":[["2023-09-19",40],["2023-09-20",80],["2023-09-22",80],["2023-10-05",140],["2023-10-06",40],["2023-10-10",40],["2023-10-12",20],["2023-10-14",50],["2023-10-15",85],["2023-10-18",40],["2023-10-21",70],["2023-10-24",30],["2023-10-28",40],["2023-11-01",50],["2023-11-02",120],["2023-11-04",80],["2023-11-05",50],["2023-11-07",75],["2023-11-08",30],["2024-04-22",30],["2024-04-24",30],["2024-04-26",30],["2024-05-01",75],["2024-05-05",20],["2024-05-09",30],["2024-05-12",80],["2025-04-22",45],["2025-04-29",145],["2025-05-05",120],["2025-05-17",40],["2025-05-23",125],["2025-05-27",50],["2025-06-01",45],["2025-06-04",40],["2025-06-05",40],["2025-06-09",40],["2025-06-11",50],["2025-07-06",80],["2025-09-04",40],["2025-09-05",35],["2025-09-07",45],["2025-09-10",50],["2025-09-13",45],["2025-09-15",30],["2025-09-16",35],["2025-09-17",40],["2025-09-18",60],["2025-09-21",100],["2025-09-23",30],["2025-09-28",140],["2025-09-29",40],["2025-10-02",40],["2025-10-03",50],["2025-10-04",50],["2025-10-05",90],["2025-10-06",60],["2025-10-07",40],["2025-10-08",60],["2025-10-09",50],["2025-10-10",30],["2025-10-11",40],["2025-10-13",40],["2025-10-14",45],["2025-10-15",30],["2025-10-16",50],["2025-10-17",40],["2025-10-20",40],["2025-10-22",35],["2025-10-23",40],["2025-10-25",45],["2025-10-29",40],["2025-10-30",45],["2025-11-03",50],["2025-11-04",45],["2025-11-08",35],["2025-11-18",55],["2025-11-20",40],["2025-11-21",40],["2025-11-22",40],["2025-11-24",35],["2025-12-03",40],["2025-12-05",40],["2025-12-07",100],["2025-12-08",140],["2025-12-27",40],["2026-01-01",45],["2026-01-02",80],["2026-01-07",40],["2026-01-10",150],["2026-01-12",50],["2026-01-15",40],["2026-01-19",35],["2026-01-20",80],["2026-01-21",30],["2026-01-26",45],["2026-01-28",40],["2026-02-10",50],["2026-02-11",50],["2026-02-12",30],["2026-03-22",40],["2026-03-28",50],["2026-04-03",30],["2026-04-06",50],["2026-04-08",40],["2026-04-14",80],["2026-04-15",50],["2026-04-16",40],["2026-04-23",40],["2026-04-25",50],["2026-04-27",50],["2026-04-29",50],["2026-05-05",30],["2026-05-07",80],["2026-05-09",40],["2026-05-12",110],["2026-05-14",90],["2026-05-19",40],["2026-05-20",50],["2026-05-25",40],["2026-05-30",40],["2026-05-31",120],["2026-06-02",200],["2026-06-04",30],["2026-07-06",80],["2026-07-08",50],["2026-07-20",90],["2026-07-21",60],["2026-07-22",50],["2026-07-23",100],["2026-07-25",40],["2026-07-27",100],["2026-07-29",40],["2026-07-30",50],["2026-08-02",50],["2026-08-07",50],["2026-08-08",50],["2026-08-09",160],["2026-08-10",80],["2026-08-14",50],["2026-08-18",40],["2026-09-07",40],["2026-09-11",40],["2026-09-14",40],["2026-09-22",50],["2026-09-23",40],["2026-09-26",40],["2026-09-27",90],["2026-09-28",100],["2026-10-09",50],["2026-10-11",90],["2026-10-12",50],["2026-10-13",50],["2026-10-19",40],["2026-10-22",30],["2026-10-23",50],["2026-10-24",120],["2026-10-31",35],["2026-11-10",40],["2026-11-11",50],["2026-11-14",100],["2026-11-19",40],["2026-11-21",80],["2026-11-22",40],["2026-11-25",40],["2026-11-28",110],["2026-12-02",50],["2026-12-04",100],["2026-12-06",120],["2026-12-12",100],["2026-12-13",150],["2026-12-16",40]],"nishu":[["2024-05-01",45],["2024-05-05",40],["2024-05-08",40],["2024-05-11",50]]},"teaN":{"kabeer":193,"sulfi":33,"jithesh":60,"fasal":185,"nishu":4},"food":{"jithesh":[["2024-04-23",500],["2024-07-07",250],["2024-09-06",250],["2026-03-21",300],["2026-04-14",300],["2026-05-14",250],["2026-09-24",300]],"nishu":[["2024-04-23",500],["2024-05-24",250],["2024-07-07",250],["2024-07-27",250],["2024-08-15",250],["2024-09-06",250],["2024-12-18",250],["2025-01-17",250],["2025-02-22",250],["2025-04-06",300],["2025-04-24",250],["2025-05-11",250],["2025-06-01",250],["2025-07-12",250],["2025-09-08",250],["2025-10-03",250],["2025-10-22",250],["2025-11-14",250],["2025-12-08",250],["2026-01-14",300],["2026-02-27",250],["2026-04-14",300],["2026-04-28",300],["2026-05-14",250],["2026-07-15",250],["2026-08-12",250],["2026-08-23",250],["2026-09-06",250],["2026-10-07",300],["2026-10-22",250],["2026-11-01",250],["2026-11-17",250],["2026-12-05",250]],"kabeer":[["2024-04-23",250],["2024-05-24",250],["2024-06-19",250],["2024-08-15",250],["2024-10-03",250],["2024-11-11",250],["2024-12-18",250],["2025-02-05",250],["2025-03-14",250],["2025-05-11",250],["2025-06-01",250],["2025-06-17",250],["2025-07-12",250],["2025-08-18",200],["2025-09-08",250],["2025-10-03",250],["2025-11-14",250],["2026-01-14",300],["2026-05-15",50],["2026-05-31",200],["2026-08-01",250],["2026-08-23",250],["2026-11-01",250],["2026-11-17",250],["2026-12-05",250]],"fasal":[["2024-04-23",250],["2024-05-24",250],["2024-10-03",250],["2024-11-11",250],["2025-01-17",250],["2025-02-05",250],["2025-04-06",250],["2025-08-01",200],["2025-08-18",200],["2026-02-06",300],["2026-03-21",300],["2026-04-28",300],["2026-05-15",50],["2026-05-31",200],["2026-08-01",250],["2026-10-07",300]],"nasar":[["2024-05-24",250],["2024-06-19",250],["2024-07-27",250],["2025-06-17",250],["2025-08-01",200],["2025-10-22",250],["2025-12-08",250],["2026-10-22",250]],"sulfi":[["2025-02-22",250],["2025-03-14",250],["2025-04-06",50],["2025-04-24",250],["2026-07-15",250],["2026-08-12",250],["2026-09-06",250],["2026-09-24",300]],"suneer":[["2026-02-06",300]]}};
 const SP_RATE=250,SP_MING=100;
 /* ചായ WhatsApp കണക്കിൽ ഇല്ലാത്തവർ: Fasal+Jithesh ശരാശരി ₹7.80/തോൽവി · Nishu +10% · Nasar −18% */
@@ -2758,7 +2803,7 @@ RN.spend=o=>spRepSpend(o);RN.bill=o=>spRepBill(o);RN.svs=o=>spRepVs(o);
 (function(){const i=REPORTS.findIndex(r=>r[0]==='dues')+1;REPORTS.splice(i,0,['spend','💸','ചിലവ് ലീഗ്','ഒരു കളിക്ക് എത്ര? ആര് ATM?'],['bill','🧾','എന്റെ ബിൽ','ഒരാളുടെ ചായ, ഫുഡ്, ആകെ ചിലവ്'],['svs','🆚','ചിലവ് VS','രണ്ട് പേരുടെ ചിലവ് നേർക്കുനേർ'])})();
 (function(){const ra=window.renderAccounts;window.renderAccounts=function(){ra.apply(this,arguments);spRenderTab()};const rh=window.renderHome;window.renderHome=function(){rh.apply(this,arguments);spTickHome()}})();
 
-/* ===================== v8.4 combinational fun lines + day image ===================== */
+/* ===================== v8.6 combinational fun lines + day image ===================== */
 const TRS={
  teaPay:['ഇന്നത്തെ ചായ {n}-ന്റെ വക, ബാക്കിയുള്ളവർ ഊതിക്കുടിച്ചു, {n} മാത്രം കരഞ്ഞു 😂','{n} ഡൈസ് എറിഞ്ഞു, ഡൈസ് {n}-നെ നേരെ ചായക്കടയിലേക്ക് എറിഞ്ഞു 🎲','{n}-ന്റെ പേഴ്സിൽ നിന്ന് {x} പറന്നുപോയി, ചായക്കടക്കാരൻ ഇന്ന് ഹാപ്പി 🦅','ചായക്കടയുടെ ഇന്നത്തെ VIP {n} ആണ്, അടുത്ത തവണ സ്പെഷ്യൽ കസേര ഉറപ്പ് 🎫','ഗ്രൂപ്പ് മുഴുവൻ ചായ കുടിച്ചു, ബില്ല് മാത്രം {n} കുടിച്ചു 😵','{x} ആണ് {n} ഇന്ന് അടച്ച കളി ഫീസ്, അടുത്ത തവണ ഡിസ്കൗണ്ട് ചോദിക്ക് 🎟️','ഇന്നും {n} തന്നെ ചായക്കടയിൽ, കടക്കാരൻ ഇപ്പോൾ പേര് വിളിച്ചാണ് സ്വാഗതം 😂','{n}-ന്റെ {x} ഇന്ന് ചായക്കടയിലേക്ക് ടൂർ പോയി, ഇനി തിരിച്ചുവരില്ല 🚌','ഗ്ലാസ് കാലിയായി, കൂടെ {n}-ന്റെ പേഴ്സും കാലിയായി, ചായ മാത്രം ബാക്കി 💨','ഇന്നത്തെ ചായക്ക് പ്രത്യേക രുചി, {n}-ന്റെ കണ്ണീരിന്റെ ഉപ്പ് ചേർത്തിട്ടുണ്ട് 🧂','അടുത്ത തവണ ഞാനില്ല എന്ന് {n} പറയുന്നു, കഴിഞ്ഞ ആഴ്ചയും ഇതുതന്നെ പറഞ്ഞു 🙅','ചായക്കടക്കാരന്റെ ഇന്നത്തെ ATM {n} ആണ്, PIN പോലും ചോദിച്ചില്ല 🏧','{n}-ന്റെ UPI ഇന്ന് ചൂടായി, ചായയേക്കാൾ ചൂട് ആ പേഴ്സിനാണ് 🔥','ബിസ്കറ്റ് വാങ്ങാത്തത് {n}-ന്റെ ഭാഗ്യം, അല്ലെങ്കിൽ ബിൽ ഇരട്ടിയായേനെ 🍪','ഇന്ന് ചായക്കട ഓടിയത് {n}-ന്റെ ചിലവിൽ, കടക്കാരൻ നന്ദി പറഞ്ഞിട്ടുണ്ട് 🏪','{n}-ന്റെ പേഴ്സ് ഇന്ന് ഡയറ്റിലാണ്, പക്ഷേ ചായ ബിൽ അത് അറിഞ്ഞില്ല 🥗','ഇന്നത്തെ ചായ Sponsored by {n}, ഗ്രൂപ്പ് മുഴുവൻ കൈയടിച്ച് നന്ദി പറഞ്ഞു 📺','{x} കൊടുത്ത് {n} ഇന്ന് ഗ്രൂപ്പിന്റെ ചായ മന്ത്രിയായി സ്ഥാനമേറ്റു 🫖','{n} ഇന്ന് {x} ചായക്ക് കൊടുത്തു, ഡൈസ് ഇപ്പോഴും ചിരിക്കുന്നുണ്ട് 🎲😂','ചായ ബില്ല് കണ്ടപ്പോൾ {n}-ന്റെ മുഖത്തെ ചിരി പതുക്കെ മാഞ്ഞുപോയി 🥲','ഇന്നത്തെ ചായയുടെ ആവിയിൽ {n}-ന്റെ {x} പുകയായി പോയി 💨','{n} ചായ വാങ്ങി, ഗ്രൂപ്പ് ഫോട്ടോയിൽ ചിരിക്കാത്തത് അവൻ മാത്രം 📸','വീട്ടിൽ ചോദിച്ചാൽ ഓഫീസ് ചായ എന്ന് പറഞ്ഞാൽ മതി {n} 🤫','{n}-ന്റെ {x} കൊണ്ട് ഇന്ന് ഗ്രൂപ്പ് മുഴുവൻ സന്തോഷത്തോടെ ചായ കുടിച്ചു ☕'],
  teaStreak:['{d} ദിവസം തുടർച്ചയായി {n} തന്നെ ചായ വാങ്ങി, ഇതാണ് യഥാർത്ഥ ഹാട്രിക് 🎩','{n}-ന് ഇപ്പോൾ ചായക്കടയിൽ season ticket ആണ്, {d} ദിവസമായി മുടങ്ങാതെ 🎫','{d} ദിവസമായി ചായ {n}-ന്റെ വക മാത്രം, ആരെങ്കിലും ഇവനെ രക്ഷിക്കൂ 🆘','{n}-ന്റെ ചായ സീരിയൽ {d}-ാം എപ്പിസോഡിൽ എത്തി, അടുത്ത ഭാഗം നാളെ 📺','ചായക്കടക്കാരൻ {n}-ന് സ്വന്തമായി ഒരു കപ്പ് മാറ്റിവെച്ചു, {d} ദിവസത്തെ സേവനം 🏆','{d} ദിവസം തുടർച്ചയായി ചായ ഡ്യൂട്ടി, {n}-ന് ഒരു മെഡൽ കൊടുക്കണം 🏅','{n}-നെ വീട്ടുകാർ ഇപ്പോൾ ചായക്കടയിൽ വന്നാണ് അന്വേഷിക്കുന്നത്, {d} ദിവസമായി 🕵️','ചായ ലീഗിൽ {n} അജയ്യൻ, {d} ദിവസമായി കിരീടം ആർക്കും വിട്ടുകൊടുത്തില്ല 👑','{d} ദിവസത്തെ ചായ സ്ട്രീക്ക്, {n}-ന്റെ പേഴ്സ് ഇപ്പോൾ ICU-വിൽ ആണ് 🏥','{d} ദിവസം കഴിഞ്ഞു, {n}-ന്റെ പേരിൽ ചായക്കടയിൽ ബോർഡ് വെക്കാൻ സമയമായി 🪧'],
@@ -2823,7 +2868,7 @@ async function saveDayGames(){const tv=collectTea();if(Object.values(tv).some(v=
  const ct=window.collectTea;window.collectTea=()=>({});try{return await saveDay()}finally{window.collectTea=ct}}
 async function saveDayBoth(){const any=db.players.some(p=>{const a=$('dP-'+p.id);return a&&+a.value>0});if(any)return saveDay();return saveTea()}
 
-/* ===================== v8.4 career arrows + tournament wrap-up ===================== */
+/* ===================== v8.6 career arrows + tournament wrap-up ===================== */
 function careerAt(t){const base=careerRows(false),m={};base.forEach(r=>m[r.id]={id:r.id,play:r.play,loss:r.loss,first:r.first,last2:r.last2,tours:r.tours});
  allTours().forEach(a=>{if(a.no<=t)return;a.rows.forEach(r=>{const x=m[r.id];if(!x)return;x.play-=r.play;x.loss-=r.loss;x.tours--;if(a.winner===r.id)x.first--;if((a.last2||[]).includes(r.id))x.last2--})});
  return m}
@@ -2871,7 +2916,7 @@ RN.wrap=function(o){const T=allTours(),no=+o.no||(T.at(-1)||{}).no,a=T.find(x=>x
 RKEYS.includes('wrap')||RKEYS.push('wrap');R.wrap=o=>blocksText(RN.wrap(o));
 (function(){const i=REPORTS.findIndex(r=>r[0]==='tournament')+1;REPORTS.splice(i,0,['wrap','🏁','ടൂർണമെന്റ് സമാപനം','Career മാറ്റം, ട്രോൾ, ചായ, റെക്കോർഡ്'])})();
 
-/* ===================== v8.4 final lap · badge dates · safety ===================== */
+/* ===================== v8.6 final lap · badge dates · safety ===================== */
 /* ---------- 🏁 അവസാന ലാപ്പ് ---------- */
 const LAP={
  safe:['🔒 ബിരിയാണി ഉറപ്പായും ഫ്രീ, ഇനി സമാധാനമായി ചായ കുടിച്ച് കളിക്കാം 😎','🔒 Food zone നിന്നെ തൊടില്ല, പേഴ്സ് ഇനി സുഖമായി ഉറങ്ങട്ടെ','🔒 നീ സേഫ് ആണ്, ഇനി മറ്റുള്ളവരുടെ ടെൻഷൻ കണ്ട് ചിരിക്കാം 😂','🔒 ഹോട്ടലുകാരന് നിന്റെ നമ്പർ ഇനി ആവശ്യമില്ല, ആശ്വസിക്കാം'],
@@ -2992,6 +3037,251 @@ window.certBadge=function(id,bid){const b=badgeState(id).find(x=>x.id===bid);if(
  certOut({pl:id,ic:b.ic,title:b.name+(b.tiers.length>1?' · Level '+b.tier:''),desc,kindLabel:'BADGE OF HONOUR',date:w?w.date:today()})};
 /* new badge types: mark already-earned levels as history (no celebration flood) */
 (function(){const cf=window.checkFeats;window.checkFeats=function(){try{if(db.feats&&Object.keys(db.feats).length&&!(db.flags||{}).b84){const cur=computeFeats();for(const k in cur){const m=/^badge_(egg|escape|teashop)_(\d+)_(.+)$/.exec(k);if(m&&!db.feats[k]){const b=BADGES.find(x=>x.id===m[1]),ti=b.tiers.indexOf(+m[2]),w=badgeWhen(m[3],m[1])[ti];db.feats[k]={...cur[k],date:w?w.date:today(),hist:true}}}db.flags=db.flags||{};db.flags.b84=1}}catch(e){}return cf.apply(this,arguments)}})();
+
+function teaRows(d){const rows=[];db.players.forEach(p=>{const prev=balance(p.id,'Tea',shift(d,-1));let c=0,pay=0;db.accounts.forEach(a=>{if(a.player===p.id&&a.type==='Tea'&&a.date===d)a.payment?pay+=+a.amount:c+=+a.amount});if(prev||c||pay)rows.push({id:p.id,prev,c,pay,b:prev+c-pay})});return rows.sort((a,b)=>b.c-a.c||b.b-a.b)}
+function dayCard2(d){d=d||today();const c0=dayCard(d);// reuse top part: redraw tea box region
+ const t=tourOnDate(d),st=standings(t,d),W=1080,TR=teaRows(d),RH=st.length>5?110:122,yTea=266+st.length*RH+8;
+ let evs=[];try{evs=todayEvents(d)||[]}catch(e){}const lines=evs.filter(s=>/^☕/.test(s)).slice(0,1).concat(evs.filter(s=>!/^☕/.test(s))).slice(0,3);
+ const H=yTea+120+TR.length*58+60+lines.length*60+40,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F=FONT;
+ x.drawImage(c0,0,0,W,yTea,0,0,W,yTea);let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e2346');g.addColorStop(1,'#0a1730');x.fillStyle=g;x.fillRect(0,yTea,W,H-yTea);
+ let y=yTea;const bh=120+TR.length*58;x.fillStyle='rgba(225,189,100,.10)';rr(x,40,y,W-80,bh,24);x.fill();x.strokeStyle='rgba(225,189,100,.55)';x.lineWidth=2;rr(x,40,y,W-80,bh,24);x.stroke();
+ const tot=TR.reduce((n,r)=>n+r.c,0),due=TR.reduce((n,r)=>n+r.b,0);x.fillStyle='#f7dfa0';x.font=`800 32px ${F}`;x.fillText('☕ ചായ കണക്ക്',70,y+50);x.textAlign='right';x.font=`700 24px ${F}`;x.fillStyle='#bcdcff';x.fillText(`ഇന്ന് ₹${fmt(tot)} · ആകെ ബാക്കി ₹${fmt(due)}`,W-70,y+48);
+ x.fillStyle='#8ea3c2';x.font=`700 22px ${F}`;x.fillText('പഴയത്',620,y+84);x.fillText('+ ഇന്ന്',790,y+84);x.fillText('= ബാക്കി',W-70,y+84);x.textAlign='left';
+ y+=136;TR.forEach(r=>{if(r.c){x.fillStyle='rgba(225,189,100,.16)';rr(x,56,y-30,W-112,48,12);x.fill()}x.fillStyle='#fff';x.font=`800 30px ${F}`;x.fillText((r.c?'☕ ':'')+pName(r.id),74,y+4);x.textAlign='right';x.fillStyle='#dbe6f5';x.font=`600 30px ${F}`;x.fillText(fmt(r.prev),620,y+4);x.fillStyle=r.c?'#ffb86b':'#5f7393';x.font=`800 30px ${F}`;x.fillText(r.c?'+'+fmt(r.c):'—',790,y+4);if(r.pay){x.fillStyle='#3bc18b';x.font=`700 20px ${F}`;x.fillText('−'+fmt(r.pay)+' അടച്ചു',790,y+26)}x.fillStyle='#fff';x.font=`900 32px ${F}`;x.fillText(fmt(r.b),W-70,y+4);x.textAlign='left';y+=58});
+ y+=30;x.font=`600 27px ${F}`;for(const s of lines){let w='',ly=[];for(const wd of s.split(' ')){const t2=w?w+' '+wd:wd;if(x.measureText(t2).width>W-120){ly.push(w);w=wd}else w=t2}ly.push(w);x.fillStyle='#dbe6f5';ly.forEach((l,i)=>x.fillText(l,62,y+30+i*38));y+=ly.length*38+16}
+ const o=document.createElement('canvas');o.width=W;o.height=y+30;o.getContext('2d').drawImage(c,0,0);return o}
+function dayText2(d){d=d||today();const TR=teaRows(d);return'☕ *ചായ കണക്ക്*\n'+TR.map(r=>`${pName(r.id)} - ${fmt(r.prev)}${r.c?' + '+fmt(r.c):''}${r.pay?' − '+fmt(r.pay):''} = *${fmt(r.b)}*`).join('\n')}
+/* nila report */
+function nilaData(days_){days_=days_||nilaDays();const d=today(),from=shift(d,-days_),t=curT(),now=standings(t),old=standings(t,from),oR={};old.forEach((r,i)=>oR[r.id]=r);const S=db.settings,minS=S.minStandings||20;
+ const by=now.slice().sort((a,b)=>b.winPct-a.winPct||b.play-a.play),med=medalMap(now,'tour');
+ return by.map((r,i)=>{const o=oR[r.id]||{play:0,loss:0,winPct:0},rk0=old.slice().sort((a,b)=>b.winPct-a.winPct||b.play-a.play).findIndex(x=>x.id===r.id)+1;
+  const pd=playerDaily(r.id).filter(x=>x.t===t&&x.date>from).slice(-4),form=pd.map(x=>!x.play?'⚪':x.loss/x.play<=.2?'🟢':x.loss/x.play<=.35?'🟡':'🔴').join('');
+  let goal;const up=by[i-1];if(r.play<minS)goal=`സ്ഥാനം കിട്ടാൻ ${minS-r.play} കളി കൂടി`;else if(r.danger){const e=by.filter(x=>!x.danger).at(-1);goal=`രക്ഷപ്പെടാൻ ${wn(r,e)} തുടർ ജയം`}else if(i===0){const nx=by[1];goal=`ഒന്നാം സ്ഥാനം പോകാൻ ${lossesToDrop(r,nx)} തുടർ തോൽവി മതി`}else goal=`${pName(up.id)}-നെ കടക്കാൻ ${wn(r,up)} തുടർ ജയം`;
+  const tea=spLedger().filter(x=>x.id===r.id&&x.tp==='tea'&&!x.est&&x.d>from).reduce((n,x)=>n+x.v,0);
+  return{id:r.id,med:med[r.id]||'',pct:r.winPct,rk:i+1,rk0,dp:r.winPct-(o.winPct||0),g:r.play-o.play,l:r.loss-o.loss,form,goal,tea,danger:r.danger}})}
+const NILA={up:['ഫോം കൊള്ളാം, ഇങ്ങനെ പോയാൽ കിരീടം അടുത്ത് കാണാം 👀','ഡൈസ് ഇപ്പോൾ നിന്റെ കൂട്ടുകാരനാണ്, വിട്ടുകളയരുത് 🎲','കഴിഞ്ഞ ദിവസങ്ങളിൽ നീയായിരുന്നു ഗ്രൂപ്പിന്റെ ഹീറോ 🦸','മുകളിലുള്ളവർ ഇപ്പോൾ നിന്നെ പേടിയോടെ നോക്കുന്നുണ്ട് 😨','ഈ ഫോം നിലനിർത്തിയാൽ ട്രോഫിക്ക് സ്ഥലം ഒരുക്കിക്കോ 🏆','ഭാഗ്യദേവത ഇപ്പോൾ നിന്റെ വീട്ടിലാണ് താമസം, സൂക്ഷിച്ചോ 🧚'],
+ down:['കഴിഞ്ഞ ദിവസങ്ങൾ ഡിലീറ്റ് ചെയ്യാൻ ആപ്പിൽ ബട്ടൺ ഇല്ല 😂','ചായക്കടക്കാരൻ നിന്നെ ഓർത്ത് ഇപ്പോൾ വളരെ സന്തോഷിക്കുന്നുണ്ട് ☕','ഇനി തിരിച്ചുവരവിന്റെ സമയം, ഡൈസ് ഒന്ന് ഉഴിഞ്ഞിട്ട് എറിയ് 🙏','ലിഫ്റ്റ് തെറ്റായ ദിശയിലാണ് പോകുന്നത്, ബട്ടൺ മാറ്റി അമർത്ത് 🛗','ഡൈസുമായി ഒരു ചെറിയ ചർച്ച നടത്താൻ സമയമായി 🗣️','ഈ ദിവസങ്ങൾ നിന്റെ ഓർമ്മയിൽ നിന്ന് മായ്ച്ചുകളയാം 😅'],
+ same:['അനങ്ങാതെ നിൽക്കുന്നു, ഇതാണോ പ്ലാൻ? 😐','സ്ഥിരത നല്ലതാണ്, പക്ഷേ ഇടയ്ക്ക് മുകളിലേക്കും നോക്കണം 👆','ഒരു ഗിയർ കൂടി ഇട്ടാൽ മുകളിലേക്ക് കയറാം 🏎️','ടേബിളിൽ നിന്റെ സ്ഥലം ഉറച്ചുപോയോ? ഒന്ന് അനങ്ങിനോക്ക് 😂'],
+ food:['ബിരിയാണിയുടെ മണം അടുത്ത് വരുന്നുണ്ട്, സൂക്ഷിച്ചോ 🍛','ഹോട്ടലുകാരൻ നിന്റെ നമ്പർ ഇപ്പോഴേ തപ്പുന്നുണ്ട് 📞','food zone-ൽ നിന്ന് ഇറങ്ങാൻ ഇനി ജയം മാത്രമാണ് വഴി 🚪','പേഴ്സ് ഇപ്പോഴേ റെഡിയാക്കിക്കോ, അല്ലെങ്കിൽ ഡൈസിനോട് പ്രാർത്ഥിക്കൂ 🙏']};
+function nilaLine(n){const k=n.danger?'food':(n.rk0&&n.rk<n.rk0)||n.dp>0.3?'up':(n.rk0&&n.rk>n.rk0)||n.dp<-0.3?'down':'same',P=NILA[k],o=shuffleS(P,'nila|'+k);return o[(spDayN()+Object.keys(NILA).indexOf(k)+n.rk)%o.length]}
+function nilaCard(days_){days_=days_||nilaDays();const N=nilaData(days_),W=1080,CH=250,H=330+N.length*(CH+18)+40,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F=FONT;
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e2346');g.addColorStop(1,'#0a1730');x.fillStyle=g;x.fillRect(0,0,W,H);['#e5484d','#2fbf71','#3b82f6','#f5c542'].forEach((col,i)=>{x.fillStyle=col;x.fillRect(i*W/4,0,W/4,10)});
+ x.fillStyle='#e1bd64';rr(x,48,44,84,84,20);x.fill();x.drawImage(drawIcon(192,false),54,50,72,72);x.fillStyle='#f7dfa0';x.font=`800 28px ${F}`;x.fillText('LUDO CHAMPIONSHIP',150,78);x.fillStyle='#fff';x.font=`800 46px ${F}`;x.fillText('🧭 നില റിപ്പോർട്ട്',150,128);
+ x.textAlign='right';x.font=`800 34px ${F}`;x.fillText(dmy(shift(today(),-days_+1)).slice(0,5)+' – '+dmy(today()).slice(0,5),W-48,86);x.fillStyle='#9fb3cf';x.font=`600 26px ${F}`;x.fillText(ord(curT())+' · '+days_+' ദിവസം',W-48,124);x.textAlign='left';
+ const G=N.reduce((n,r)=>n+r.g,0),best=N.slice().sort((a,b)=>b.dp-a.dp)[0],worst=N.slice().sort((a,b)=>a.dp-b.dp)[0],teaT=N.reduce((n,r)=>n+r.tea,0);
+ x.fillStyle='rgba(114,183,255,.12)';rr(x,40,158,W-80,120,22);x.fill();x.fillStyle='#dbe6f5';x.font=`700 28px ${F}`;x.fillText(`🎲 ${G} കളി · ☕ ₹${fmt(teaT)}`,70,204);x.fillText(`🔥 മികച്ചത്: ${pName(best.id)}   😩 മോശം: ${pName(worst.id)}`,70,252);
+ let y=300;N.forEach(n=>{x.fillStyle=n.danger?'rgba(229,72,77,.13)':n.rk===1?'rgba(225,189,100,.14)':'rgba(255,255,255,.05)';rr(x,40,y,W-80,CH,24);x.fill();if(n.danger||n.rk===1){x.fillStyle=n.danger?'#e5484d':'#e1bd64';rr(x,40,y,10,CH,5);x.fill()}
+  x.fillStyle='#fff';x.font=`44px ${F}`;x.fillText(n.med,66,y+62);x.font=`800 38px ${F}`;x.fillText(pName(n.id),130,y+60);const w1=x.measureText(pName(n.id)).width;
+  const dr=n.rk0?n.rk0-n.rk:0;if(dr){x.fillStyle=dr>0?'#3bc18b':'#ff5d6c';x.font=`900 30px ${F}`;x.fillText((dr>0?'↑':'↓')+Math.abs(dr),130+w1+16,y+58)}
+  x.textAlign='right';x.fillStyle=n.rk===1?'#f7dfa0':'#fff';x.font=`900 40px ${F}`;x.fillText(p2(n.pct)+'%',W-70,y+60);x.font=`800 24px ${F}`;x.fillStyle=n.dp>=0?'#3bc18b':'#ff5d6c';x.fillText((n.dp>=0?'+':'−')+Math.abs(n.dp).toFixed(2),W-70,y+92);x.textAlign='left';
+  x.fillStyle='#bcd0ea';x.font=`600 26px ${F}`;x.fillText(`${days_} ദിവസം: ${n.g} കളി, ${n.l} തോൽവി   ${n.form}${n.tea?'   ☕ ₹'+fmt(n.tea):''}`,70,y+106);
+  x.fillStyle='#f7dfa0';x.font=`700 27px ${F}`;x.fillText('🎯 '+n.goal,70,y+152);x.fillStyle='#dbe6f5';x.font=`600 25px ${F}`;x.fillText('😂 '+nilaLine(n),70,y+200);y+=CH+18});
+ return c}
+/* ---------- nila: period = since last share (2–7 days) ---------- */
+function nilaDays(){const L=(db.flags||{}).nilaLast;if(!L)return 3;return Math.min(7,Math.max(2,days(L,today())))}
+function nilaMark(){db.flags=db.flags||{};db.flags.nilaLast=today();save()}
+RN.nila=function(o){const n=+o.n||nilaDays(),N=nilaData(n),bl=[Bk.t('🧭 നില റിപ്പോർട്ട്',`${dmy(shift(today(),-n+1))} – ${dmy(today())} · ${n} ദിവസം · ${ord(curT())}`)];if(!N.length)return bl.concat(Bk.l('കണക്ക് ഇല്ല'));
+ const G=N.reduce((s,r)=>s+r.g,0),best=N.slice().sort((a,b)=>b.dp-a.dp)[0],worst=N.slice().sort((a,b)=>a.dp-b.dp)[0],teaT=N.reduce((s,r)=>s+r.tea,0);
+ bl.push(Bk.l(`🎲 ${G} കളി · ☕ ₹${fmt(teaT)} · 🔥 ${NM(best.id)} · 😩 ${NM(worst.id)}`));
+ N.forEach(r=>{const dr=r.rk0?r.rk0-r.rk:0;bl.push(Bk.l(`${r.med} *${NM(r.id)}* ${p2(r.pct)}% (${r.dp>=0?'+':'−'}${Math.abs(r.dp).toFixed(2)})${dr?' '+(dr>0?'↑':'↓')+Math.abs(dr):''}\n   ${r.g} കളി, ${r.l} തോൽവി ${r.form}${r.tea?' · ☕ ₹'+fmt(r.tea):''}\n   🎯 ${r.goal}\n   😂 ${nilaLine(r)}`))});return bl};
+RKEYS.includes('nila')||RKEYS.push('nila');R.nila=o=>blocksText(RN.nila(o));
+(function(){const i=REPORTS.findIndex(r=>r[0]==='daily')+1;REPORTS.splice(i,0,['nila','🧭','നില റിപ്പോർട്ട്','2–4 ദിവസം: ഓരോരുത്തരും എവിടെ, അടുത്ത ലക്ഷ്യം']);const j=REPORTS.findIndex(r=>r[0]==='period')+1;REPORTS.splice(j,0,['year','🎆','വർഷ റിപ്പോർട്ട്','ഒരു വർഷത്തെ മുഴുവൻ ലുഡോ'])})();
+
+/* ---------- daily report: full tea ledger (old + today = due) ---------- */
+(function(){const dl=RN.daily;RN.daily=function(o){const bl=dl.apply(this,arguments);try{const d=o.date||today(),TR=teaRows(d);const i=bl.findIndex(b=>b.k==='line'&&/^☕ ഇന്നത്തെ ചായ/.test(b.t||''));if(i>=0)bl.splice(i,1);
+  if(TR.length&&o.summary!==false){bl.push(Bk.s('☕ ചായ കണക്ക്'));TR.forEach(r=>bl.push(Bk.l(`${r.c?'☕ ':''}${pName(r.id)} - ${fmt(r.prev)}${r.c?' + '+fmt(r.c):''}${r.pay?' − '+fmt(r.pay):''} = *${fmt(r.b)}*`)));bl.push(Bk.l(`💰 ഇന്ന് ₹${fmt(TR.reduce((n,r)=>n+r.c,0))} · ആകെ ബാക്കി ₹${fmt(TR.reduce((n,r)=>n+r.b,0))}`))}}catch(e){}return bl}})();
+
+/* ---------- images for daily (with tea ledger) and nila ---------- */
+(function(){const ri=window.renderRepImg;window.renderRepImg=function(){if(curRep&&(curRep.type==='daily'||curRep.type==='nila')){const tp=curRep.type;setTimeout(()=>{const im=$('repImg');if(!im)return;try{im.src=(tp==='daily'?dayCard2(curRep.o.date):nilaCard(+curRep.o.n||nilaDays())).toDataURL('image/jpeg',.85);$('repImgBox').classList.remove('err')}catch(e){ri()}},60);return}return ri.apply(this,arguments)};
+ const mo=window.makeOut;window.makeOut=async function(kind,blocks,name){if(!blocks&&curRep&&(curRep.type==='daily'||curRep.type==='nila')){if(!await shareChecks(curRep.type,curRep.o))return;toast(kind==='pdf'?'📄 PDF തയ്യാറാക്കുന്നു…':'🖼 Image തയ്യാറാക്കുന്നു…');await new Promise(r=>setTimeout(r,30));if(curRep.type==='nila')nilaMark();return showCanvasOut(curRep.type==='daily'?dayCard2(curRep.o.date):nilaCard(+curRep.o.n||nilaDays()),kind,name||('ludo-'+curRep.type+'-'+today()))}return mo.apply(this,arguments)};
+ const ws=window.waShare;window.waShare=function(t){try{if(curRep&&curRep.type==='nila'&&$('modal').classList.contains('open'))nilaMark()}catch(e){}return ws.apply(this,arguments)}})();
+
+/* ---------- Home: nila reminder + year card ---------- */
+function homeExtra(dd){dd=dd||today();let h='';
+ try{const L=(db.flags||{}).nilaLast,gap=L?days(L,dd):99;if(!db.tournament.closed&&gap>=3&&standings(curT()).length>=3)h+=`<div class="sptick home" onclick="openReport('nila')">🧭 നില റിപ്പോർട്ട് അയക്കാൻ സമയമായി${L?' ('+gap+' ദിവസമായി)':''} <span class="go">›</span></div>`}catch(e){}
+ try{const d=dd,md=d.slice(5),y=md==='12-31'?d.slice(0,4):(md<='01-02'?String(+d.slice(0,4)-1):null);if(y)h=`<div class="card lapcard" onclick="openReport('year',{n:${y}})" style="cursor:pointer"><h2>🎆 ${y}-ലെ ലുഡോ റിപ്പോർട്ട് തയ്യാർ!</h2><p class="small">വർഷത്തിലെ ജേതാക്കൾ, ATM, മികച്ച ദിവസം, ബാഡ്ജുകൾ — ഗ്രൂപ്പിൽ share ചെയ്യൂ 🎉</p></div>`+h}catch(e){}
+ const ex=$('homeExtra');if(ex)ex.innerHTML=h}
+(function(){const rh=window.renderHome;window.renderHome=function(){rh.apply(this,arguments);try{homeExtra()}catch(e){}}})();
+
+/* ---------- 🎆 year report ---------- */
+RN.year=function(o){const y=String(o.n&&+o.n>2000?o.n:(today().slice(5)<='01-02'?+today().slice(0,4)-1:today().slice(0,4))),in_=d=>d&&d.slice(0,4)===y;
+ const bl=[Bk.t(`🎆 ${y}-ലെ ലുഡോ`,'Ludo Championship · വർഷ റിപ്പോർട്ട്')];
+ const T=allTours().filter(a=>in_(a.end)),W={},F={};T.forEach(a=>{if(a.winner)W[a.winner]=(W[a.winner]||0)+1;(a.last2||[]).forEach(id=>F[id]=(F[id]||0)+1)});
+ const P={};let best=null,worst=null,G=0;db.players.forEach(p=>{playerDaily(p.id).forEach(d=>{if(!in_(d.date))return;const r=P[p.id]=P[p.id]||{id:p.id,play:0,loss:0,days:0};r.play+=d.play;r.loss+=d.loss;r.days++;if(d.gap<=1){if(!d.loss&&(!best||d.play>best.play))best={id:p.id,...d};if(!worst||d.loss>worst.loss)worst={id:p.id,...d}}})});
+ const rows=Object.values(P).filter(r=>r.play>0).map(r=>({...r,pct:lpct(r.play-r.loss,r.play)})).sort((a,b)=>b.pct-a.pct);G=rows.reduce((n,r)=>n+r.play,0);
+ bl.push(Bk.l(`🏁 ${T.length} ടൂർണമെന്റ് · 👥 ${rows.length} പേർ · 🎲 ഏകദേശം ${fmt(Math.round(G/4))} കളി`));
+ if(rows.length)bl.push(Bk.s('📊 വർഷത്തെ ജയ ശതമാനം'),Bk.tb(['  ','NAME','കളി','%'],rows.map((r,i)=>[i===rows.length-1&&rows.length>2?'🥚':['🏆','🥈','🥉','🏅','🌟','👍'][i]||'👍',NM(r.id),fmt(r.play),p2(r.pct)]),{align:'llrr',ids:rows.map(r=>r.id),name:1,mark:rows.map((r,i)=>i===0?'gold':'')}));
+ const wl=Object.entries(W).sort((a,b)=>b[1]-a[1]);if(wl.length)bl.push(Bk.s('🏆 ടൂർണമെന്റ് ജേതാക്കൾ'),Bk.l(wl.map(([id,n])=>`${NM(id)} ${n}×`).join(' · ')));
+ const fl=Object.entries(F).sort((a,b)=>b[1]-a[1]);if(fl.length)bl.push(Bk.l(`🍛 Food zone: ${fl.map(([id,n])=>`${NM(id)} ${n}×`).join(' · ')}`));
+ try{const L=spLedger().filter(x=>in_(x.d)),m={};L.forEach(x=>{const r=m[x.id]=m[x.id]||{tea:0,food:0};r[x.tp]+=x.v});const sl=Object.entries(m).map(([id,v])=>({id,...v,t:v.tea+v.food})).sort((a,b)=>b.t-a.t);
+  if(sl.length){const tt=sl.reduce((n,r)=>n+r.t,0);bl.push(Bk.s('💸 വർഷത്തെ ചിലവ്'),Bk.l(`☕ ₹${fmt(sl.reduce((n,r)=>n+r.tea,0))} + 🍛 ₹${fmt(sl.reduce((n,r)=>n+r.food,0))} = *₹${fmt(tt)}* (${spBiri(tt)} ബിരിയാണി 🍗)`),Bk.l(`🏧 വർഷത്തിന്റെ ATM: *${NM(sl[0].id)}* ₹${fmt(sl[0].t)}${spIsEst(sl[0].id)?' (≈)':''}`))}}catch(e){}
+ if(best)bl.push(Bk.s('⭐ ഓർമ്മയിലെ ദിവസങ്ങൾ'),Bk.l(`🌟 മികച്ച ദിവസം: *${NM(best.id)}* ${dmy(best.date)} — ${best.play} കളി, ഒരു തോൽവിയുമില്ല`));
+ if(worst&&worst.loss)bl.push(Bk.l(`😵 കഠിന ദിവസം: *${NM(worst.id)}* ${dmy(worst.date)} — ${worst.loss} തോൽവി 😂`));
+ try{const bc={};db.players.forEach(p=>BADGES.forEach(b=>{(badgeWhen(p.id,b.id)||[]).forEach(w=>{if(w&&in_(w.date))bc[p.id]=(bc[p.id]||0)+1})}));const bx=Object.entries(bc).sort((a,b)=>b[1]-a[1]);if(bx.length)bl.push(Bk.l(`🎖️ ഈ വർഷം കൂടുതൽ ബാഡ്ജ്: *${NM(bx[0][0])}* (${bx[0][1]})${bx[1]?' · '+NM(bx[1][0])+' ('+bx[1][1]+')':''}`))}catch(e){}
+ if(rows.length){const top=rows[0],egg=rows[rows.length-1];bl.push(Bk.g(),Bk.l(`🎉 ${pName(top.id)}-ന് ${y}-ലെ കിരീടം, ${pName(egg.id)}-ന് ${y}-ലെ മുട്ട 🥚 — പുതുവർഷത്തിൽ കളി മാറുമോ? 😂`),Bk.l(`🎆 എല്ലാവർക്കും പുതുവത്സരാശംസകൾ! ${+y+1}-ൽ കാണാം 🎲`))}
+ return bl};
+RKEYS.includes('year')||RKEYS.push('year');R.year=o=>blocksText(RN.year(o));
+
+/* ---------- 👋 first open of the day: personal status popup (auto-close 8s) ---------- */
+function myPop(id){const st=standings(curT());if(st.length<3)return null;const by=st.slice().sort((a,b)=>b.winPct-a.winPct||b.play-a.play),i=by.findIndex(r=>r.id===id);if(i<0)return null;const r=by[i];
+ const yd=playerDaily(id).filter(x=>x.date<today()&&x.t===curT()).at(-1),tb=balance(id,'Tea'),fb=balance(id,'Food'),items=[],minS=db.settings.minStandings||20;
+ if(r.play<minS)items.push(`⏳ സ്ഥാനം കിട്ടാൻ ഇനി ${minS-r.play} കളി കൂടി`);
+ if(i===0&&by[1])items.push(`👑 നീ ഒന്നാമൻ · ${lossesToDrop(r,by[1])} തുടർ തോൽവി വന്നാൽ ${pName(by[1].id)} മുന്നിൽ കയറും`);
+ if(r.danger){const e=by.filter(x=>!x.danger).at(-1);if(e)items.push(`🚨 നീ ഇപ്പോൾ food zone-ൽ · രക്ഷപ്പെടാൻ ${wn(r,e)} തുടർ ജയം (${pName(e.id)}-നെ കടക്കണം)`)}else{const z=by.filter(x=>x.danger).sort((a,b)=>b.winPct-a.winPct)[0];if(z)items.push(`🛡️ ${lossesToDrop(r,z)} തുടർ തോൽവി വന്നാൽ food zone`)}
+ if(i>0)items.push(`⬆️ ${pName(by[i-1].id)}-നെ കടക്കാൻ ${wn(r,by[i-1])} തുടർ ജയം`);
+ if(by[i+1]){const me={win:r.win,play:r.play+1,winPct:lpct(r.win,r.play+1)},w=wn(by[i+1],me);items.push(w?`⬇️ നീ 1 തോൽക്കുകയും ${pName(by[i+1].id)} ${w} ജയിക്കുകയും ചെയ്താൽ നിന്നെ കടക്കും`:`⬇️ നീ ഒരു കളി തോറ്റാൽ ${pName(by[i+1].id)} നിന്നെ കടക്കും ⚠️`)}
+ if(tb>0||fb>0)items.push(`💰 അടക്കാനുള്ളത്: ${tb>0?'☕ ₹'+fmt(tb):''}${tb>0&&fb>0?' · ':''}${fb>0?'🍛 ₹'+fmt(fb):''}`);
+ return{name:pName(id),rk:i+1,n:by.length,pct:r.winPct,play:r.play,loss:r.loss,danger:r.danger,yd,items:items.slice(0,5),line:nilaLine({id,danger:r.danger,rk:i+1,rk0:i+1,dp:0})}}
+function hiWord(){const h=new Date().getHours();return h<12?'സുപ്രഭാതം':h<16?'ഗുഡ് ആഫ്റ്റർനൂൺ':h<20?'ശുഭ സായാഹ്നം':'ശുഭ രാത്രി'}
+function showMyPop(id){const p=myPop(id);if(!p)return;const old=$('mypop');if(old)old.remove();const el=document.createElement('div');el.id='mypop';el.onclick=e=>{if(e.target===el)el.remove()};
+ el.innerHTML=`<div class="mpbox"><div class="mphead"><div><small>${hiWord()} 👋</small><b>${esc(p.name)}</b></div><button onclick="document.getElementById('mypop').remove()">✕</button></div>
+ <div class="mpstat ${p.danger?'dz':''}"><div><small>സ്ഥാനം</small><b>#${p.rk}<i>/${p.n}</i></b></div><div><small>Win %</small><b>${p2(p.pct)}</b></div><div><small>കളി</small><b>${p.play}</b></div><div><small>തോൽവി</small><b>${p.loss}</b></div></div>
+ ${p.yd?`<div class="mpy">📅 കഴിഞ്ഞ കളി ദിവസം (${dmy(p.yd.date)}): ${p.yd.play} കളി, ${p.yd.loss} തോൽവി</div>`:''}<div class="mpt">ശ്രദ്ധിക്കാൻ</div>${p.items.map(t=>`<div class="mpi">${esc(t)}</div>`).join('')}<div class="mpl">😂 ${esc(p.line)}</div><div class="mpbar"><span></span></div><small class="mpc">8 സെക്കൻഡിൽ തനിയെ അടയും · ✕ അമർത്തി ഇപ്പോൾ അടയ്ക്കാം</small></div>`;
+ document.body.appendChild(el);requestAnimationFrame(()=>{const s=el.querySelector('.mpbar span');if(s){s.style.width='0%'}});setTimeout(()=>{const x=$('mypop');if(x)x.remove()},8000)}
+function maybeMyPop(tries){tries=tries||0;try{const id=curUser(),k='ludoPopDay';if(!id||localStorage.getItem(k)===today()||db.tournament.closed)return;
+ if(($('modal')&&$('modal').classList.contains('open'))||($('dlg')&&$('dlg').classList.contains('open'))||document.querySelector('.cele,.celebrate')){if(tries<30)setTimeout(()=>maybeMyPop(tries+1),1500);return}
+ if(!myPop(id))return;localStorage.setItem(k,today());showMyPop(id)}catch(e){}}
+setTimeout(()=>maybeMyPop(),2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>maybeMyPop(),1500)});
+
+/* ===================== v8.6 day game troll + managed-by footer ===================== */
+const FULLNAME={nasar:'Nasar Edasseri',kabeer:'Kabeer Kizhisseri',nishu:'Nishad Kizhisseri'};
+function footText(){const id=curUser();if(!id||id==='fasal')return null;return'Ludo Championship · Managed by '+(FULLNAME[id]||pName(id))}
+const DAYG={
+ lose:['{n} ഇന്ന് {l} തവണ തോറ്റു, ഡൈസിനോട് ഒന്ന് സംസാരിക്കാൻ സമയമായി 🎲','ഇന്ന് {n}-ന്റെ ദിവസമായിരുന്നില്ല, {l} തോൽവി കൊണ്ട് എതിരാളികൾ ഹാപ്പി 😂','{n}-ന്റെ കരുക്കൾ ഇന്ന് {l} തവണ വീട്ടിൽ നിന്ന് പുറത്തായി 🚪','{l} തോൽവി കഴിഞ്ഞ് {n} ഇപ്പോൾ നക്ഷത്രഫലം വായിക്കുന്നുണ്ട് ⭐','ഇന്നത്തെ ഉദാരമനസ്കൻ {n}, {l} ജയം മറ്റുള്ളവർക്ക് സമ്മാനിച്ചു 🎁','{n}, ഇന്നത്തെ {l} തോൽവി നാളെ ജയം കൊണ്ട് മായ്ക്കണം 💪','ഡൈസ് ഇന്ന് {n}-നെ {l} തവണ ചതിച്ചു, നാളെ മാറ്റി നോക്ക് 😅','{n} ഇന്ന് {l} തോൽവി വാങ്ങി, ചായക്കടക്കാരൻ ഇപ്പോഴേ ചിരിക്കുന്നു ☕'],
+ star:['⭐ {n} ഇന്ന് {p} കളിയിൽ {w} ജയം, ഇന്നത്തെ യഥാർത്ഥ താരം 👏','⭐ ഇന്ന് {n}-നെ തടയാൻ ആർക്കും പറ്റിയില്ല, {w}/{p} ജയം 🔥','⭐ {n}-ന്റെ ഡൈസ് ഇന്ന് മാജിക് കാണിച്ചു, {w} ജയം ✨','⭐ കൈയടി {n}-ന്, ഇന്നത്തെ കളിയിൽ ഒരു പടി മുന്നിൽ 👏'],
+ jump:['📈 {n} ഇന്ന് {k} സ്ഥാനം കയറി, ഇതാണ് ശരിക്കും തിരിച്ചുവരവ് 💪','📈 ഇന്നത്തെ വലിയ കുതിപ്പ് {n}-ന്റേത്, {k} പടി മുകളിലേക്ക് 🚀','📈 {n} ഇന്ന് {k} പേരെ പിന്നിലാക്കി, മുകളിലുള്ളവർ സൂക്ഷിച്ചോ 👀'],
+ drop:['📉 {n} ഇന്ന് {k} സ്ഥാനം താഴേക്ക് വീണു, നാളെ തിരിച്ചുപിടിക്കണം 😅','📉 ലിഫ്റ്റ് തെറ്റായ ദിശയിൽ, {n} ഇന്ന് {k} പടി താഴേക്ക് 🛗']};
+function dgLine(k,id,v){const P=DAYG[k],o=shuffleS(P,'dg|'+k);let t=o[(spDayN()+id.length)%o.length];return t.replace(/\{(\w)\}/g,(_,c)=>v[c]!=null?v[c]:'')}
+function dayGameLines(d){d=d||today();const rows=dayDelta(d).rows.filter(r=>r.play>0);if(!rows.length)return[];const out=[];
+ try{const t=tourOnDate(d),a=standings(t,shift(d,-1)),b=standings(t,d),ra={},rb={};a.slice().sort((x,y)=>y.winPct-x.winPct||y.play-x.play).forEach((r,i)=>ra[r.id]=i+1);b.slice().sort((x,y)=>y.winPct-x.winPct||y.play-x.play).forEach((r,i)=>rb[r.id]=i+1);
+  const mv=Object.keys(rb).filter(id=>ra[id]).map(id=>({id,k:ra[id]-rb[id]})).sort((x,y)=>y.k-x.k);if(mv[0]&&mv[0].k>=2)out.push({s:mv[0].k,txt:dgLine('jump',mv[0].id,{n:pName(mv[0].id),k:mv[0].k})});const dn=mv.at(-1);if(dn&&dn.k<=-2)out.push({s:-dn.k-0.5,txt:dgLine('drop',dn.id,{n:pName(dn.id),k:-dn.k})})}catch(e){}
+ const lo=rows.slice().sort((x,y)=>y.loss-x.loss||x.win-y.win)[0];if(lo&&lo.loss>=2)out.push({s:lo.loss/2,txt:'😩 '+dgLine('lose',lo.id,{n:pName(lo.id),l:lo.loss})});
+ const st=rows.filter(r=>r.play>=3).sort((x,y)=>(y.win/y.play)-(x.win/x.play)||y.win-x.win)[0];if(st&&st.win/st.play>=.75)out.push({s:st.win/2,txt:dgLine('star',st.id,{n:pName(st.id),w:st.win,p:st.play})});
+ // alternate loser-troll and appreciation by day so it is not always the same kind
+ const pref=spDayN(d)%2?/^(📈|⭐)/:/^(😩|📉)/;out.sort((x,y)=>(pref.test(y.txt)-pref.test(x.txt))||y.s-x.s);return out.map(x=>x.txt)}
+(function(){const te=window.todayEvents;window.todayEvents=function(d){let a=[];try{a=te.apply(this,arguments)||[]}catch(e){}if(!funOn())return a;try{const game=a.filter(s=>!/^☕/.test(s));if(!game.length){const g=dayGameLines(d);if(g.length){const i=a.findIndex(s=>/^☕/.test(s));a=a.slice(0,i<0?0:i+1).concat(g.slice(0,1)).concat(a.slice(i<0?0:i+1))}}}catch(e){}return a}})();
+
+/* ---------- footer on every image ---------- */
+function addFooter(cv){if(!cv||cv._ft)return cv;const MANAGED=footText();if(!MANAGED){cv._ft=1;return cv}const W=cv.width,c=document.createElement('canvas');c.width=W;c.height=cv.height+56;const x=c.getContext('2d');x.drawImage(cv,0,0);x.fillStyle='#0b1a33';x.fillRect(0,cv.height,W,56);x.fillStyle='#8ea3c2';x.font=`500 ${Math.round(W/50)}px ${FONT}`;x.textAlign='center';x.fillText('🎲 '+MANAGED,W/2,cv.height+36);c._ft=1;return c}
+(function(){const sc=window.showCanvasOut;window.showCanvasOut=function(cv,...r){return sc.call(this,addFooter(cv),...r)};
+ const bc=window.blocksCanvas;window.blocksCanvas=function(){const c=bc.apply(this,arguments);c._ft=1;return c};
+ const d2=window.dayCard2;window.dayCard2=function(){return addFooter(d2.apply(this,arguments))};const nc=window.nilaCard;window.nilaCard=function(){return addFooter(nc.apply(this,arguments))};
+ const mc=window.makeCert;window.makeCert=async function(o){const c=await mc.apply(this,arguments);c._ft=1;const MANAGED=footText();if(MANAGED)try{const x=c.getContext('2d');x.fillStyle='#8ea3c2';x.font=`500 20px ${FONT}`;x.textAlign='center';x.fillText(MANAGED,c.width/2,c.height-70);x.textAlign='left';c._ft=1}catch(e){}return c}})();
+
+/* ===================== v8.6b: text footer, receipts, reminders ===================== */
+/* 1. WhatsApp text footer (none on Fasal's phone) */
+window.withCredit=function(t){const f=footText();return f?t+'\n\n_🎲 '+f+'_':t};
+/* 2. receipt after a payment is recorded -> one combined message to the group */
+function receiptText(nw){const d=nw[0].date;return`✅ *പൈസ കിട്ടി* · ${dmy(d)}\n`+nw.map(a=>{const b=balance(a.player,a.type);return`${pName(a.player)} ${a.type==='Tea'?'ചായ':'ഫുഡ്'} ₹${fmt(+a.amount)} · ${b>0?'ബാക്കി ₹'+fmt(b):'ബാക്കി ഇല്ല 🎉'}`}).join('\n')+'\nനന്ദി 🙏'}
+function sendReceipt(){const nw=window._rcpt;if(!nw||!nw.length)return;closeModal();waShare(withCredit(receiptText(nw)))}
+function rcptSheet(nw){window._rcpt=nw;const t=withCredit(receiptText(nw));
+  openSheet(`<div class="row"><h2>🧾 രസീത് ഗ്രൂപ്പിൽ അയക്കണോ?</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div><div style="background:rgba(59,193,139,.12);padding:12px;border-radius:10px;margin:8px 0;white-space:pre-wrap;line-height:1.55">${esc(t).replace(/[*_]/g,'')}</div><button class="btn wa block" onclick="sendReceipt()">💬 ഗ്രൂപ്പിൽ അയക്കുക</button><button class="btn sec block" style="margin-top:8px" onclick="closeModal()">വേണ്ട</button>`)}
+['saveAcc','quickPay'].forEach(fn=>{const sa=window[fn];if(typeof sa!=='function')return;window[fn]=function(){const n0=(db.accounts||[]).length;const r=sa.apply(this,arguments);Promise.resolve(r).then(()=>setTimeout(()=>{const nw=(db.accounts||[]).slice(n0).filter(a=>a.payment&&+a.amount>0);if(!nw.length)return;window._rcpt=nw;
+  rcptSheet(nw)},400));return r}});
+/* 3. forgot to add games? only regular daily players who also played on the previous game day */
+function regularsMissing(d){d=d||today();const gdAll=[...new Set(allSnaps().filter(s=>s.date<=d).map(s=>s.date))].sort();if(gdAll.at(-1)!==d)return[];
+ const gd=gdAll.slice(0,-1).slice(-14);if(gd.length<7)return[];const prev=gd.at(-1);
+ return db.players.filter(p=>p.active).map(p=>p.id).filter(id=>{const pd=new Set(playerDaily(id).filter(x=>x.play>0).map(x=>x.date));
+  return!pd.has(d)&&pd.has(prev)&&gd.filter(x=>pd.has(x)).length>=Math.ceil(gd.length*.8)})}
+(function(){const sc=window.shareChecks;window.shareChecks=async function(type,o){try{const d=(o&&o.date)||today(),k='ludoMissAsk';
+ if(type==='daily'&&d===today()&&localStorage.getItem(k)!==d){const m=regularsMissing(d);if(m.length){localStorage.setItem(k,d);
+  if(await uiDialog(`🤔 ${m.map(pName).join(', ')} ഇന്ന് കളിച്ചില്ലേ?\n\nകളിച്ചെങ്കിൽ ആദ്യം കളി ചേർക്കൂ.`,{ok:'➕ കളി ചേർക്കാം',cancel:'ശരി, കളിച്ചില്ല'})){try{closeModal()}catch(e){}go('add');return false}}}}catch(e){}
+ return sc.apply(this,arguments)}})();
+/* 4. tea not added tonight · 5. weekly backup reminder (admin only) */
+function teaNoneToday(){db.flags=db.flags||{};db.flags.noTea=today();save();homeExtra()}
+(function(){const he=window.homeExtra;window.homeExtra=function(dd){he.apply(this,arguments);try{const d=dd||today(),ex=$('homeExtra');if(!ex)return;let h='';
+  const h21=new Date().getHours()>=21,games=db.entries.some(e=>e.date===d&&e.t===curT()),tea=(db.accounts||[]).some(a=>a.type==='Tea'&&a.date===d&&!a.payment);
+  if(!dd&&h21&&games&&!tea&&(db.flags||{}).noTea!==d&&can('accounts'))h+=`<div class="sptick home"><span onclick="go('add')">☕ ഇന്നത്തെ ചായ ചേർത്തില്ല — ചേർക്കാം ›</span><br><button class="btn sec sm" style="margin-top:6px" onclick="event.stopPropagation();teaNoneToday()">ഇന്ന് ചായ ഇല്ല</button></div>`;
+  if(['fasal','nasar'].includes(curUser())){const L=(db.flags||{}).lastBackupD,gap=L?days(L,d):99;if(gap>=7)h+=`<div class="sptick home" onclick="go('settings')">💾 ${L?gap+' ദിവസമായി':'ഇതുവരെ'} backup എടുത്തിട്ടില്ല — ഒരു copy എടുത്ത് വെക്കൂ <span class="go">›</span></div>`}
+  ex.innerHTML+=h}catch(e){}}})();
+['exportBackup','shareBackup','copyBackup'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){db.flags=db.flags||{};db.flags.lastBackupD=today();try{save()}catch(e){}return f.apply(this,arguments)}});
+
+/* ===================== v8.6c: new Home, themes, phone settings ===================== */
+/* ---- theme engine: per-phone, transforms the stylesheet; WhatsApp images untouched ---- */
+const THEMES=[
+ ['navy','കടും നീല',null,['#0d2749','#e1bd64']],
+ ['black','കറുപ്പ് + പച്ച',{m:'d',sh:228,sm:.1,lm:.62,ah:156},['#101114','#34d399']],
+ ['purple','പർപ്പിൾ',{m:'d',sh:262,sm:.55,lm:.9,ah:282},['#1a1530','#c084fc']],
+ ['grey','ഗ്രേ + നീല',{m:'d',sh:220,sm:.06,lm:1.15,ah:208},['#22252b','#60a5fa']],
+ ['white','വെള്ള + നീല',{m:'l',sh:225,ss:.25,ah:232,as:.7},['#f4f6fb','#4f46e5']],
+ ['cream','ക്രീം + പച്ച',{m:'l',sh:38,ss:.45,ah:172,as:.8},['#fbf7ef','#0f766e']],
+ ['orange','വെള്ള + ഓറഞ്ച്',{m:'l',sh:28,ss:.3,ah:22,as:.88},['#fbf6f2','#ea580c']],
+ ['pink','വെള്ള + പിങ്ക്',{m:'l',sh:338,ss:.3,ah:340,as:.72},['#fbf3f6','#db2777']]];
+function _hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+function _rgb(h,s,l){h=((h%360)+360)%360/360;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t<0&&(t+=1);t>1&&(t-=1);return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[f(h+1/3),f(h),f(h-1/3)].map(v=>Math.round(Math.min(1,Math.max(0,v))*255))}
+function _parse(c){if(c[0]==='#'){let x=c.slice(1);if(x.length<=4)x=x.split('').map(v=>v+v).join('');return[parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16),x.length===8?parseInt(x.slice(6,8),16)/255:1]}
+ const p=c.slice(c.indexOf('(')+1,-1).split(/[\s,\/]+/).filter(Boolean).map(Number);return[p[0],p[1],p[2],p.length>3?p[3]:1]}
+function _role(h,s,l){if(l>.9)return'text';if(h>=26&&h<=60&&s>.38&&l>=.33)return'acc';if(h>=26&&h<=60&&s>.3&&l<.33)return'accd';if(s<.2||(h>=185&&h<=268&&l<.4)||(h>=185&&h<=268&&l>=.55&&s<.5))return l<.5?'surf':'text';return'col'}
+function themeColor(c,T,onCol){const[r,g,b,a]=_parse(c);if([r,g,b].some(isNaN))return c;let[h,s,l]=_hsl(r,g,b);const role=_role(h,s,l);let o;
+ if(T.m==='d'){if(role==='surf')o=[T.sh,s*T.sm,Math.min(.5,l*T.lm)];else if(role==='acc')o=[T.ah,Math.max(s,.55),l];else if(role==='accd')o=[T.ah,s,l];else if(role==='text')o=[T.sh,s*T.sm,l];else if(a<.5)o=[T.ah,s*.6,l];else return c}
+ else{if(r>235&&g>235&&b>235&&a<.6)return`rgba(20,24,40,${(a*.7).toFixed(3)})`;
+  if(role==='surf')o=[T.sh,Math.min(s,.4)*T.ss,Math.max(.72,.985-l*.6)];
+  else if(role==='text'){if(onCol&&l>.85)return c;o=[T.sh,Math.min(s,.3),Math.min(.6,.11+(1-l)*1.25)]}
+  else if(role==='acc')o=[T.ah,T.as,l>.72?.44:.36];
+  else if(role==='accd')o=[T.ah,.6,.94];
+  else o=l<.3?[h,Math.min(s,.55),.92]:[h,Math.max(s,.5),Math.min(l,.42)]}
+ const[R,G,B]=_rgb(o[0],o[1],o[2]);return a<1?`rgba(${R},${G},${B},${+a.toFixed(3)})`:`rgb(${R},${G},${B})`}
+const _CRE=/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|rgba?\([^)]*\)/g;
+function _onCol(decl,T){const m=/background(?:-color)?\s*:([^;]*)/.exec(decl);if(!m)return false;const cs=m[1].match(_CRE);if(!cs)return false;return cs.some(c=>{const[r,g,b,a]=_parse(c);const[h,s,l]=_hsl(r,g,b);const ro=_role(h,s,l);return a>.6&&(ro==='col'||ro==='acc')})}
+function themeDecl(d,T){const oc=_onCol(d,T);return d.replace(_CRE,c=>themeColor(c,T,oc))}
+function themeCss(css,T){return css.replace(/\{([^{}]*)\}/g,(m,d)=>'{'+themeDecl(d,T)+'}')}
+let _thStyle=null,_thOrig=null,_thObs=null,_thT=null;
+function _thEl(el){if(!el.getAttribute||el.hasAttribute('data-noth'))return;const s=el.getAttribute('style');if(s&&_CRE.test(s)){_CRE.lastIndex=0;el.setAttribute('style',themeDecl(s,_thT))}_CRE.lastIndex=0}
+function _thTree(n){if(n.nodeType!==1)return;_thEl(n);n.querySelectorAll&&n.querySelectorAll('[style]').forEach(_thEl)}
+function themeId(){return LS.get('ludoTheme')||'navy'}
+function applyTheme(id){const th=THEMES.find(x=>x[0]===id)||THEMES[0];if(!_thStyle){_thStyle=document.querySelector('style');_thOrig=_thStyle.textContent}
+ _thT=th[2];_thStyle.textContent=_thT?themeCss(_thOrig,_thT):_thOrig;document.body.dataset.theme=th[0];document.body.classList.toggle('lightTh',!!(_thT&&_thT.m==='l'));
+ const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=th[3][0];
+ if(_thObs){_thObs.disconnect();_thObs=null}
+ if(_thT){_thTree(document.body);_thObs=new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(_thTree)});_thObs.observe(document.body,{childList:true,subtree:true})}}
+function setTheme(id){const was=!!(THEMES.find(x=>x[0]===themeId())||[])[2];LS.set('ludoTheme',id);if(was){location.reload();return}applyTheme(id);renderPhoneCard();toast('🎨 '+(THEMES.find(x=>x[0]===id)||[])[1])}
+function setFont(big){LS.set('ludoFont',big?'big':'');document.body.classList.toggle('fzBig',!!big);renderPhoneCard()}
+function setPopOff(off){LS.set('ludoPopOff',off?'1':'');renderPhoneCard()}
+(function(){const mp=window.maybeMyPop;window.maybeMyPop=function(){if(LS.get('ludoPopOff')==='1')return;return mp.apply(this,arguments)}})();
+function renderPhoneCard(){const c=$('phoneCard');if(!c)return;const cur=themeId(),big=LS.get('ludoFont')==='big',off=LS.get('ludoPopOff')==='1';
+ c.innerHTML=`<h2>📱 എന്റെ ഫോൺ</h2><label>🎨 തീം</label><div class="thgrid">${THEMES.map(t=>`<button class="thsw${t[0]===cur?' on':''}" onclick="setTheme('${t[0]}')"><i data-noth style="background:linear-gradient(135deg,${t[3][0]} 0 55%,${t[3][1]} 55%)"></i><span>${t[1]}</span></button>`).join('')}</div>
+ <label>🔠 അക്ഷര വലിപ്പം</label><div class="seg"><button class="${big?'':'on'}" onclick="setFont(0)">സാധാരണ</button><button class="${big?'on':''}" onclick="setFont(1)">വലുത്</button></div>
+ <label>👋 ദിവസത്തെ popup</label><div class="seg"><button class="${off?'':'on'}" onclick="setPopOff(0)">ഓൺ</button><button class="${off?'on':''}" onclick="setPopOff(1)">ഓഫ്</button></div>
+ <p class="small" style="margin-top:8px">ഈ ഫോണിൽ മാത്രം മാറും. WhatsApp-ലേക്കുള്ള ഇമേജുകൾ മാറില്ല.</p>`}
+/* ---- new Home ---- */
+function renderHero(){const el=$('heroCard');if(!el)return;const t=curT(),st=standings(t),S=db.settings,pi=paceInfo(),ord_=bylawOrder(st),lead=st.find(r=>r.leader)||ord_[0],u=curUser();
+ const top=pi?pi.top.play:Math.max(0,...st.map(r=>r.play)),pc=Math.min(100,top/S.maxGames*100);
+ let me='';if(u){const i=ord_.findIndex(r=>r.id===u);if(i>=0){let mv='';try{const y=bylawOrder(standings(t,shift(today(),-1))).findIndex(r=>r.id===u);if(y>=0&&y!==i)mv=y>i?' <b class="up">↑</b>':' <b class="dn">↓</b>'}catch(e){}me=`<span class="hme">നിങ്ങൾ #${i+1}${mv}</span>`}}
+ const closed=db.tournament.closed;
+ el.innerHTML=`<div class="card hero"><div class="row"><h2>🏆 ${ord(t)} Tournament</h2><span class="hlive${closed?' off':''}">${closed?'🏁 CLOSED':'● LIVE'}</span></div>
+ <div class="hrow"><div class="hring" style="background:conic-gradient(var(--gold) 0 ${pc}%,#22406a 0)"><div><b>${top}</b><small>/${S.maxGames}</small></div></div>
+ <div class="hlead"><small>${closed?'🏆 ജേതാവ്':'👑 മുന്നിൽ'}</small><b>${lead?esc(lead.name):'—'}</b><span>${lead?p2(lead.winPct)+'% · '+lead.play+' കളി':''}</span>${me}</div></div>
+ ${pi&&pi.eta&&!closed?`<div class="heta">📅 ഏകദേശം ${dmy(pi.eta)}-ന് തീരും · ദിവസം ${pi.rate.toFixed(1)} കളി</div>`:''}
+ <div class="hbtns"><button class="btn wa" onclick="quickShare('daily')">📤 റിപ്പോർട്ട്</button>${can('addGames')&&!closed?`<button class="btn" onclick="go('add')">＋ കളി ചേർക്കുക</button>`:''}</div></div>`}
+function renderStandList(){const el=$('homeStand');if(!el)return;const t=curT(),st=standings(t);if(!st.length)return;const md=medalMap(st,'tour');
+ el.innerHTML=bylawOrder(st).map(r=>`<div class="srow click${r.leader?' top':''}" onclick="openCatch('${r.id}','tour')"><span class="sm_">${md[r.id]||''}</span><span class="snm">${esc(r.name)}${r.danger?' <i>🍛</i>':''}</span><div class="sbar"><b style="width:${Math.max(3,Math.min(100,r.winPct))}%"></b></div><span class="spc">${p2(r.winPct)}</span><span class="spl">${r.play}</span></div>`).join('')+`<p class="small" style="margin:6px 0 0">👆 പേരിൽ tap → 🎯 ലക്ഷ്യങ്ങൾ · 🍛 food zone</p>`}
+(function(){const rh=window.renderHome;window.renderHome=function(){const r=rh.apply(this,arguments);try{renderHero();renderStandList()}catch(e){console.error(e)}return r}})();
+/* attendance: compact */
+window.renderNotice=function(){const c=$('noticeCard');if(!c)return;const st=todaysStatus(),act=db.players.filter(p=>p.active||st[p.id]),u=curUser();
+ c.innerHTML=`<div class="row"><h2>📢 ഇന്ന് കളിക്കുമോ?</h2><div class="adots" onclick="waShare(noticeText())">${act.map(p=>{const s=st[p.id];return`<span class="adot ${s?s.type:'none'}" style="background:${colorOf(p.id)}">${esc(p.name[0])}</span>`}).join('')}</div></div>
+ ${u&&can('notice')?`<div class="nbtn n3"><button onclick="postNotice('in')">✅ വരും</button><button onclick="postNotice('out')">❌ ഇല്ല</button><button onclick="postNotice('late')">⏰ വൈകും</button><button onclick="postNotice('note')">✍️</button></div>`:(!u?'<p class="small" style="margin:6px 0 0">അറിയിക്കാൻ login ചെയ്യുക (മുകളിലെ 👤)</p>':'')}
+ ${noticeList().map(n=>`<div class="note"><b>${n.pin?'📌 ':''}${esc(pName(n.by))}</b> <span class="muted small">${ago(n.t)}</span> · ${esc(n.text)} ${n.by===u||isAdmin()?`<button class="btn sec sm" onclick="delNotice('${n.id}')">🗑</button>`:''}${isAdmin()?`<button class="btn sec sm" onclick="pinNotice('${n.id}')">📌</button>`:''}</div>`).join('')}`};
+/* reminders as one row of pills */
+window.homeExtra=function(dd){const d=dd||today(),ex=$('homeExtra');if(!ex)return;let card='',p=[];
+ try{const md=d.slice(5),y=md==='12-31'?d.slice(0,4):(md<='01-02'?String(+d.slice(0,4)-1):null);if(y)card=`<div class="card lapcard" onclick="openReport('year',{n:${y}})" style="cursor:pointer"><h2>🎆 ${y}-ലെ ലുഡോ റിപ്പോർട്ട് തയ്യാർ!</h2><p class="small">വർഷത്തിലെ ജേതാക്കൾ, ATM, ബാഡ്ജുകൾ — ഗ്രൂപ്പിൽ share ചെയ്യൂ 🎉</p></div>`}catch(e){}
+ try{const L=(db.flags||{}).nilaLast,gap=L?days(L,d):99;if(!db.tournament.closed&&gap>=3&&standings(curT()).length>=3)p.push(`<button class="hpill" onclick="openReport('nila')">🧭 നില റിപ്പോർട്ട്${L?' · '+gap+' ദിവസം':''} ›</button>`)}catch(e){}
+ try{const h21=new Date().getHours()>=21,games=db.entries.some(e=>e.date===d&&e.t===curT()),tea=(db.accounts||[]).some(a=>a.type==='Tea'&&a.date===d&&!a.payment);
+  if(!dd&&h21&&games&&!tea&&(db.flags||{}).noTea!==d&&can('accounts'))p.push(`<span class="hpill"><span onclick="go('add')">☕ ചായ ചേർത്തില്ല ›</span><b onclick="teaNoneToday()">ഇന്ന് ഇല്ല ✕</b></span>`)}catch(e){}
+ try{if(['fasal','nasar'].includes(curUser())){const L=(db.flags||{}).lastBackupD,gap=L?days(L,d):99;if(gap>=7)p.push(`<button class="hpill warn" onclick="go('settings')">💾 Backup${L?' · '+gap+' ദിവസം':''} ›</button>`)}}catch(e){}
+ ex.innerHTML=card+(p.length?`<div class="hpills">${p.join('')}</div>`:'')};
+/* one-line rotating fun ticker (spend + today's fun) */
+let _tkI=0,_tkT=null;
+function tickItems(){let a=[];try{a=spTickParts()}catch(e){}let b=[];try{b=todayEvents()}catch(e){}return b.map(x=>esc(x)).concat(a).filter(Boolean)}
+window.spTickHome=function(){const el=$('spendTick');if(!el)return;const it=tickItems();if(!it.length){el.innerHTML='';return}
+ el.innerHTML=`<div class="htick" onclick="tickSheet()"><span id="tkTxt">${it[_tkI%it.length]}</span><em>${it.length>1?(_tkI%it.length+1)+'/'+it.length:'›'}</em></div>`;
+ clearInterval(_tkT);if(it.length>1)_tkT=setInterval(()=>{const s=$('tkTxt');if(!s||curPage!=='home')return;s.style.opacity=0;setTimeout(()=>{const L=tickItems();if(!L.length)return;_tkI=(_tkI+1)%L.length;s.innerHTML=L[_tkI];s.style.opacity=1;const e=s.nextElementSibling;if(e)e.textContent=(_tkI+1)+'/'+L.length},350)},5500)};
+function tickSheet(){const it=tickItems(),ev=(()=>{try{return todayEvents()}catch(e){return[]}})();
+ openSheet(`<div class="row"><h2>😂 ഇന്നത്തെ രസങ്ങൾ</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div>${it.map(x=>`<div class="laprow">${x}</div>`).join('')}<div class="actions">${ev.length?`<button class="btn wa" onclick="waShare(withCredit('🎲 *LUDO CHAMPIONSHIP*\\n*😂 ഇന്നത്തെ രസങ്ങൾ* · '+dmy(today())+'\\n\\n'+todayEvents().join('\\n')))">💬 Share</button>`:''}<button class="btn sec" onclick="closeModal();go('accounts');setAccTab('league')">🏆 ചായ ലീഗ് ›</button></div>`)}
+window.funBoxHtml=function(){return''};
+/* boot */
+try{document.body.classList.toggle('fzBig',LS.get('ludoFont')==='big');applyTheme(themeId())}catch(e){console.error(e)}
+(function(){const rs=window.renderSettings;if(typeof rs==='function')window.renderSettings=function(){const r=rs.apply(this,arguments);try{renderPhoneCard()}catch(e){}return r}})();
+try{renderPhoneCard();if(typeof renderHome==='function')renderHome()}catch(e){}
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
