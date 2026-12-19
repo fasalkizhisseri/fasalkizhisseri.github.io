@@ -227,13 +227,18 @@ td.bad{color:#ff8793}
 body.fzBig .wrap,body.fzBig #modal,body.fzBig #dlg{zoom:1.12}
 body:has(#pg-home.active) #tBadge{display:none}
 .brand h1{white-space:nowrap}.brand small{white-space:nowrap}
+.pstrip{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px;scrollbar-width:none}.pstrip::-webkit-scrollbar{display:none}
+.pstrip span{flex:none;white-space:nowrap;font-size:12.5px;padding:6px 11px;border-radius:20px;background:#0d2749;border:1px solid #26466b}.pstrip span b{color:#f7dfa0;margin-left:3px}.pstrip span.me{border-color:#e1bd64}
+.pme{font-size:12.5px;color:#a9bad0;margin:0 0 4px}.pme b{color:#f7dfa0}
+@media (max-width:440px){#tBadge{display:none}}
+.brand{min-width:0}.brand>div{min-width:0}.brand small{display:block;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
-<div class="splash" id="splash"><img src="icons/icon-512.png" alt=""><b>LUDO CHAMPIONSHIP</b><small>Daily championship · since 2022</small></div>
+<div class="splash" id="splash"><img src="icons/icon-512.png" alt=""><b>LUDO CHAMPIONSHIP</b><small>Since 2022 · Managed by Nasar Edasseri</small></div>
 <div class="wrap">
 <header class="top">
-  <div class="brand"><img class="logo" src="icons/icon-192.png" alt="" style="padding:0"><div><h1>LUDO CHAMPIONSHIP</h1><small>Daily championship · since 2022</small></div></div>
+  <div class="brand"><img class="logo" src="icons/icon-192.png" alt="" style="padding:0"><div><h1>LUDO CHAMPIONSHIP</h1><small>Since 2022 · Managed by Nasar Edasseri</small></div></div>
   <div style="display:flex;gap:6px;align-items:center"><div style="display:flex;gap:6px;align-items:center"><button class="lockbtn" id="lockBtn" onclick="lockClick()" title="Login">👤</button><span id="syncDot" onclick="go('settings')" title="">⚪</span><span class="pill" id="tBadge">64th · ACTIVE</span></div></div>
 </header>
 
@@ -1984,7 +1989,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
- {v:'8.6.0',items:['🏠 പുതിയ Home: മുകളിൽ Tournament, ചെറിയ ഹാജർ, ഓർമ്മപ്പെടുത്തലുകൾ ഒറ്റ വരിയിൽ','🎨 More → Settings → 📱 എന്റെ ഫോൺ: 8 തീമുകൾ, അക്ഷര വലിപ്പം, popup ഓൺ/ഓഫ്','💬 WhatsApp text റിപ്പോർട്ടിന്റെ അവസാനവും Managed by പേര്','🧾 പൈസ കിട്ടിയാൽ ആ ആൾക്ക് WhatsApp രസീത് അയക്കാം','🤔 ദിവസവും കളിക്കുന്നവരുടെ കളി ചേർക്കാൻ മറന്നാൽ റിപ്പോർട്ട് അയക്കും മുമ്പ് ഓർമ്മിപ്പിക്കും','☕ രാത്രി 9 കഴിഞ്ഞും ചായ ചേർത്തില്ലെങ്കിൽ Home-ൽ ഓർമ്മപ്പെടുത്തൽ','💾 7 ദിവസമായി backup ഇല്ലെങ്കിൽ admin-ന് ഓർമ്മപ്പെടുത്തൽ','😂 ദിവസ റിപ്പോർട്ടിൽ ചായക്ക് പുറമെ കളിയുടെ ട്രോൾ: കൂടുതൽ തോറ്റവൻ, അല്ലെങ്കിൽ വലിയ കുതിപ്പ് നടത്തിയവന് അഭിനന്ദനം','🖼 എല്ലാ ഇമേജുകളുടെയും താഴെ share ചെയ്യുന്ന ആളുടെ പേര്: “Managed by …”']},
+ {v:'8.6.0',items:['🏠 പുതിയ Home: മുകളിൽ Tournament, ചെറിയ ഹാജർ, ഓർമ്മപ്പെടുത്തലുകൾ ഒറ്റ വരിയിൽ','🔮 പ്രവചനം: കളി ചേർക്കുമ്പോൾ തന്നെ പോയിന്റ്, മുകളിൽ എല്ലാവരുടെയും പോയിന്റ്, പ്രവചന ലീഗ് റിപ്പോർട്ട്','🏅 അവാർഡുകൾക്ക് ശരിക്കും കിട്ടിയ ദിവസം','🎨 More → Settings → 📱 എന്റെ ഫോൺ: 8 തീമുകൾ, അക്ഷര വലിപ്പം, popup ഓൺ/ഓഫ്','💬 WhatsApp text റിപ്പോർട്ടിന്റെ അവസാനവും Managed by പേര്','🧾 പൈസ കിട്ടിയാൽ ആ ആൾക്ക് WhatsApp രസീത് അയക്കാം','🤔 ദിവസവും കളിക്കുന്നവരുടെ കളി ചേർക്കാൻ മറന്നാൽ റിപ്പോർട്ട് അയക്കും മുമ്പ് ഓർമ്മിപ്പിക്കും','☕ രാത്രി 9 കഴിഞ്ഞും ചായ ചേർത്തില്ലെങ്കിൽ Home-ൽ ഓർമ്മപ്പെടുത്തൽ','💾 7 ദിവസമായി backup ഇല്ലെങ്കിൽ admin-ന് ഓർമ്മപ്പെടുത്തൽ','😂 ദിവസ റിപ്പോർട്ടിൽ ചായക്ക് പുറമെ കളിയുടെ ട്രോൾ: കൂടുതൽ തോറ്റവൻ, അല്ലെങ്കിൽ വലിയ കുതിപ്പ് നടത്തിയവന് അഭിനന്ദനം','🖼 എല്ലാ ഇമേജുകളുടെയും താഴെ share ചെയ്യുന്ന ആളുടെ പേര്: “Managed by …”']},
  {v:'8.5.0',items:['👋 ദിവസം ആദ്യം app തുറക്കുമ്പോൾ നിന്റെ നില: സ്ഥാനം, ശ്രദ്ധിക്കേണ്ടത്, അടക്കാനുള്ള പൈസ (8 സെക്കൻഡിൽ തനിയെ അടയും)','☕ ദിവസ റിപ്പോർട്ടിൽ മുഴുവൻ ചായ കണക്ക്: പഴയത് + ഇന്ന് = ബാക്കി','🧭 പുതിയ നില റിപ്പോർട്ട്: 2–4 ദിവസം കൂടുമ്പോൾ ഓരോരുത്തരും എവിടെ, അടുത്ത ലക്ഷ്യം','🎆 ഡിസംബർ 31-ന് വർഷ റിപ്പോർട്ട് Home-ൽ തനിയെ വരും']},
  {v:'8.4.0',items:['🏁 അവസാന ലാപ്പ്: 80 കളി കഴിഞ്ഞാൽ Home-ൽ — ആര് ഉറപ്പായും സേഫ്, എത്ര തോൽവി വന്നാൽ food zone, എത്ര ജയം വേണം മുന്നിലെത്താൻ, കിരീടം ഇനിയും സാധ്യമോ','🎖️ ബാഡ്ജിൽ നേടിയ ദിവസവും കാരണവും · പുതിയ ബാഡ്ജുകൾ: 🥚 മുട്ട രാജാവ്, 🏃 Escape artist, ☕ ചായക്കട പാർട്ണർ','➕ ആഡ് ചെയ്യുമ്പോൾ “ദിവസത്തെ മൊത്തം” ആദ്യം · ടൈപ്പ് ചെയ്യുമ്പോൾ തന്നെ പുതിയ %-ഉം സ്ഥാനവും','⚠️ ഒരേ ദിവസം രണ്ട് രീതിയിൽ ചേർക്കുമ്പോൾ മുന്നറിയിപ്പ്']},
  {v:'8.3.0',items:['🏛️ Total match result-ൽ career സ്ഥാനമാറ്റം: പച്ച ↑ കയറിയവർ, ചുവപ്പ് ↓ ഇറങ്ങിയവർ','🏁 പുതിയ “ടൂർണമെന്റ് സമാപനം” റിപ്പോർട്ട്: career മാറ്റം, ട്രോളുകൾ, ടൂർണമെന്റിലെ ചായ, റെക്കോർഡുകൾ','💾 കളികൾ മാത്രം / കളികളും ചായയും എന്ന് രണ്ട് സേവ് ബട്ടണുകൾ']},
@@ -3145,7 +3150,7 @@ setTimeout(()=>maybeMyPop(),2500);document.addEventListener('visibilitychange',(
 
 /* ===================== v8.6 day game troll + managed-by footer ===================== */
 const FULLNAME={nasar:'Nasar Edasseri',kabeer:'Kabeer Kizhisseri',nishu:'Nishad Kizhisseri'};
-function footText(){const id=curUser();if(!id||id==='fasal')return null;return'Ludo Championship · Managed by '+(FULLNAME[id]||pName(id))}
+function footText(){return'Ludo Championship · Since 2022 · Managed by Nasar Edasseri'}
 const DAYG={
  lose:['{n} ഇന്ന് {l} തവണ തോറ്റു, ഡൈസിനോട് ഒന്ന് സംസാരിക്കാൻ സമയമായി 🎲','ഇന്ന് {n}-ന്റെ ദിവസമായിരുന്നില്ല, {l} തോൽവി കൊണ്ട് എതിരാളികൾ ഹാപ്പി 😂','{n}-ന്റെ കരുക്കൾ ഇന്ന് {l} തവണ വീട്ടിൽ നിന്ന് പുറത്തായി 🚪','{l} തോൽവി കഴിഞ്ഞ് {n} ഇപ്പോൾ നക്ഷത്രഫലം വായിക്കുന്നുണ്ട് ⭐','ഇന്നത്തെ ഉദാരമനസ്കൻ {n}, {l} ജയം മറ്റുള്ളവർക്ക് സമ്മാനിച്ചു 🎁','{n}, ഇന്നത്തെ {l} തോൽവി നാളെ ജയം കൊണ്ട് മായ്ക്കണം 💪','ഡൈസ് ഇന്ന് {n}-നെ {l} തവണ ചതിച്ചു, നാളെ മാറ്റി നോക്ക് 😅','{n} ഇന്ന് {l} തോൽവി വാങ്ങി, ചായക്കടക്കാരൻ ഇപ്പോഴേ ചിരിക്കുന്നു ☕'],
  star:['⭐ {n} ഇന്ന് {p} കളിയിൽ {w} ജയം, ഇന്നത്തെ യഥാർത്ഥ താരം 👏','⭐ ഇന്ന് {n}-നെ തടയാൻ ആർക്കും പറ്റിയില്ല, {w}/{p} ജയം 🔥','⭐ {n}-ന്റെ ഡൈസ് ഇന്ന് മാജിക് കാണിച്ചു, {w} ജയം ✨','⭐ കൈയടി {n}-ന്, ഇന്നത്തെ കളിയിൽ ഒരു പടി മുന്നിൽ 👏'],
@@ -3282,6 +3287,54 @@ window.funBoxHtml=function(){return''};
 try{document.body.classList.toggle('fzBig',LS.get('ludoFont')==='big');applyTheme(themeId())}catch(e){console.error(e)}
 (function(){const rs=window.renderSettings;if(typeof rs==='function')window.renderSettings=function(){const r=rs.apply(this,arguments);try{renderPhoneCard()}catch(e){}return r}})();
 try{renderPhoneCard();if(typeof renderHome==='function')renderHome()}catch(e){}
+
+/* ===================== v8.6d: prediction points, prediction league report, real award dates ===================== */
+/* ---- fair, live scoring ---- */
+window.scorePred=function(p){if(p.kind==='day'){const td=today();if(p.date>td)return null;const a=dayActual(p.date);if(!a)return p.date<td?{pts:0,det:{},prov:false}:null;
+  const hasMatch=db.entries.some(e=>e.date===p.date&&e.kind==='match'&&e.t===tourOnDate(p.date));let pts=0,max=0;const det={};
+  ['most','star','first'].forEach(k=>{if(k==='first'&&!hasMatch){det[k]=null;return}max+=PTS.day;const ok=!!p.pick[k]&&a[k].includes(p.pick[k]);det[k]=ok;if(ok)pts+=PTS.day});
+  max+=PTS.games;const gd=Math.abs((+p.pick.games||0)-a.games);det.games=gd===0;if(gd===0)pts+=PTS.games;else if(gd===1&&+p.pick.games)pts+=1;
+  return{pts,det,a,max,prov:p.date===td}}
+ const a=tourActual(p.t);if(!a)return null;let pts=0;const det={};det.winner=p.pick.winner===a.winner;if(det.winner)pts+=PTS.winner;
+ const fz=(p.pick.food||[]).filter(x=>a.food.includes(x)).length;det.food=fz;pts+=fz*PTS.food;det.first100=a.first100.includes(p.pick.first100);if(det.first100)pts+=PTS.first100;
+ det.end=!!p.pick.end&&Math.abs(days(p.pick.end,a.end))<=1;if(det.end)pts+=PTS.end;return{pts,det,a,max:30}};
+window.leagueTable=function(t){const m={},add=(p)=>{const s=scorePred(p);const r=m[p.by]=m[p.by]||{by:p.by,pts:0,n:0,ok:0,prov:0,max:0};if(s){r.pts+=s.pts;r.n++;r.max+=s.max||0;if(s.pts>0)r.ok++;if(s.prov)r.prov+=s.pts}};
+ (t==='all'?(db.preds||[]):predsOf(t)).forEach(add);return Object.values(m).sort((a,b)=>b.pts-a.pts||b.ok-a.ok)};
+function plgTitles(lt){const H=lt.filter(r=>r.by!=='app'),out={};if(!lt.length)return out;
+ if(lt[0].pts>0)out.lion=lt[0];const acc=H.filter(r=>r.n>=5).sort((a,b)=>b.pts/b.max-a.pts/a.max)[0];if(acc)out.acc=acc;
+ const low=H.filter(r=>r.n>=3).sort((a,b)=>a.pts/(a.max||1)-b.pts/(b.max||1))[0];if(low&&(!out.lion||low.by!==out.lion.by))out.low=low;
+ const app=lt.find(r=>r.by==='app');if(app)out.beat=H.filter(r=>r.pts>app.pts);out.app=app;return out}
+const PLG_LOW=['ഇന്നത്തെ ജ്യോത്സ്യം: എല്ലാം തെറ്റി, ചായക്കാശ് ശരിയായി ☕','ഡൈസ് പോലും ഇവന്റെ പ്രവചനം കേട്ട് ചിരിക്കുന്നു 😂','പ്രവചനം കേട്ടാൽ നേരെ തിരിച്ച് വെച്ചാൽ മതി 🙃','ക്രിസ്റ്റൽ ബോളിന് പകരം ചായഗ്ലാസ് ആണ് നോക്കുന്നത് 🔮'];
+function predStrip(){const t=curT(),lt=leagueTable(t);if(!lt.length)return'';const u=curUser(),i=lt.findIndex(r=>r.by===u),me=i>=0?lt[i]:null;
+ return`<div class="pstrip">${lt.map((r,j)=>`<span class="${r.by===u?'me':''}">${j===0&&r.pts>0?'🦁 ':''}${esc(r.by==='app'?'🤖 App':pName(r.by))} <b>${r.pts}</b></span>`).join('')}</div>
+ ${me?`<div class="pme">നിങ്ങൾ: <b>${me.pts} പോയിന്റ്</b> · #${i+1}${me.prov?` · ⏳ ഇന്ന് +${me.prov} (താൽക്കാലികം)`:''}</div>`:u?'<div class="pme">ഇന്നത്തെ പ്രവചനം വെച്ച് മത്സരത്തിൽ ചേരൂ 🎯</div>':''}`}
+(function(){const rp=window.renderPredict;window.renderPredict=function(){const r=rp.apply(this,arguments);try{const b=$('predBody');if(b)b.insertAdjacentHTML('beforebegin',predStrip())}catch(e){}return r}})();
+(function(){const pr=window.predResHtml;window.predResHtml=function(){let h=pr.apply(this,arguments);return h.replace('ദിവസം കഴിഞ്ഞാൽ ആ ദിവസത്തെ പോയിന്റ് ചേരും','കളി ചേർക്കുമ്പോൾ ⏳ താൽക്കാലിക പോയിന്റ്, ദിവസം കഴിഞ്ഞാൽ ഉറപ്പാകും · കളി എണ്ണം ±1 = 1 പോയിന്റ്')+`<div class="actions"><button class="btn wa" onclick="openReport('plg')">🔮 പ്രവചന ലീഗ് Share</button></div>`}})();
+/* ---- report: prediction league ---- */
+RN.plg=function(o){const all=o.n==='all',t=all?'all':curT(),lt=leagueTable(t),T=plgTitles(lt);
+ const bl=[Bk.t('🔮 പ്രവചന ലീഗ്',(all?'എല്ലാ tournament-ഉം':ord(curT())+' Tournament')+' · '+dmy(today()))];if(!lt.length)return bl.concat(Bk.l('ഇതുവരെ പ്രവചനങ്ങൾ ഇല്ല'));
+ bl.push(Bk.tb(['#','ആര്','പോയിന്റ്','ശരി','%'],lt.map((r,i)=>[i===0&&r.pts>0?'🦁':String(i+1),r.by==='app'?'🤖 App':pName(r.by),String(r.pts),r.ok+'/'+r.n,r.max?Math.round(r.pts/r.max*100)+'%':'—'])));
+ if(T.lion)bl.push(Bk.l(`🦁 പ്രവചന സിംഹം: *${T.lion.by==='app'?'🤖 App':pName(T.lion.by)}* · ${T.lion.pts} പോയിന്റ്`));
+ if(T.acc)bl.push(Bk.l(`🎯 ഉന്നം തെറ്റാത്തവൻ: *${pName(T.acc.by)}* · ${Math.round(T.acc.pts/T.acc.max*100)}% ശരി`));
+ if(T.low)bl.push(Bk.l(`🤡 ജ്യോത്സ്യൻ ഫെയിൽ: *${pName(T.low.by)}* — ${PLG_LOW[spDayN(today())%PLG_LOW.length]}`));
+ if(T.app)bl.push(Bk.l(T.beat.length?`🤖 App-നെ തോൽപ്പിച്ചവർ: ${T.beat.map(r=>pName(r.by)).join(', ')} 💪`:`🤖 App ആണ് മുന്നിൽ — മനുഷ്യർ ഇനിയും പഠിക്കണം 😂`));
+ const pv=lt.reduce((n,r)=>n+r.prov,0);if(pv)bl.push(Bk.l('⏳ ഇന്നത്തെ പോയിന്റ് താൽക്കാലികം'));
+ bl.push(Bk.l('📌 ശരിക്ക് 2 · കളി എണ്ണം കൃത്യം 3, ±1 = 1'));return bl};
+REPORTS.some(r=>r[0]==='plg')||REPORTS.push(['plg','🔮','പ്രവചന ലീഗ്','പോയിന്റ് പട്ടിക, 🦁 പ്രവചന സിംഹം, App vs നമ്മൾ']);
+RKEYS.includes('plg')||RKEYS.push('plg');R.plg=o=>blocksText(RN.plg(o));
+(function(){const ro=window.repOptsHtml;window.repOptsHtml=function(type,o){if(type==='plg')return`<div><label>കാലയളവ്</label><select id="ro-n"><option value="cur" ${o&&o.n==='all'?'':'selected'}>ഈ tournament</option><option value="all" ${o&&o.n==='all'?'selected':''}>എല്ലാം</option></select></div>`;return ro.apply(this,arguments)}})();
+/* ---- real dates for awards ---- */
+function _milestoneDate(id,N,field){const T=allTours().filter(a=>a.rows.some(r=>r.id===id)).sort((a,b)=>a.no-b.no);let c=0;
+ for(const a of T){const r=a.rows.find(x=>x.id===id),v=field==='wins'?r.play-r.loss:r.play;if(c+v>=N){const need=N-c,pd=playerDaily(id).filter(x=>x.t===a.no);let s=0;for(const x of pd){s+=field==='wins'?x.play-x.loss:x.play;if(s>=need)return x.date}return a.end||null}c+=v}
+ const pd=playerDaily(id).filter(x=>x.t===curT());for(const x of pd){c+=field==='wins'?x.play-x.loss:x.play;if(c>=N)return x.date}return null}
+function realFeatDate(k,v){try{let m;
+ if(m=/^badge_([a-z0-9]+)_(\d+)_(.+)$/.exec(k)){const b=BADGES.find(x=>x.id===m[1]);if(!b)return null;const ti=b.tiers.indexOf(+m[2]),w=badgeWhen(m[3],m[1]);if(w[ti])return w[ti].date;if(m[1]==='teashop'){let c=0;for(const x of spLedger().filter(x=>x.id===m[3]&&x.tp==='tea').sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)){c+=+x.v||0;if(c>=+m[2])return x.d}}
+   return null}
+ if(m=/^champ_(\d+)$/.exec(k)){const a=allTours().find(x=>x.no===+m[1]);return a&&a.end||null}
+ if(m=/^(games|wins)_(\d+)_(.+)$/.exec(k))return _milestoneDate(m[3],+m[2],m[1])}catch(e){}return null}
+function fixFeatDates(){if(!db.feats)return false;let ch=false;for(const k in db.feats){const v=db.feats[k];if(!v||v.realD)continue;const d=realFeatDate(k,v);if(d&&d<(v.date||'9999')){if(days(d,v.date||today())>30)v.hist=true;v.date=d;ch=true}v.realD=1;ch=true}return ch}
+(function(){const cf=window.checkFeats;window.checkFeats=function(){const r=cf.apply(this,arguments);try{if(fixFeatDates())save()}catch(e){}return r}})();
+try{if(fixFeatDates())save()}catch(e){}
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
