@@ -306,6 +306,18 @@ body:has(#modal.open) #ashBtn,body:has(#bigcele) #ashBtn{display:none!important}
 .phgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
 .phopt{display:flex;align-items:center;gap:6px;background:#0a203e;border-radius:12px;padding:6px 8px}
 .phopt small{flex:1;color:#e8eef7;font-size:13px}.phopt .av{width:30px!important;height:30px!important;min-width:30px}
+.xrec.xshame{cursor:pointer}.xr.xtap{cursor:pointer}.xr.xtap:active{background:rgba(255,123,138,.12)}
+.xrec .xhint{display:block;color:#ff9aa8;font-size:12px;margin:2px 0 4px}
+.bdg.tbo{position:relative}.bdg.tbo .tbav{position:absolute;top:8px;left:8px}.bdg.tbo .tbav .av{width:28px!important;height:28px!important;min-width:28px;font-size:12px!important}
+#trollpop{position:fixed;inset:0;z-index:9999;background:rgba(8,6,4,.88);display:flex;align-items:center;justify-content:center;padding:20px;animation:tpIn .35s ease}
+@keyframes tpIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+#trollpop .tpin{max-width:400px;width:100%;text-align:center;background:linear-gradient(#3d2c20,#1a120c);border:3px dashed #c9a46a;border-radius:22px;padding:22px 18px}
+#trollpop .tptag{font:800 22px/1.3 inherit;color:#ff9aa8;margin-bottom:10px}
+#trollpop img{width:190px;height:190px;border-radius:50%;display:block;margin:0 auto 10px;transform:rotate(-6deg)}
+#trollpop .tpname{font-size:30px;font-weight:900;color:#ffd38a}#trollpop .tpsub{color:#e8d8c0;font-size:14px;margin:4px 0 10px}
+#trollpop .tpmeme{color:#fff6e0;font-size:16px;font-weight:700;line-height:1.5;margin:8px 0 14px}
+#trollpop .tpbtn{display:flex;gap:10px;justify-content:center}
+body:has(#trollpop) #ashBtn{display:none!important}
 </style>
 </head>
 <body>
@@ -547,7 +559,7 @@ body:has(#modal.open) #ashBtn,body:has(#bigcele) #ashBtn{display:none!important}
   </div>
   <div class="card" id="dangerCard"></div>
   
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.7.3</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.8.0</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
 <div class="foot">Ludo Championship Manager v8.7 · offline</div>
@@ -967,7 +979,7 @@ const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo&&!(ty
    v8.7 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='8.7.3';
+const APP_VERSION='8.8.0';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -2063,6 +2075,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
+ {v:'8.8.0',items:['😂 നാണക്കേട് റെക്കോർഡുകൾ 21 ആയി — തൊട്ടാൽ ട്രോൾ പോസ്റ്റർ','🍳 ഓംലെറ്റ്, 🍛 ബിരിയാണി, 🌧️ മഴക്കാലം, 📉 ഓഹരി… വലിയ രൂപങ്ങളുള്ള പോസ്റ്ററുകൾ','🔀 ട്രോൾ ബാഡ്ജുകൾ: മറ്റുള്ളവരുടേത് മാറിമാറി','😂 നാണക്കേട് അവാർഡ് കൈമാറുമ്പോൾ popup (എന്റെ ഫോണിൽ ഓഫാക്കാം)']},
  {v:'8.7.3',items:['🥚 മുട്ട രാജാവ് ഇനി career win % നോക്കി (ഏറ്റവും താഴെയുള്ള ആൾക്ക്)']},
  {v:'8.7.2',items:['🏆 സർട്ടിഫിക്കറ്റുകളിൽ ട്രോഫി','😂 ട്രോൾ അവാർഡുകൾക്ക് CERTIFICATE OF SHAME','🥚 മുട്ട രാജാവ് സർട്ടിഫിക്കറ്റ്','💥 സ്വന്തം റെക്കോർഡ് മെച്ചപ്പെടുത്തുമ്പോൾ popup ഇല്ല']},
  {v:'8.7.1',items:['🏅 അവാർഡുകൾ 20 ആയി — എക്കാലവും/വർഷം അവാർഡ് കൈ മാറിയാൽ AWARD TAKEN!','🎲 ആശാന്റെ രൂപം തിരഞ്ഞെടുക്കാം (എന്റെ ഫോൺ)','👥 ആശാനിൽ പേരുകൾ ബട്ടണായി · 👎 തെറ്റി · തുടർ ചോദ്യങ്ങൾ','🎤 Mic ഇനി stuck ആകില്ല','🎨 നാണക്കേട് റെക്കോർഡുകൾ വായിക്കാൻ എളുപ്പം']},
@@ -3689,7 +3702,7 @@ function extRecords(){if(_cache.xrec)return _cache.xrec;const R=[],P=db.players.
  add('m_due','money','⏳','ഇപ്പോഴത്തെ വലിയ ചായ ബാക്കി',P.map(id=>{const v=balance(id,'Tea');return v>0?{pl:id,v,txt:'₹'+fmt(v),date:today()}:null}));
  return _cache.xrec=R}
 function xrecHtml(cat,pl){const R=extRecords().filter(r=>(!cat||cat==='all'||r.cat===cat)&&r.top.length&&(!pl||r.top.some(x=>x.pl===pl)));if(!R.length)return'<p class="small">ഒന്നുമില്ല</p>';
- return R.map(r=>`<div class="xrec${r.cat==='shame'?' xshame':''}"><b>${r.ic} ${esc(r.title)}</b>${r.top.map((x,i)=>`<div class="xr${x.pl===pl?' meRow':''}"><span>${['🥇','🥈','🥉'][i]}</span>${av(x.pl)}<b>${esc(pName(x.pl))}</b><small>${esc(x.txt)}${x.date&&x.date!==today()?' · '+dmy(x.date):''}</small></div>`).join('')}</div>`).join('')+(R.some(r=>r.key[0]==='g')?'<p class="small">* "ഓരോ കളി" ആയി ചേർത്ത കളികളിൽ നിന്ന് മാത്രം.</p>':'')}
+ return R.map(r=>`<div class="xrec${r.cat==='shame'?' xshame':''}"${r.cat==='shame'?` onclick="trollRec('${r.key}',0)"`:''}><b>${r.ic} ${esc(r.title)}</b>${r.cat==='shame'?'<small class="xhint">👆 തൊട്ടാൽ ട്രോൾ പോസ്റ്റർ</small>':''}${r.top.map((x,i)=>`<div class="xr${x.pl===pl?' meRow':''}${r.cat==='shame'?' xtap':''}"${r.cat==='shame'?` onclick="event.stopPropagation();trollRec('${r.key}',${i})"`:''}><span>${['🥇','🥈','🥉'][i]}</span>${av(x.pl)}<b>${esc(pName(x.pl))}</b><small>${esc(x.txt)}${x.date&&x.date!==today()?' · '+dmy(x.date):''}</small></div>`).join('')}</div>`).join('')+(R.some(r=>r.key[0]==='g')?'<p class="small">* "ഓരോ കളി" ആയി ചേർത്ത കളികളിൽ നിന്ന് മാത്രം.</p>':'')}
 let _xrC='day',_xrP='';
 function openAllRecords(){const draw=()=>{$('xrBody').innerHTML=xrecHtml(_xrC,_xrP);document.querySelectorAll('#xrCats span').forEach(s=>s.classList.toggle('me',s.dataset.c===_xrC))};
  openSheet(`<div class="row"><h2>📚 എല്ലാ റെക്കോർഡുകളും</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div><div class="pstrip" id="xrCats">${[['all','📚','എല്ലാം'],...XR_CAT].map(c=>`<span data-c="${c[0]}" style="cursor:pointer" onclick="_xrC='${c[0]}';xrDraw()">${c[1]} ${c[2]}</span>`).join('')}</div>
@@ -4341,6 +4354,187 @@ async function eggCert(id,k){k=k||'all';const a=periodAwards(k).list.find(x=>x.k
 /* admin: everyone's profile photo (Fasal only) */
 (function(){const rp=window.renderPhoneCard;window.renderPhoneCard=function(){const r=rp.apply(this,arguments);try{const own=document.querySelector('#phoneCard .pc-own');if(own&&!own.querySelector('.pc-photos')){
  own.insertAdjacentHTML('beforeend',`<div class="pc-photos"><h3>👤 എല്ലാവരുടെയും പ്രൊഫൈൽ ഫോട്ടോ</h3><div class="phgrid">${db.players.map(p=>`<div class="phopt">${av(p.id)}<small>${esc(p.name)}</small><button class="btn sec sm" onclick="pickPhoto('${p.id}')">📷</button>${p.photo?`<button class="btn sec sm" onclick="delPhoto('${p.id}')">🗑</button>`:''}</div>`).join('')}</div><p class="small">ഇവിടെ ഇടുന്ന ഫോട്ടോ app-ലും സർട്ടിഫിക്കറ്റുകളിലും (മുട്ട രാജാവ് ഉൾപ്പെടെ) എല്ലാവർക്കും കാണാം.</p></div>`)}}catch(e){console.error(e)}return r}})();
+
+/* ===================== v8.8 · shame records 20+, troll posters with big objects, troll props, harsh meme lines, others' troll badges, troll popup ===================== */
+/* ---------- harsh meme lines ({n}=name, {v}=stat) ---------- */
+const MEME={
+omelette:['{v}. ഇവനെ കളിക്കാൻ വിളിച്ചത് ആരാ? എതിരാളികൾ ആണോ? 🤣','ഇന്ന് ഇവന്റെ ടോക്കൺ വീട്ടിലെത്തിയില്ല, ഇവൻ വീട്ടിലെത്തിയാൽ മതിയായിരുന്നു 🏠','ഡൈസ് ഇവന്റെ കയ്യിൽ എത്തുമ്പോൾ ഒന്ന് കരയും, പിന്നെ ഒന്ന് കാണിക്കും 😭🎲','ഇവൻ ഇന്ന് കളിച്ചത് ലുഡോ അല്ല, ചാരിറ്റി ആയിരുന്നു. എല്ലാവർക്കും ഫ്രീ ജയം 🎁','ഇന്ന് ജയം ലീവിലാണ് സാറേ… നാളെ വരുമോന്ന് പോലും ഉറപ്പില്ല 🙏','{n} ഇന്ന് ഒരു ജയവും പൊരിച്ചില്ല, മുട്ട മാത്രം പൊരിഞ്ഞു 🍳','ഡൈസിനെ കുറ്റം പറയരുത്, അവൻ ആറ് കാണിച്ചു, {n} കണ്ടില്ല 👀','ഇന്നത്തെ സ്പെഷ്യൽ: {n}-ന്റെ വക സീറോ ഓംലെറ്റ്, എല്ലാവർക്കും ഫ്രീ 🍳'],
+biryani:['{v}! ഇവന്റെ ATM PIN ഹോട്ടലുകാരന് കാണാപ്പാഠമാണ് 🏧','ഗ്രൂപ്പിൽ ആര് വിശന്നാലും ഒരു പരിഹാരമേയുള്ളൂ: {n}-നെ കളിക്കാൻ വിളിക്കുക 🍗','ഹോട്ടലുകാരൻ {n}-ന് ഓണത്തിന് ബോണസ് കൊടുക്കാൻ ആലോചിക്കുന്നു 💰','{n} ജയിച്ച ദിവസം ഹോട്ടലിൽ കച്ചവടം കുറഞ്ഞു എന്ന് പരാതി 📉','ബിരിയാണി കടക്കാരൻ {n}-ന്റെ ഫോട്ടോ ഫ്രെയിം ചെയ്ത് ക്യാഷ് കൗണ്ടറിൽ വെച്ചു 🖼️','{n} കളിക്കുന്നത് ജയിക്കാനല്ല, ഗ്രൂപ്പിനെ തീറ്റിപ്പോറ്റാനാണ് 🍛','ഇനി ഹോട്ടലിന്റെ പേര് "{n} ബിരിയാണി സെന്റർ" എന്ന് മാറ്റാം 🏨','ഇവന്റെ വയറിനേക്കാൾ നിറഞ്ഞത് ഗ്രൂപ്പിന്റെ വയറാണ് 🤰'],
+rain:['{v}. ഇവന്റെ ജയം ഒലിച്ചുപോയി, ഇപ്പോൾ ചെളി മാത്രം 🌊','കാലാവസ്ഥാ വകുപ്പ് {n}-ന്റെ പേരിൽ ഒരു ചുഴലിക്കാറ്റിന് പേരിട്ടു 🌀','വെള്ളപ്പൊക്കം വന്നാൽ {n}-നെ ബോട്ടിൽ കയറ്റരുത്, ബോട്ടും തോൽക്കും 🚤','മഴ തോർന്നാലും {n}-ന്റെ തോൽവി തോരില്ല 🌧️','കുട വാങ്ങിക്കൊടുത്തു, ജയം വാങ്ങാൻ പറ്റിയില്ല 🌂','ബാക്കിയുള്ളവർക്ക് വെയിൽ ☀️, {n}-ന് മാത്രം ഓറഞ്ച് അലർട്ട് 🟠','കാലാവസ്ഥാ പ്രവചനം: {n}-ന്റെ ഭാഗത്ത് ജയം പെയ്യാൻ സാധ്യത 0% ☔'],
+stock:['{v}! ഇവന്റെ ഗ്രാഫ് കണ്ട് Sensex-ന് ഹാർട്ട് അറ്റാക്ക്, ഇപ്പോൾ ICU-വിൽ 🏥','{n}-ൽ invest ചെയ്യുന്നവർക്ക് ബാങ്ക് ലോൺ കൊടുക്കില്ല എന്ന് RBI 🚫','Stock: {n} · Target price: 0 · Rating: ഓടിക്കോ 🏃','ഇതാണ് ലോങ് ടേം ഇൻവെസ്റ്റ്മെന്റ്: എപ്പോഴും താഴോട്ട് 💸','Analyst റിപ്പോർട്ട്: SELL, SELL, SELL 🔴','Tournament തുടങ്ങുമ്പോൾ 📈, അവസാനിക്കുമ്പോൾ 📉🕳️','{n}-ന്റെ ഷെയർ വാങ്ങിയവർ ഇപ്പോൾ ലോൺ എടുത്ത് ജീവിക്കുന്നു 💸'],
+hospital:['{v}! ഡോക്ടർ: രോഗം ഗുരുതരമാണ്, തോൽവി രക്തത്തിൽ കലർന്നു 🩺','Guinness-കാർ വിളിച്ചിരുന്നു. എണ്ണാൻ ആളെ വിടാം, അവർക്കും ക്ഷീണമാണ് 📞','{n} ജയിക്കുമ്പോൾ എല്ലാവരും screenshot എടുക്കും. അപൂർവ ദൃശ്യം ആണ് 📸','{n} തോൽക്കാതിരുന്നാൽ ഗ്രൂപ്പിന്റെ ബാലൻസ് തെറ്റും ⚖️','{n} തോറ്റതിന്റെ എണ്ണം എണ്ണാൻ calculator-ഉം മടുത്തു 🧮','തോൽക്കാൻ ഇത്രയും ആത്മാർത്ഥത വേറെ ആർക്കുമില്ല, അവാർഡ് അർഹിക്കുന്നു 🏅','Discharge എപ്പോൾ? ഡോക്ടർ: ജയിക്കുന്ന ദിവസം. അതായത് ഒരിക്കലും ഇല്ല 🛏️'],
+pattu:['ചായക്കടക്കാരൻ {n}-നെ കണ്ടാൽ ഇപ്പോൾ ഷട്ടർ താഴ്ത്തും 🏪','{v}! ഇത് തീർത്താൽ ചായക്കടക്കാരന് ഒരു ബൈക്ക് വാങ്ങാം 🏍️','ചായ കുടിച്ച് വയറും നിറഞ്ഞു, ബുക്കും നിറഞ്ഞു, കടക്കാരന്റെ ക്ഷമ മാത്രം തീർന്നു 📒','ചായ വേണോ? 😋 … പൈസ വേണോ? 🏃💨','ചായക്കടക്കാരൻ പുതിയ ബുക്ക് വാങ്ങി, പഴയത് {n}-ന്റെ പേര് കൊണ്ട് നിറഞ്ഞു 📚','കുടിക്കാൻ ആദ്യം, കൊടുക്കാൻ അവസാനം: {n} ☕'],
+silver:['ഒന്നാം സ്ഥാനം കാണാം, തൊടാൻ പറ്റില്ല, ഇതാണ് {n}-ന്റെ ജീവിതം 🥲','{v}. വെള്ളി മെഡലുകൾ കൊണ്ട് {n} ഒരു പാത്രം ഉണ്ടാക്കി 🍽️','{n}-ന് രണ്ടാം സ്ഥാനം ഇപ്പോൾ സ്ഥിരം സീറ്റാണ്, ബുക്കിംഗ് വേണ്ട 💺','ഒന്നാമൻ ആകാൻ ഒരു കളി അകലെ. ആ ഒരു കളി: 3 വർഷമായി ⏳','സ്വർണം സ്വപ്നം കണ്ടു, വെള്ളി കൊണ്ട് തൃപ്തിപ്പെട്ടു 🥈'],
+crown:['{v}. കിരീടം തലയിൽ വെക്കാൻ കുനിഞ്ഞു, അപ്പോഴേക്കും മറ്റവൻ കൊണ്ടുപോയി 👑🏃','ഇത്രയും ദിവസം ഒന്നാമനായിരുന്നിട്ടും കപ്പ് കിട്ടാത്ത ഒരേയൊരു രാജാവ് 👑💔','{n} കിരീടം കൊണ്ട് ഫോട്ടോ എടുത്തു, കപ്പ് വേറൊരാൾ കൊണ്ടുപോയി 📸','രാജാവായി തുടങ്ങി, പ്രജയായി അവസാനിച്ചു 🫅➡️🧍'],
+buspass:['{v}! ഇനി എല്ലാ മാസവും പാസ് പുതുക്കേണ്ട, ലൈഫ് ടൈം ആണ് 🎟️','Food zone-ലേക്ക് {n}-ന് പ്രത്യേക സീറ്റ് റിസർവ് ചെയ്തിട്ടുണ്ട് 💺','കണ്ടക്ടർ: ടിക്കറ്റ്? {n}: ഞാൻ സ്ഥിരം യാത്രക്കാരനാണ് 🚌','Food zone ബസിന്റെ ഡ്രൈവർ പോലും {n}-നെ പേര് വിളിക്കും 🚍'],
+crystal:['{v}. {n} പ്രവചിച്ചാൽ ഉറപ്പിക്കാം, അത് നടക്കില്ല 🔮','ജ്യോത്സ്യൻ {n}-ന്റെ പ്രവചനം കണ്ട് ജോലി രാജിവെച്ചു 🧙','ക്രിസ്റ്റൽ ബോളും പൊട്ടി, പ്രവചനവും പൊട്ടി 🔮💥','{n}-ന്റെ പ്രവചനത്തിന്റെ നേരെ എതിര് വെച്ചാൽ ജയിക്കാം 🎯'],
+register:['{v}. കളി എന്ന് പറഞ്ഞാൽ {n}-ന് പെട്ടെന്ന് പനി വരും 🤒','Attendance: A A A A A… ടീച്ചർ പേര് വെട്ടാൻ ആലോചിക്കുന്നു ✏️','{n} വന്ന ദിവസം ഗ്രൂപ്പിൽ ആഘോഷം 🎉 (വളരെ അപൂർവം)','ലീവ് ലെറ്റർ എഴുതി എഴുതി {n} ഇപ്പോൾ ഒരു എഴുത്തുകാരനായി ✍️'],
+purse:['{v}. {n}-ന്റെ പേഴ്സിൽ ചിലന്തി വീട് വെച്ചു 🕸️','ചായക്ക് പൈസ ചോദിച്ചാൽ {n}-ന്റെ ഫോണിൽ പെട്ടെന്ന് റേഞ്ച് പോകും 📵','പേഴ്സ് തുറന്നപ്പോൾ ഒരു ശലഭം പറന്നുപോയി 🦋','{n}-ന്റെ പേഴ്സ് ഒരു മ്യൂസിയമാണ്, കാണാം, തൊടരുത് 🏛️'],
+dice:['{v}. ഡൈസിന് {n}-നോട് എന്തോ വ്യക്തിപരമായ പ്രശ്നമുണ്ട് 🎲','{n} എറിഞ്ഞാൽ ആറ് വീഴില്ല, ഡൈസ് ഇവന്റെ കയ്യിൽ ഒന്നാണ് കാണിക്കുക 1️⃣','ജാതകം: ശനിദശ, രാഹുദശ, ഡൈസ്ദശ എല്ലാം ഒന്നിച്ച് 📜','{n}-ന്റെ ഭാഗ്യം അന്വേഷിച്ച് പോലീസ് കേസെടുത്തു, ഇതുവരെ കണ്ടുകിട്ടിയില്ല 🚓'],
+egg:['Career ടേബിളിന്റെ അടി കാണാൻ ആഗ്രഹമുണ്ടോ? {n}-ന്റെ മുഖം നോക്കിയാൽ മതി 🥚','{n} ടേബിളിന്റെ അടിയിൽ ഇരിക്കുന്നത് കൊണ്ടാണ് ബാക്കിയുള്ളവർ മുകളിൽ നിൽക്കുന്നത്. ഇവനാണ് ഫൗണ്ടേഷൻ 🧱','മുട്ടയിട്ട് മുട്ടയിട്ട് കോഴി പോലും പണിമുടക്കി 🐔✋','അവസാന സ്ഥാനത്തിന് വേണ്ടി ആരും മത്സരിക്കാറില്ല. {n} ഒറ്റയ്ക്ക് ജയിച്ചു 🏆','ടേബിളിന്റെ അടിയിൽ ഇത്രയും സ്ഥിരതയോടെ ഇരിക്കാൻ ഒരു കഴിവ് വേണം 🪑','മുകളിലേക്ക് നോക്കുമ്പോൾ എല്ലാവരെയും കാണാം, അതാണ് {n}-ന്റെ സ്ഥാനത്തിന്റെ ഗുണം 🔭']};
+function memeFor(d,n,v,seed){const L=MEME[d]||MEME.hospital;const i=Math.abs(seed==null?Math.floor(Math.random()*1e6):seed)%L.length;return L[i].replace(/\{n\}/g,n).replace(/\{v\}/g,v||'')}
+const PDES={omelette:{t:'ഓംലെറ്റ് ദിവസം',s:"Today's special: Zero 🍳",bg:['#5a4a3a','#140e0a'],tc:'#ffd38a',prop:'chef'},biryani:{t:'ബിരിയാണി സ്പോൺസർ',s:'Thank you, visit again 🙏',bg:['#6a2e1a','#1a0a06'],tc:'#ffd38a',prop:'rice'},
+ rain:{t:'മഴക്കാലം',s:'🟠 ORANGE ALERT',bg:['#2a3a4e','#0a121c'],tc:'#cfe6ff',prop:'wet'},stock:{t:'ഓഹരി തകർന്നു',s:'▼ LUDO SENSEX · MARKET CRASH',bg:['#141a22','#06090c'],tc:'#ffffff',prop:'crash'},
+ hospital:{t:'തോൽവി ICU',s:'Discharge date: ഇല്ല 🏥',bg:['#1e3a3a','#0a1414'],tc:'#c8fff0',prop:'bandage'},pattu:{t:'പറ്റുബുക്ക് രാജാവ്',s:'ചായക്കട · പറ്റ് 📒',bg:['#4a3a22','#140e06'],tc:'#ffe2a8',prop:'sweat'},
+ silver:{t:'എപ്പോഴും രണ്ടാമൻ',s:'Runner-up for life 🥈',bg:['#3a4250','#0e1218'],tc:'#e6ecf4',prop:'tear'},crown:{t:'കൈവിട്ട കിരീടം',s:'So close… 💔',bg:['#4a1e2a','#12060a'],tc:'#ffd38a',prop:'tear'},
+ buspass:{t:'Food zone പാസ്',s:'SEASON TICKET · LIFETIME 🎟️',bg:['#14404a','#061418'],tc:'#ffe08a',prop:'gray'},crystal:{t:'പൊട്ടിയ പ്രവചനം',s:'ജ്യോത്സ്യൻ പോലും കൈവിട്ടു 🔮',bg:['#2e1e4a','#0c0614'],tc:'#e6d4ff',prop:'purple'},
+ register:{t:'ലീവ് രാജാവ്',s:'ATTENDANCE REGISTER 📋',bg:['#2e3a2a','#0a0e08'],tc:'#e8f4d8',prop:'gray'},purse:{t:'പിശുക്കൻ',s:'പേഴ്സ് തുറന്നിട്ട് വർഷങ്ങളായി 🕸️',bg:['#3e2e1e','#100a06'],tc:'#ffe2a8',prop:'cobweb'},
+ dice:{t:'ഭാഗ്യം കുറഞ്ഞവൻ',s:'ജാതകം: ശനിദശ 📜',bg:['#3a1e1e','#100606'],tc:'#ffd0c0',prop:'sweat'}};
+const REC_DES={d_loss:'hospital',d_worst:'stock',d_zero:'omelette',s_bad:'rain',g_loss:'rain',t_worst:'stock',t_food:'biryani',s_food:'buspass',c_loss:'hospital',c_egg:'egg',
+ sh_zero:'omelette',sh_sub50:'rain',sh_week:'stock',sh_month:'stock',sh_tloss:'hospital',sh_second:'silver',sh_crown:'crown',sh_bill:'biryani',sh_leave:'register',sh_pred:'crystal',sh_due:'pattu',sh_mise:'purse'};
+const AW_DES={fzk:'biryani',loss:'hospital',cold:'rain',drop:'stock',pishu:'purse',baki:'pattu',unl:'dice',egg:'egg'};
+
+/* ---------- more shame records ---------- */
+(function(){const er=window.extRecords;window.extRecords=function(){const R=er.apply(this,arguments);if(R._x9)return R;R._x9=1;try{moreShame(R)}catch(e){console.error(e)}return R}})();
+function moreShame(R){const P=db.players.map(p=>p.id),pd={};P.forEach(id=>pd[id]=playerDaily(id));
+ const add=(key,ic,title,rows,better)=>{rows=rows.filter(r=>r&&r.v!=null&&isFinite(r.v));rows.sort((a,b)=>better==='low'?a.v-b.v||(a.date<b.date?-1:1):b.v-a.v||(a.date<b.date?-1:1));const top=[],seen=new Set();for(const r of rows){if(top.length>=3)break;if(seen.has(r.pl))continue;seen.add(r.pl);top.push(r)}if(top.length)R.push({key,cat:'shame',ic,title,top,better})};
+ const A0=db.entries.reduce((m,e)=>e.date<m?e.date:m,'9999'),isDay=x=>x.gap<=1||x.date>=A0;
+ add('sh_zero','🍳','ജയമില്ലാത്ത ദിവസങ്ങളുടെ എണ്ണം (5+ കളി)',P.map(id=>{const L=pd[id].filter(x=>isDay(x)&&x.play>=5&&x.loss===x.play);return L.length?{pl:id,v:L.length,txt:L.length+' ദിവസം',date:L.at(-1).date}:null}));
+ add('sh_sub50','🌧️','50%-ൽ താഴെ പോയ ദിവസങ്ങൾ (5+ കളി)',P.map(id=>{const L=pd[id].filter(x=>isDay(x)&&x.play>=5&&(x.play-x.loss)/x.play<.5);return L.length?{pl:id,v:L.length,txt:L.length+' ദിവസം',date:L.at(-1).date}:null}));
+ const bucket=(f,min,label)=>{const o=[];P.forEach(id=>{const m={};pd[id].forEach(x=>{if(!isDay(x)||!x.play)return;const k=f(x.date);m[k]=m[k]||{P:0,L:0,d:x.date};m[k].P+=x.play;m[k].L+=x.loss;if(x.date>m[k].d)m[k].d=x.date});Object.entries(m).forEach(([k,v])=>{if(v.P>=min){const pc=100*(v.P-v.L)/v.P;o.push({pl:id,v:pc,txt:`${p2(pc)}% · ${v.P-v.L}/${v.P} (${label(k)})`,date:v.d})}})});return o};
+ const wk=d=>{const t=new Date(d+'T00:00:00');t.setDate(t.getDate()-((t.getDay()+6)%7));return t.toISOString().slice(0,10)};
+ add('sh_week','📉','ഒരു ആഴ്ചയിലെ മോശം % (25+ കളി)',bucket(wk,25,k=>'ആഴ്ച '+dmy(k)),'low');
+ add('sh_month','🗓️','ഒരു മാസത്തിലെ മോശം % (80+ കളി)',bucket(d=>d.slice(0,7),80,k=>k.slice(5,7)+'/'+k.slice(0,4)),'low');
+ const T=allTours().filter(a=>a.end&&a.winner),ms=db.settings.minStandings||20;
+ add('sh_tloss','🤕','ഒരു tournament-ൽ കൂടുതൽ തോൽവി',[].concat(...T.map(a=>a.rows.map(r=>({pl:r.id,v:r.loss,txt:`${r.loss} തോൽവി (${ord(a.no)})`,date:a.end})))));
+ const sec={},secd={};T.forEach(a=>{const o=a.rows.filter(r=>r.play>=ms).sort((x,y)=>lpct(y.play-y.loss,y.play)-lpct(x.play-x.loss,x.play));const s=o.find(r=>r.id!==a.winner);if(s){sec[s.id]=(sec[s.id]||0)+1;secd[s.id]=a.end}});
+ add('sh_second','🥈','കൂടുതൽ തവണ രണ്ടാം സ്ഥാനം',Object.keys(sec).map(id=>({pl:id,v:sec[id],txt:sec[id]+' തവണ',date:secd[id]})));
+ const led={},ledd={};T.forEach(a=>{const cum={},dates=new Set();P.forEach(id=>pd[id].forEach(x=>{if(x.t===a.no)dates.add(x.date)}));const ds=[...dates].sort(),cnt={};
+  ds.forEach(d=>{P.forEach(id=>{const x=pd[id].find(y=>y.t===a.no&&y.date===d);if(x){cum[id]=cum[id]||{P:0,L:0};cum[id].P+=x.play;cum[id].L+=x.loss}});const pool=Object.entries(cum).filter(([,c])=>c.P>=ms);const ld=pool.length>=3?pool.sort((p,q)=>lpct(q[1].P-q[1].L,q[1].P)-lpct(p[1].P-p[1].L,p[1].P))[0]:null;if(ld&&ld[1].P>=60)cnt[ld[0]]=(cnt[ld[0]]||0)+1});
+  Object.entries(cnt).forEach(([id,n])=>{if(id!==a.winner&&n>=3){led[id]=(led[id]||0)+1;ledd[id]=a.end}})});
+ add('sh_crown','💔','കൈവിട്ട കിരീടം (ഒന്നാമതായിരുന്നിട്ടും ജയിക്കാത്ത tournament)',Object.keys(led).map(id=>({pl:id,v:led[id],txt:led[id]+' tournament',date:ledd[id]})));
+ try{const TD=teaDays();add('sh_bill','🧾','ഒരു ദിവസത്തെ വലിയ food ബിൽ',TD.filter(x=>x.tp==='food').map(x=>({pl:x.id,v:x.v,txt:'₹'+fmt(x.v),date:x.d})))}catch(e){}
+ const lv={},lvd={};(db.notices||[]).forEach(n=>{if(n.type==='out'&&n.by){lv[n.by]=(lv[n.by]||0)+1;if(!lvd[n.by]||n.date>lvd[n.by])lvd[n.by]=n.date}});
+ add('sh_leave','📋','കൂടുതൽ ലീവ് ("ഇന്ന് ഇല്ല")',Object.keys(lv).map(id=>({pl:id,v:lv[id],txt:lv[id]+' ദിവസം',date:lvd[id]})));
+ try{const lt=leagueTable('all').filter(x=>x.n>=3);if(lt.length>2)add('sh_pred','🔮','പ്രവചന ലീഗിൽ ഏറ്റവും താഴെ',lt.map(x=>({pl:x.by,v:x.pts,txt:`${x.pts} പോയിന്റ് · ${x.n} പ്രവചനം`,date:today()})),'low')}catch(e){}
+ try{add('sh_due','📒','ഇപ്പോഴത്തെ വലിയ ചായ ബാക്കി',P.map(id=>{const v=balance(id,'Tea');return v>0?{pl:id,v,txt:'₹'+fmt(v),date:today()}:null}))}catch(e){}
+ const shOrder=['d_zero','sh_zero','d_loss','d_worst','sh_sub50','s_bad','g_loss','sh_week','sh_month','t_worst','sh_tloss','t_food','s_food','sh_bill','sh_second','sh_crown','c_loss','c_egg','sh_due','sh_leave','sh_pred'];
+ const sh=R.filter(r=>r.cat==='shame').sort((a,b)=>(shOrder.indexOf(a.key)+99)%99-(shOrder.indexOf(b.key)+99)%99),rest=R.filter(r=>r.cat!=='shame');R.length=0;rest.forEach(r=>R.push(r));sh.forEach(r=>R.push(r))}
+
+/* ---------- poster engine ---------- */
+function gp(x,a,b,cx,cy,r){const g=x.createRadialGradient(cx,cy,10,cx,cy,r);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function trollPhotoFX(x,cx,cy,R,prop){x.save();
+ if(prop==='gray'||prop==='crash'){try{const X0=Math.max(0,Math.floor(cx-R)),Y0=Math.max(0,Math.floor(cy-R)),w=Math.ceil(2*R),h=Math.ceil(2*R),im=x.getImageData(X0,Y0,w,h),d=im.data;for(let i=0;i<d.length;i+=4){const g=.3*d[i]+.59*d[i+1]+.11*d[i+2];d[i]=d[i+1]=d[i+2]=g}x.putImageData(im,X0,Y0)}catch(e){}}
+ x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
+ if(prop==='wet'){x.fillStyle='rgba(60,120,200,.28)';x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle='rgba(200,230,255,.85)';[[-.5,-.3],[.4,-.5],[.1,.2],[-.3,.5],[.6,.3]].forEach(([a,b])=>{const px=cx+a*R,py=cy+b*R;x.beginPath();x.moveTo(px,py-10);x.quadraticCurveTo(px+8,py+4,px,py+8);x.quadraticCurveTo(px-8,py+4,px,py-10);x.fill()})}
+ if(prop==='purple'){x.fillStyle='rgba(140,80,220,.3)';x.fillRect(cx-R,cy-R,2*R,2*R)}
+ if(prop==='crash'){x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=4;x.beginPath();x.moveTo(cx-R*.2,cy-R);x.lineTo(cx-R*.05,cy-R*.4);x.lineTo(cx-R*.3,cy);x.lineTo(cx,cy+R*.4);x.lineTo(cx-R*.15,cy+R);x.stroke()}
+ if(prop==='rice'){x.fillStyle='#fffbe8';[[-.45,.35],[-.3,.45],[.4,.4],[.5,.3],[.3,.5],[-.5,.2]].forEach(([a,b],i)=>{x.save();x.translate(cx+a*R,cy+b*R);x.rotate(i);x.beginPath();x.ellipse(0,0,7,3,0,0,7);x.fill();x.restore()})}
+ if(prop==='cobweb'){x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1.5;const ox=cx-R*.7,oy=cy-R*.7;for(let a=0;a<5;a++){x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+Math.cos(a*.39)*R*.8,oy+Math.sin(a*.39)*R*.8);x.stroke()}for(let k=1;k<4;k++){x.beginPath();x.arc(ox,oy,k*R*.2,0,1.57);x.stroke()}}
+ x.restore();x.save();
+ const drop=(px,py,s)=>{x.fillStyle='#7fd0ff';x.strokeStyle='#1a5a8a';x.lineWidth=2;x.beginPath();x.moveTo(px,py-14*s);x.quadraticCurveTo(px+11*s,py+4*s,px,py+10*s);x.quadraticCurveTo(px-11*s,py+4*s,px,py-14*s);x.fill();x.stroke()};
+ if(prop==='tear'||prop==='bandage'){drop(cx-R*.38,cy+R*.12,1.3);drop(cx+R*.36,cy+R*.2,1.1)}
+ if(prop==='sweat'){drop(cx+R*.75,cy-R*.6,1.5);drop(cx+R*.92,cy-R*.25,1.1)}
+ if(prop==='bandage'){x.translate(cx+R*.15,cy-R*.62);x.rotate(-.35);x.fillStyle='#f2d2a8';rr(x,-R*.42,-R*.12,R*.84,R*.24,10);x.fill();x.strokeStyle='#c9a070';x.lineWidth=2;x.stroke();x.fillStyle='#e0b888';x.fillRect(-R*.1,-R*.12,R*.2,R*.24);x.setTransform(1,0,0,1,0,0)}
+ if(prop==='chef'){const hy=cy-R*.98;x.fillStyle='#ffffff';x.strokeStyle='#d8d8d8';x.lineWidth=3;[[-.42,0,.3],[0,-.18,.36],[.42,0,.3]].forEach(([a,b,r])=>{x.beginPath();x.arc(cx+a*R,hy+b*R-R*.12,r*R,0,7);x.fill();x.stroke()});rr(x,cx-R*.55,hy,R*1.1,R*.3,8);x.fill();x.stroke()}
+ x.restore()}
+async function posterFace(x,id,cx,cy,R,ring,prop){await drawFace(x,id,cx,cy,R,ring,0);trollPhotoFX(x,cx,cy,R,prop)}
+function dzBg(x,W,H,c){x.fillStyle=gp(x,c[0],c[1],W/2,H*.42,H*.8);x.fillRect(0,0,W,H)}
+async function drawDesign(x,d,id,v){const W=1080;let ph={x:540,y:640,R:150,ring:'#ffd38a'};
+ if(d==='omelette'){x.fillStyle='#2a1a10';x.save();x.translate(900,640);x.rotate(-.2);rr(x,0,-34,260,68,30);x.fill();x.restore();x.fillStyle='#1a1a1e';x.beginPath();x.arc(530,660,420,0,7);x.fill();x.fillStyle=gp(x,'#4a4a52','#151518',530,620,420);x.beginPath();x.arc(530,660,392,0,7);x.fill();
+  x.fillStyle='#fffdf6';x.beginPath();x.moveTo(530,330);x.bezierCurveTo(720,320,850,450,830,620);x.bezierCurveTo(870,750,770,900,640,930);x.bezierCurveTo(560,1020,380,1000,330,900);x.bezierCurveTo(200,880,170,720,230,620);x.bezierCurveTo(200,470,360,340,530,330);x.fill();
+  x.fillStyle=gp(x,'#ffd54a','#d27800',500,600,200);x.beginPath();x.arc(530,650,195,0,7);x.fill();ph={x:530,y:650,R:160,ring:'#ffcf3a'}}
+ else if(d==='biryani'){x.strokeStyle='rgba(244,230,208,.5)';x.lineWidth=10;x.lineCap='round';[380,540,700].forEach(px=>{x.beginPath();x.moveTo(px,380);x.quadraticCurveTo(px-40,320,px,260);x.quadraticCurveTo(px+30,210,px,160);x.stroke()});
+  x.fillStyle='#8a4a1e';x.beginPath();x.ellipse(540,480,400,80,0,0,7);x.fill();x.fillStyle='#f4dc9a';x.beginPath();x.ellipse(540,465,370,62,0,0,7);x.fill();
+  [[420,450,'#fffbe8'],[600,462,'#fffbe8'],[500,480,'#fffbe8'],[680,448,'#fffbe8'],[460,458,'#e08a2a'],[640,476,'#e08a2a'],[560,450,'#3a8a3a']].forEach(([px,py,c])=>{x.fillStyle=c;x.beginPath();x.ellipse(px,py,16,7,0,0,7);x.fill()});
+  const cg=x.createLinearGradient(140,0,940,0);cg.addColorStop(0,'#7a3a14');cg.addColorStop(.35,'#d98a4a');cg.addColorStop(.6,'#b8682e');cg.addColorStop(1,'#5a2a0e');x.fillStyle=cg;x.beginPath();x.moveTo(140,490);x.quadraticCurveTo(120,1020,540,1050);x.quadraticCurveTo(960,1020,940,490);x.fill();
+  x.strokeStyle='#5a2a0e';x.lineWidth=24;x.beginPath();x.moveTo(140,530);x.quadraticCurveTo(60,550,90,630);x.quadraticCurveTo(130,660,170,620);x.stroke();x.beginPath();x.moveTo(940,530);x.quadraticCurveTo(1020,550,990,630);x.quadraticCurveTo(950,660,910,620);x.stroke();
+  ph={x:540,y:800,R:150,ring:'#f4dc9a'}}
+ else if(d==='rain'){
+  x.fillStyle='#5a6a7e';[[360,420,115],[520,370,145],[700,420,120]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});rr(x,250,420,560,110,55);x.fill();
+  x.fillStyle='#ffd54a';x.beginPath();x.moveTo(520,520);x.lineTo(480,600);x.lineTo(520,600);x.lineTo(490,690);x.lineTo(580,570);x.lineTo(536,570);x.lineTo(570,520);x.fill();
+  x.strokeStyle='rgba(138,196,255,.8)';x.lineWidth=6;x.lineCap='round';[[200,560],[300,600],[760,560],[860,600],[150,720],[930,720],[240,860],[840,860],[180,990],[900,990]].forEach(([a,b])=>{x.beginPath();x.moveTo(a,b);x.lineTo(a-20,b+60);x.stroke()});
+  x.fillStyle='#e94b4b';x.beginPath();x.moveTo(280,740);x.quadraticCurveTo(540,480,800,740);for(let i=0;i<6;i++){const a=800-i*86.7;x.quadraticCurveTo(a-43,705,a-86.7,740)}x.fill();x.strokeStyle='#3a2a2a';x.lineWidth=6;x.beginPath();x.moveTo(540,560);x.lineTo(540,760);x.stroke();
+  x.fillStyle='#f28c28';rr(x,330,196,420,60,30);x.fill();x.fillStyle='#3a1a00';x.font=`800 30px ${FONT}`;x.textAlign='center';x.fillText('🟠 ORANGE ALERT',540,237);ph={x:540,y:900,R:135,ring:'#e1e8f0'}}
+ else if(d==='stock'){x.strokeStyle='#1e2a36';x.lineWidth=2;[360,500,640,780,920].forEach(y=>{x.beginPath();x.moveTo(90,y);x.lineTo(990,y);x.stroke()});
+  x.strokeStyle='#ff4d5e';x.lineWidth=12;x.lineJoin='round';x.beginPath();[[100,470],[200,430],[280,460],[360,390],[440,410],[520,370],[590,520],[650,480],[720,670],[790,630],[850,820]].forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();
+  x.fillStyle='#ff4d5e';x.beginPath();x.moveTo(830,780);x.lineTo(890,860);x.lineTo(810,870);x.fill();x.fillStyle='#2ecc71';[[190,410],[350,370],[510,350]].forEach(([a,b])=>x.fillRect(a,b,20,55));x.fillStyle='#ff4d5e';[[580,480],[710,610],[840,800]].forEach(([a,b])=>x.fillRect(a,b,20,95));
+  ph={x:840,y:1000,R:125,ring:'#ff4d5e'}}
+ else if(d==='hospital'){x.strokeStyle='#8aa';x.lineWidth=8;x.beginPath();x.moveTo(900,330);x.lineTo(900,900);x.stroke();x.fillStyle='rgba(200,240,255,.75)';rr(x,850,340,100,140,20);x.fill();x.strokeStyle='#8aa';x.lineWidth=3;x.beginPath();x.moveTo(900,480);x.quadraticCurveTo(880,620,700,700);x.stroke();
+  x.strokeStyle='#2ecc71';x.lineWidth=5;x.beginPath();x.moveTo(120,350);[[260,350],[290,300],[320,400],[350,350],[500,350],[530,320],[560,350],[760,350]].forEach(([a,b])=>x.lineTo(a,b));x.stroke();
+  x.fillStyle='#c9d4dc';rr(x,110,700,860,60,16);x.fill();x.fillStyle='#e8f0f4';rr(x,110,640,860,90,30);x.fill();x.fillStyle='#ffffff';rr(x,150,560,280,120,50);x.fill();
+  x.fillStyle='#6aa8d8';rr(x,380,610,590,130,40);x.fill();x.strokeStyle='#4a88b8';x.lineWidth=4;for(let i=0;i<5;i++){x.beginPath();x.moveTo(420+i*110,620);x.lineTo(420+i*110,735);x.stroke()}
+  x.strokeStyle='#8a9aa4';x.lineWidth=14;[[130,760,130,920],[950,760,950,920]].forEach(([a,b,c,e])=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,e);x.stroke()});ph={x:290,y:540,R:120,ring:'#ffffff'}}
+ else if(d==='pattu'){x.fillStyle='#e9dcc0';rr(x,110,320,860,700,12);x.fill();x.fillStyle='#f6ecd4';rr(x,120,330,410,680,8);x.fill();rr(x,550,330,410,680,8);x.fill();x.strokeStyle='#b8a070';x.lineWidth=3;x.beginPath();x.moveTo(540,330);x.lineTo(540,1010);x.stroke();
+  x.strokeStyle='rgba(90,130,200,.35)';x.lineWidth=2;for(let y=420;y<1000;y+=46){x.beginPath();x.moveTo(130,y);x.lineTo(520,y);x.moveTo(560,y);x.lineTo(950,y);x.stroke()}
+  x.fillStyle='#b8302a';x.font=`italic 600 30px ${FONT}`;x.textAlign='left';['ചായ ₹10','ചായ+വട ₹25','ചായ ₹10','ചായ ₹10 (പറ്റ്)','ചായ ₹20'].forEach((t,i)=>x.fillText(t,580,410+i*46+30));
+  x.fillStyle='#b8302a';x.font=`900 64px ${FONT}`;x.textAlign='center';x.fillText(v||'',755,820);x.strokeStyle='#b8302a';x.lineWidth=5;x.beginPath();x.ellipse(755,800,170,60,0,0,7);x.stroke();
+  x.font=`700 28px ${FONT}`;x.fillText('ബാക്കി 😤',755,900);ph={x:325,y:620,R:150,ring:'#8a6438'}}
+ else if(d==='silver'){x.fillStyle='#3b82f6';x.beginPath();x.moveTo(400,260);x.lineTo(500,260);x.lineTo(560,500);x.lineTo(480,520);x.fill();x.fillStyle='#e94b4b';x.beginPath();x.moveTo(680,260);x.lineTo(580,260);x.lineTo(520,500);x.lineTo(600,520);x.fill();
+  const sg=x.createRadialGradient(480,560,30,540,680,260);sg.addColorStop(0,'#ffffff');sg.addColorStop(.5,'#c9d0d8');sg.addColorStop(1,'#7a838e');x.fillStyle=sg;x.beginPath();x.arc(540,700,240,0,7);x.fill();x.strokeStyle='#5a636e';x.lineWidth=8;x.beginPath();x.arc(540,700,215,0,7);x.stroke();
+  x.fillStyle='#4a525c';x.font=`900 64px ${FONT}`;x.textAlign='center';x.fillText('2',540,905);ph={x:540,y:690,R:150,ring:'#e6ecf4'}}
+ else if(d==='crown'){x.save();x.translate(540,420);x.rotate(-.22);const cg=x.createLinearGradient(0,-120,0,120);cg.addColorStop(0,'#fff1b8');cg.addColorStop(.5,'#f2c96d');cg.addColorStop(1,'#8a5f12');x.fillStyle=cg;x.beginPath();x.moveTo(-230,110);x.lineTo(-250,-90);x.lineTo(-120,10);x.lineTo(0,-130);x.lineTo(120,10);x.lineTo(250,-90);x.lineTo(230,110);x.closePath();x.fill();
+  x.fillStyle='#e94b4b';[[-170,60],[0,50],[170,60]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,18,0,7);x.fill()});x.strokeStyle='#2a1a10';x.lineWidth=6;x.beginPath();x.moveTo(-20,-110);x.lineTo(20,-30);x.lineTo(-10,30);x.lineTo(30,110);x.stroke();x.restore();
+  x.fillStyle='#f2c96d';[[820,560,.6],[760,640,-.4],[300,600,.3]].forEach(([a,b,r])=>{x.save();x.translate(a,b);x.rotate(r);x.beginPath();x.moveTo(0,0);x.lineTo(40,-20);x.lineTo(30,30);x.fill();x.restore()});ph={x:540,y:780,R:150,ring:'#ffd38a'}}
+ else if(d==='buspass'){x.fillStyle='#f6f1e4';rr(x,110,330,860,600,30);x.fill();x.fillStyle='#e8762a';rr(x,110,330,860,120,30);x.fill();x.fillRect(110,400,860,50);x.fillStyle='#fff';x.font=`900 46px ${FONT}`;x.textAlign='center';x.fillText('FOOD ZONE SEASON PASS',540,405);
+  x.fillStyle='#2a3a4a';x.textAlign='left';x.font=`700 30px ${FONT}`;[['പേര്',pName(id)],['റൂട്ട്','കളി → Food zone'],['Valid','ജീവിതകാലം'],['യാത്രകൾ',v||'']].forEach(([a,b],i)=>{x.fillStyle='#6a7a8a';x.font=`600 24px ${FONT}`;x.fillText(a,500,520+i*90);x.fillStyle='#1a2a3a';x.font=`800 34px ${FONT}`;x.fillText(b,500,555+i*90)});
+  x.save();x.translate(860,1000);x.rotate(-.3);x.strokeStyle='rgba(200,40,40,.8)';x.lineWidth=6;x.beginPath();x.arc(0,0,80,0,7);x.stroke();x.fillStyle='rgba(200,40,40,.85)';x.font=`900 26px ${FONT}`;x.textAlign='center';x.fillText('VIP',0,-8);x.fillText('🍛',0,30);x.restore();ph={x:300,y:640,R:130,ring:'#e8762a'}}
+ else if(d==='crystal'){x.fillStyle='#6a4a2a';x.beginPath();x.moveTo(380,960);x.lineTo(700,960);x.lineTo(640,880);x.lineTo(440,880);x.fill();x.fillStyle=gp(x,'rgba(230,210,255,.9)','rgba(110,60,200,.85)',480,520,330);x.beginPath();x.arc(540,620,290,0,7);x.fill();
+  x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=5;x.beginPath();x.moveTo(700,380);x.lineTo(650,480);x.lineTo(720,560);x.lineTo(660,700);x.moveTo(720,560);x.lineTo(800,600);x.stroke();x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(440,480,70,40,-.5,0,7);x.fill();ph={x:540,y:640,R:150,ring:'#e6d4ff'}}
+ else if(d==='register'){x.fillStyle='#f4f0e4';rr(x,110,320,860,720,14);x.fill();x.fillStyle='#2e5a3a';rr(x,110,320,860,80,14);x.fill();x.fillStyle='#fff';x.font=`800 36px ${FONT}`;x.textAlign='center';x.fillText('ATTENDANCE REGISTER',540,374);
+  x.strokeStyle='#b8b0a0';x.lineWidth=2;for(let r=0;r<9;r++){x.beginPath();x.moveTo(470,450+r*64);x.lineTo(950,450+r*64);x.stroke()}for(let c=0;c<8;c++){x.beginPath();x.moveTo(470+c*60,420);x.lineTo(470+c*60,1000);x.stroke()}
+  x.font=`900 34px ${FONT}`;for(let r=0;r<8;r++)for(let c=0;c<8;c++){const a=(r*3+c*5)%7!==0;x.fillStyle=a?'#c0302a':'#2a7a3a';x.fillText(a?'A':'P',500+c*60,495+r*64)}ph={x:290,y:620,R:140,ring:'#2e5a3a'}}
+ else if(d==='purse'){x.fillStyle='#6b4a2a';rr(x,200,540,680,440,60);x.fill();x.fillStyle='#8a6438';rr(x,200,540,680,170,60);x.fill();x.fillStyle='#3a2410';rr(x,240,520,600,40,20);x.fill();x.fillStyle='#e1bd64';x.beginPath();x.arc(820,640,22,0,7);x.fill();
+  x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;const ox=230,oy=560;for(let a=0;a<6;a++){x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+Math.cos(a*.3)*200,oy+Math.sin(a*.3)*200);x.stroke()}for(let k=1;k<5;k++){x.beginPath();x.arc(ox,oy,k*45,0,1.6);x.stroke()}
+  x.font=`80px ${FONT}`;x.textAlign='center';x.fillText('🦋',820,420);ph={x:540,y:470,R:140,ring:'#8a6438'}}
+ else if(d==='dice'){x.save();x.translate(540,660);x.rotate(.14);x.fillStyle='#fffaf0';rr(x,-290,-290,580,580,80);x.fill();x.strokeStyle='#e1bd64';x.lineWidth=8;x.stroke();x.restore();x.fillStyle='#c0302a';[[300,420],[790,900]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,28,0,7);x.fill()});ph={x:540,y:660,R:155,ring:'#c0302a'}}
+ return ph}
+async function makeTrollPoster(o){const d=o.design;if(d==='egg'){const c=await makeEggCert({pl:o.pl,line1:o.stat||'',line2:o.sub||'',meme:o.meme,date:o.date});return c}
+ const D=PDES[d]||PDES.hospital,W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');dzBg(x,W,H,D.bg);
+ x.textAlign='center';x.fillStyle=D.tc;x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18;x.font=`italic 800 ${D.t.length>12?88:104}px Georgia,${FONT}`;x.fillText(D.t,W/2,150);x.shadowBlur=0;
+ x.fillStyle='#f3e1c4';x.font=`500 30px ${FONT}`;if(d!=='rain'&&d!=='stock')x.fillText(D.s,W/2,205);else if(d==='stock'){x.fillStyle='#ff4d5e';x.font=`800 30px ${FONT}`;x.fillText(D.s,W/2,205)}
+ const ph=await drawDesign(x,d,o.pl,o.big);await posterFace(x,o.pl,ph.x,ph.y,ph.R,ph.ring,D.prop);
+ x.textAlign='center';x.fillStyle='#fff';x.font=`900 62px ${FONT}`;x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=10;x.fillText((o.medal?o.medal+' ':'')+pName(o.pl).toUpperCase(),W/2,1088);
+ x.fillStyle='#ffd38a';x.font=`700 30px ${FONT}`;x.fillText(o.stat||'',W/2,1136);x.fillStyle='#e8dcc8';x.font=`500 24px ${FONT}`;x.fillText(o.sub||'',W/2,1174);x.shadowBlur=0;
+ x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,1196,W,154);x.fillStyle='#fff6e0';x.font=`700 29px ${FONT}`;wrapLines(x,'“'+o.meme+'”',W-120,29).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,1240+i*40));
+ x.fillStyle='#bfae96';x.font=`500 19px ${FONT}`;x.fillText((o.date?dmyL(o.date)+' · ':'')+footText(),W/2,H-22);c._ft=1;return c}
+/* egg cert: accept meme */
+(function(){const me=window.makeEggCert;window.makeEggCert=async function(o){if(o&&o.meme){const keep=TROLL_LINES.egg;TROLL_LINES.egg=o.meme.replace(/^“|”$/g,'');try{return await me.apply(this,arguments)}finally{TROLL_LINES.egg=keep}}return me.apply(this,arguments)}})();
+async function showTrollPoster(o){toast('😂 ട്രോൾ പോസ്റ്റർ തയ്യാറാക്കുന്നു…');try{const c=await makeTrollPoster(o);curRep=null;showCanvasOut(c,'img','troll-'+o.pl+'-'+today())}catch(e){console.error(e);uiAlert('പോസ്റ്റർ ഉണ്ടാക്കാൻ പറ്റിയില്ല')}}
+function trollRec(key,i){const r=extRecords().find(z=>z.key===key);if(!r||!r.top[i])return;const t=r.top[i],d=REC_DES[key]||'hospital';
+ showTrollPoster({design:d,pl:t.pl,stat:t.txt+(t.date&&t.date!==today()?' · '+dmy(t.date):''),sub:r.title,medal:['🥇','🥈','🥉'][i],big:t.txt,meme:memeFor(d,pName(t.pl),t.txt),date:t.date&&t.date!==today()?t.date:today()})}
+/* shame awards → poster */
+(function(){const ca=window.certAward;window.certAward=function(k,i){const pa=periodAwards(k),a=pa.list[i];if(a&&a.shame&&AW_DES[a.key]){const d=AW_DES[a.key];
+  if(d==='egg'&&a.egg){const e=a.egg;return showTrollPoster({design:'egg',pl:a.pl,stat:`${k==='all'?'Career':AP_LBL[k]} win % ഏറ്റവും താഴെ: ${p2(e.wp)}%`,sub:`${fmt(e.W)} ജയം / ${fmt(e.P)} കളി · ${e.n} പേരിൽ ${e.n}-ാം സ്ഥാനം`,meme:memeFor('egg',pName(a.pl),'')})}
+  return showTrollPoster({design:d,pl:a.pl,stat:a.txt,sub:a.title.replace(/\s*\(.*\)$/,'')+' · '+AP_LBL[k],big:a.txt.split(' ')[0],meme:memeFor(d,pName(a.pl),a.txt)})}return ca.apply(this,arguments)}})();
+
+/* ---------- troll badges: other people's, random ---------- */
+const TB_DES={host:'biryani',egg:'egg',teashop:'pattu'};let _tbSeed=Math.floor(Math.random()*1e6);
+function trollBadgePool(){const me=curUser(),out=[];db.players.forEach(p=>{if(p.id===me)return;try{badgeState(p.id).filter(b=>TROLLB.includes(b.id)&&b.tier).forEach(b=>out.push({id:p.id,b}))}catch(e){}});return out}
+function trollBadgeHtml(){const pool=trollBadgePool();if(!pool.length)return'<p class="small">ഇപ്പോൾ ആർക്കും ട്രോൾ ബാഡ്ജ് ഇല്ല 😇</p>';let s=_tbSeed;const r=()=>(s=(s*9301+49297)%233280)/233280;const pick=pool.slice().sort(()=>r()-.5).slice(0,3);
+ return`<div class="bgrid">${pick.map(({id,b})=>`<div class="bdg on troll tbo" onclick="trollBadgePoster('${id}','${b.id}')"><div class="tbav">${av(id)}</div><div class="bi">${b.ic}</div><b>${esc(b.name)}</b><small><b>${esc(pName(id))}</b></small><small>${b.tiers.length>1?'Level '+b.tier+'/'+b.tiers.length:'✅'}</small><small>${esc(b.desc)} — ${fmt(b.v)}</small></div>`).join('')}</div>`}
+function trollBadgeShuffle(){_tbSeed=Math.floor(Math.random()*1e6);const el=document.getElementById('tbWrap');if(el)el.innerHTML=trollBadgeHtml()}
+function trollBadgePoster(id,bid){const b=badgeState(id).find(x=>x.id===bid);if(!b)return;const d=TB_DES[bid]||'hospital';
+ if(bid==='egg'){const cr=careerRows(true).find(r=>r.id===id)||{};return showTrollPoster({design:'egg',pl:id,stat:`${b.v} തവണ tournament-ൽ ഏറ്റവും അവസാനം`,sub:cr.play?`Career ${p2(cr.winPct)}% · ${fmt(cr.play)} കളി`:'',meme:memeFor('egg',pName(id),'')})}
+ const val=bid==='teashop'?'₹'+fmt(b.v):b.v+' തവണ';showTrollPoster({design:d,pl:id,stat:`${b.name} · ${val}`,sub:b.desc,big:val,meme:memeFor(d,pName(id),val)})}
+(function(){const rb=window.renderAwards;window.renderAwards=function(){const r=rb.apply(this,arguments);try{const box=$('awBadges');if(box){const hs=[...box.querySelectorAll('h3')].find(h=>/ട്രോൾ ബാഡ്ജുകൾ/.test(h.textContent));if(hs){const g=hs.nextElementSibling;hs.innerHTML='😂 ട്രോൾ ബാഡ്ജുകൾ · മറ്റുള്ളവരുടേത് <button class="btn sec sm" onclick="trollBadgeShuffle()">🔀</button>';if(g){const w=document.createElement('div');w.id='tbWrap';w.innerHTML=trollBadgeHtml();g.replaceWith(w)}const p=box.querySelector('p.small:last-child');if(p)p.textContent='ട്രോൾ ബാഡ്ജിൽ തൊട്ടാൽ ട്രോൾ പോസ്റ്റർ 😂 · 🔀 അമർത്തിയാൽ മാറും'}}}catch(e){console.error(e)}return r}})();
+
+/* ---------- troll popup on shame handover ---------- */
+(function(){const po=window.popOn;window.popOn=function(k){if(k==='troll')return LS.get('ludoPopTroll')!=='0';return po.apply(this,arguments)};
+ const sp=window.setPop;window.setPop=function(k,on){if(k==='troll'){LS.set('ludoPopTroll',on?'1':'0');renderPhoneCard();return}return sp.apply(this,arguments)};
+ const rp=window.renderPhoneCard;window.renderPhoneCard=function(){const r=rp.apply(this,arguments);try{const c=$('phoneCard');if(c&&!c.querySelector('.psTroll')){const row=[...c.querySelectorAll('.psrow')].find(x=>/ആഘോഷം/.test(x.textContent));if(row)row.insertAdjacentHTML('afterend',`<div class="psrow psTroll"><span>😂 ട്രോൾ popup (നാണക്കേട് കൈമാറുമ്പോൾ)</span>${TG(popOn('troll'),'ഓൺ','ഓഫ്',"setPop('troll',1)","setPop('troll',0)")}</div>`)}}catch(e){}return r}})();
+window.checkAwards=function(){try{if(!db.players||!db.players.length)return;db.flags=db.flags||{};const H=db.flags.awHold=db.flags.awHold||{},PN=db.flags.awPend=db.flags.awPend||{},CD=db.flags.trollCd=db.flags.trollCd||{};let ch=false;const td=today(),y=td.slice(0,4),mk='m'+td.slice(0,7);
+ const scopes=[['all','all',1],['ty','y'+y,1]];if(+td.slice(8,10)>=8)scopes.push(['tm',mk,0]);
+ scopes.forEach(([k,sc,big])=>{const pa=periodAwards(k),h=H[sc]=H[sc]||{},init=!Object.keys(h).length;
+  pa.list.forEach(a=>{const cur=h[a.key],pk=sc+'|'+a.key;if(!cur||init){if(cur!==a.pl){h[a.key]=a.pl;ch=true}return}
+   if(cur===a.pl){if(PN[pk]){delete PN[pk];ch=true}return}
+   if(a.shame){if(!PN[pk]||PN[pk].pl!==a.pl){PN[pk]={pl:a.pl,prev:cur,d:td};ch=true;return}if(PN[pk].d>=td)return}
+   const fk=`aw_${sc}_${a.key}_${td}_${a.pl}`;if(!db.feats[fk]){const pop=a.shame&&big&&(!CD[pk]||days(CD[pk],td)>=3);
+    db.feats[fk]={kind:'award',pl:a.pl,ic:a.ic,title:`${a.title} · ${AP_LBL[k]}`,desc:`${a.txt} · മുമ്പ് ${pName(cur)}`,date:td,shame:a.shame?1:0,pop:pop?1:0,akey:a.key,ak:k,prev:cur};
+    if(pop)CD[pk]=td;if(big&&!a.shame){try{queueCele([fk])}catch(e){}}else{try{markSeen([fk])}catch(e){}}}
+   h[a.key]=a.pl;delete PN[pk];ch=true})});
+ Object.keys(H).forEach(s=>{if((s[0]==='m'&&s!==mk)||(s[0]==='y'&&s!=='y'+y)){delete H[s];ch=true}});if(ch)save();setTimeout(trollPopCheck,900)}catch(e){console.error(e)}};
+function trollSeen(){try{return JSON.parse(LS.get('ludoTrollSeen')||'[]')}catch(e){return[]}}
+function trollPopCheck(){try{if(!popOn('troll')||document.getElementById('trollpop')||document.getElementById('bigcele')||document.querySelector('#modal.open'))return;const seen=trollSeen(),td=today();
+ const k=Object.keys(db.feats).filter(k=>{const f=db.feats[k];return f.kind==='award'&&f.pop&&f.date>=shift(td,-2)&&!seen.includes(k)}).sort()[0];if(k)showTrollPop(k)}catch(e){}}
+async function showTrollPop(k){const f=db.feats[k];if(!f)return;const seen=trollSeen();seen.push(k);LS.set('ludoTrollSeen',JSON.stringify(seen.slice(-60)));
+ const d=AW_DES[f.akey]||'hospital',t=f.title.replace(/\s*\(.*?\)/,'').split(' · ')[0],meme=memeFor(d,pName(f.pl),(f.desc||'').split(' · ')[0]);
+ const cv=document.createElement('canvas');cv.width=cv.height=360;const x=cv.getContext('2d');await posterFace(x,f.pl,180,180,150,'#ffd38a',(PDES[d]||{}).prop||'tear');
+ const o=document.createElement('div');o.id='trollpop';o.innerHTML=`<div class="tpin"><div class="tptag">😂 പുതിയ ${esc(t)}!</div><img src="${cv.toDataURL('image/png')}" alt=""><div class="tpname">${esc(pName(f.pl))}</div><div class="tpsub">${esc(f.desc||'')}</div><div class="tpmeme">“${esc(meme)}”</div><div class="tpbtn"><button class="btn" id="tpPoster">🖼️ ട്രോൾ പോസ്റ്റർ</button><button class="btn sec" id="tpX">✕</button></div></div>`;
+ document.body.appendChild(o);const close=()=>{o.remove();setTimeout(trollPopCheck,600)};o.querySelector('#tpX').onclick=close;
+ o.querySelector('#tpPoster').onclick=()=>{close();if(f.akey==='egg'){const a=periodAwards(f.ak||'all').list.find(z=>z.key==='egg');if(a){const i=periodAwards(f.ak||'all').list.indexOf(a);return certAward(f.ak||'all',i)}}showTrollPoster({design:d,pl:f.pl,stat:(f.desc||'').split(' · ')[0],sub:f.title,big:(f.desc||'').split(' ')[0],meme,date:f.date})}}
+setTimeout(trollPopCheck,6000);
+(function(){const cf=window.certFeat;window.certFeat=function(k){const f=db.feats[k];if(f&&f.kind==='award'&&f.shame&&AW_DES[f.akey]&&f.akey!=='egg'){const d=AW_DES[f.akey];return showTrollPoster({design:d,pl:f.pl,stat:(f.desc||'').split(' · ')[0],sub:f.title,big:(f.desc||'').split(' ')[0],meme:memeFor(d,pName(f.pl),(f.desc||'').split(' · ')[0]),date:f.date})}return cf.apply(this,arguments)}})();
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
