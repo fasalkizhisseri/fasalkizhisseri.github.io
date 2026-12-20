@@ -303,6 +303,9 @@ body:has(#modal.open) #ashBtn,body:has(#bigcele) #ashBtn{display:none!important}
 .pc-own{margin-top:14px;padding-top:10px;border-top:1px dashed #2c4a6e}
 .feat.bad{background:#0a203e!important;border-color:#26466b!important;border-left:4px solid #ff7b8a!important;color:#e8eef7!important;font-weight:inherit}
 .feat.bad *{color:inherit}.feat.bad .fic+div>div:nth-child(2),.feat.bad b+div{color:#ffc2c9}
+.phgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.phopt{display:flex;align-items:center;gap:6px;background:#0a203e;border-radius:12px;padding:6px 8px}
+.phopt small{flex:1;color:#e8eef7;font-size:13px}.phopt .av{width:30px!important;height:30px!important;min-width:30px}
 </style>
 </head>
 <body>
@@ -544,7 +547,7 @@ body:has(#modal.open) #ashBtn,body:has(#bigcele) #ashBtn{display:none!important}
   </div>
   <div class="card" id="dangerCard"></div>
   
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.7.1</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.7.3</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
 <div class="foot">Ludo Championship Manager v8.7 · offline</div>
@@ -964,7 +967,7 @@ const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo&&!(ty
    v8.7 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='8.7.1';
+const APP_VERSION='8.7.3';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -2060,6 +2063,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
+ {v:'8.7.3',items:['🥚 മുട്ട രാജാവ് ഇനി career win % നോക്കി (ഏറ്റവും താഴെയുള്ള ആൾക്ക്)']},
+ {v:'8.7.2',items:['🏆 സർട്ടിഫിക്കറ്റുകളിൽ ട്രോഫി','😂 ട്രോൾ അവാർഡുകൾക്ക് CERTIFICATE OF SHAME','🥚 മുട്ട രാജാവ് സർട്ടിഫിക്കറ്റ്','💥 സ്വന്തം റെക്കോർഡ് മെച്ചപ്പെടുത്തുമ്പോൾ popup ഇല്ല']},
  {v:'8.7.1',items:['🏅 അവാർഡുകൾ 20 ആയി — എക്കാലവും/വർഷം അവാർഡ് കൈ മാറിയാൽ AWARD TAKEN!','🎲 ആശാന്റെ രൂപം തിരഞ്ഞെടുക്കാം (എന്റെ ഫോൺ)','👥 ആശാനിൽ പേരുകൾ ബട്ടണായി · 👎 തെറ്റി · തുടർ ചോദ്യങ്ങൾ','🎤 Mic ഇനി stuck ആകില്ല','🎨 നാണക്കേട് റെക്കോർഡുകൾ വായിക്കാൻ എളുപ്പം']},
  {v:'8.7.0',items:['🎲 ലുഡോ ആശാൻ: എന്തും ചോദിക്കാം — ചാൻസ്, ചരിത്രം, റെക്കോർഡ്, ചിലവ്, ട്രോൾ, ലുഡോ ടിപ്സ്, കളിക്കിടെ സഹായം','📚 30+ റെക്കോർഡുകൾ · 💥 റെക്കോർഡ് ഭേദിച്ചാൽ ഫുൾ സ്ക്രീൻ ആഘോഷം','🏛️ Awards: എക്കാലവും + ഏത് വർഷവും','😈 500+ പുതിയ കടുപ്പമുള്ള ട്രോളുകൾ','☕ ചിലവിൽ: ഒരു ജയത്തിന്റെ വില, മാസ മീറ്റർ, ഗ്രാഫ്, പഴയ ബാക്കി, Food zone ബിൽ','🎛️ റിപ്പോർട്ടുകളിൽ കൂടുതൽ ഫിൽട്ടറുകൾ','🏁 100 കടക്കുന്ന ദിവസം: വിഭജന സഹായി','☕ ചായ ബോക്സ് സേവ് കഴിഞ്ഞാൽ ഒഴിയും, തുക കൂട്ടിച്ചേർക്കും','➕ വലിയ ബട്ടണുകൾ · 📢 വീണ്ടും tap ചെയ്താൽ ഹാജർ മായും','📱 എന്റെ ഫോൺ: ആദ്യ പേജ്, popup-കൾ, എന്റെ പേര് highlight, rival, ↩️ default','📱 iPhone-ൽ zoom / വീതി പ്രശ്നം പരിഹരിച്ചു']},
  {v:'8.6.0',items:['🏠 പുതിയ Home: മുകളിൽ Tournament, ചെറിയ ഹാജർ, ഓർമ്മപ്പെടുത്തലുകൾ ഒറ്റ വരിയിൽ','🔮 പ്രവചനം: കളി ചേർക്കുമ്പോൾ തന്നെ പോയിന്റ്, മുകളിൽ എല്ലാവരുടെയും പോയിന്റ്, പ്രവചന ലീഗ് റിപ്പോർട്ട്','🏅 അവാർഡുകൾക്ക് ശരിക്കും കിട്ടിയ ദിവസം','🎉 നേട്ടങ്ങൾ · 😬 കോട്ടങ്ങൾ: കഴിഞ്ഞ 7 ദിവസം, ഓരോരുത്തരുടേതായി','📲 കളി സേവ് ചെയ്ത ശേഷം app തുറക്കുമ്പോൾ: നിന്നെ എങ്ങനെ ബാധിച്ചു','💬 സേവ് ചെയ്ത ഉടനെ WhatsApp share','✏️ Edit / delete Nasar-നും Fasal-നും മാത്രം','😂 ട്രോൾ ബാഡ്ജുകൾ വേറെ · 🎯 challenges ഒഴിവാക്കി','🎨 More → Settings → 📱 എന്റെ ഫോൺ: 8 തീമുകൾ, അക്ഷര വലിപ്പം, popup ഓൺ/ഓഫ്','💬 WhatsApp text റിപ്പോർട്ടിന്റെ അവസാനവും Managed by പേര്','🧾 പൈസ കിട്ടിയാൽ ആ ആൾക്ക് WhatsApp രസീത് അയക്കാം','🤔 ദിവസവും കളിക്കുന്നവരുടെ കളി ചേർക്കാൻ മറന്നാൽ റിപ്പോർട്ട് അയക്കും മുമ്പ് ഓർമ്മിപ്പിക്കും','☕ രാത്രി 9 കഴിഞ്ഞും ചായ ചേർത്തില്ലെങ്കിൽ Home-ൽ ഓർമ്മപ്പെടുത്തൽ','💾 7 ദിവസമായി backup ഇല്ലെങ്കിൽ admin-ന് ഓർമ്മപ്പെടുത്തൽ','😂 ദിവസ റിപ്പോർട്ടിൽ ചായക്ക് പുറമെ കളിയുടെ ട്രോൾ: കൂടുതൽ തോറ്റവൻ, അല്ലെങ്കിൽ വലിയ കുതിപ്പ് നടത്തിയവന് അഭിനന്ദനം','🖼 എല്ലാ ഇമേജുകളുടെയും താഴെ share ചെയ്യുന്ന ആളുടെ പേര്: “Managed by …”']},
@@ -3705,7 +3710,7 @@ function checkXRec(){try{db.flags=db.flags||{};const F=db.flags.xrec=db.flags.xr
  extRecords().forEach(r=>{if(!XR_LIVE.includes(r.key)||!r.top.length)return;const t=r.top[0],cur=F[r.key];
   if(!cur||init){F[r.key]={pl:t.pl,v:t.v,txt:t.txt,date:t.date};ch=true;return}
   const better=r.better==='low'?t.v<cur.v-1e-9:t.v>cur.v+1e-9;
-  if(better&&String(t.date)>=shift(today(),-3)){const k=`xrec_${r.key}_${t.date}_${t.pl}`;if(!db.feats[k]){db.feats[k]={kind:'record',pl:t.pl,ic:'💥',title:'പുതിയ റെക്കോർഡ്: '+r.title,desc:`${t.txt}${cur.pl!==t.pl?' · മുമ്പ് '+pName(cur.pl)+' ('+cur.txt+')':' · സ്വന്തം റെക്കോർഡ് മറികടന്നു ('+cur.txt+')'}`,date:t.date};try{queueCele([k])}catch(e){}}}
+  if(better&&cur.pl!==t.pl&&String(t.date)>=shift(today(),-3)){const k=`xrec_${r.key}_${t.date}_${t.pl}`;if(!db.feats[k]){db.feats[k]={kind:'record',pl:t.pl,ic:'💥',title:'പുതിയ റെക്കോർഡ്: '+r.title,desc:`${t.txt}${cur.pl!==t.pl?' · മുമ്പ് '+pName(cur.pl)+' ('+cur.txt+')':' · സ്വന്തം റെക്കോർഡ് മറികടന്നു ('+cur.txt+')'}`,date:t.date};try{queueCele([k])}catch(e){}}}
   if(better){F[r.key]={pl:t.pl,v:t.v,txt:t.txt,date:t.date};ch=true}});
  if(ch)save()}catch(e){console.error(e)}}
 (function(){const cf=window.checkFeats;window.checkFeats=function(){const r=cf.apply(this,arguments);setTimeout(checkXRec,300);return r}})();
@@ -4125,8 +4130,13 @@ function moreAwards(k,r){const [from,to]=apRange(k),L=r.list,minG=r.minG||5,wk=k
   if(tl.length>2){const lo=top(tl,(a,b)=>a.v-b.v);if(lo.id!==hi.id)push({key:'pishu',ic:'🪙',title:'പിശുക്കൻ (കുറഞ്ഞ ചായ ചിലവ്)',pl:lo.id,txt:'₹'+fmt(lo.v),shame:1})}}
  if(to>=today()){const du=db.players.map(p=>({id:p.id,v:balance(p.id,'Tea')})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0];if(du)push({key:'baki',ic:'⏳',title:'ബാക്കി രാജാവ് (ചായ)',pl:du.id,txt:'₹'+fmt(du.v)+' ബാക്കി',shame:1})}
  if(k==='all'){try{const lt=leagueTable('all').filter(x=>x.n>0).sort((a,b)=>b.pts-a.pts)[0];if(lt)push({key:'pred',ic:'🔮',title:'പ്രവചന സിംഹം',pl:lt.by,txt:`${lt.pts} പോയിന്റ് · ${lt.n} പ്രവചനം`})}catch(e){}}
- const ord=['pop','wins','crown','most','iron','bday','mar','perf','hot','cons','imp','rook','pred','chaya','unl','loss','fzk','cold','drop','pishu','baki'];
- L.sort((a,b)=>(ord.indexOf(a.key)+99)%99-(ord.indexOf(b.key)+99)%99)}
+ try{let eb=null;if(k==='all'){const cr=careerRows(true).filter(r=>r.play>=100).sort((a,b)=>a.winPct-b.winPct||b.play-a.play);if(cr.length>2)eb={id:cr[0].id,wp:cr[0].winPct,P:cr[0].play,W:cr[0].play-cr[0].loss,n:cr.length}}
+  else{const cr=el.slice().sort((a,b)=>a.wp-b.wp||b.P-a.P);if(cr.length>2)eb={id:cr[0].id,wp:cr[0].wp,P:cr[0].P,W:cr[0].W,n:cr.length}}
+  if(eb)push({key:'egg',ic:'🥚',title:'മുട്ട രാജാവ് (ഏറ്റവും കുറഞ്ഞ win %)',pl:eb.id,txt:`${p2(eb.wp)}% · ${fmt(eb.W)}/${fmt(eb.P)} · ${eb.n}-ൽ ${eb.n}-ാമത്`,shame:1,egg:eb})}catch(e){}
+ L.forEach(a=>{if(a.key==='unl')a.shame=1});
+ const AORD=['pop','wins','crown','most','iron','bday','mar','perf','hot','cons','imp','rook','pred','chaya','unl','loss','egg','fzk','cold','drop','pishu','baki'];
+ L.sort((a,b)=>(AORD.indexOf(a.key)+99)%99-(AORD.indexOf(b.key)+99)%99)}
+function eggTours(from,to){const c={},last={},ms=db.settings.minStandings||20;allTours().forEach(a=>{if(!a.winner||!a.end||a.end<from||a.end>to)return;const rk=a.rows.filter(r=>r.play>=ms).sort((x,y)=>lpct(x.play-x.loss,x.play)-lpct(y.play-y.loss,y.play)||x.play-y.play);if(rk[0]&&rk.length>2){const id=rk[0].id;c[id]=(c[id]||0)+1;if(!last[id]||a.no>last[id])last[id]=a.no}});return{c,last}}
 /* shame awards look different */
 (function(){const ra=window.renderAwards;window.renderAwards=function(){const r=ra.apply(this,arguments);try{const k=$('awPer').value,pa=periodAwards(k),cards=[...document.querySelectorAll('#awList .feat')];
   pa.list.forEach((a,i)=>{if(a.shame&&cards[i])cards[i].classList.add('awshame')});const p=document.querySelector('#awList>p.small');if(p&&!p.dataset.n){p.dataset.n=1;p.insertAdjacentHTML('beforeend',` · ${pa.list.length} അവാർഡ്`)}}catch(e){}return r}})();
@@ -4246,6 +4256,91 @@ window.ashMic=function(){const q=$('ashQ'),btn=$('ashMic');
 
 try{if(Array.isArray(PSK)&&!PSK.includes('ludoAshAv'))PSK.push('ludoAshAv')}catch(e){}
 setTimeout(()=>{try{ashAvRefresh()}catch(e){}},1200);
+
+/* ===================== v8.7.2 · trophies on certificates, troll certificates, egg certificate, admin profile photos ===================== */
+const TROLL_PLQ={fzk:'FOOD ZONE KING',loss:'MOST LOSSES',cold:'RAINY DAYS',drop:'BIG FALL',pishu:'MISER',baki:'DUE KING',unl:'UNLUCKY',egg:'MUTTA RAJA'};
+const TROLL_LINES={fzk:'അടുത്ത തവണയും ബിരിയാണി നിന്റെ വക 🙏',loss:'തോൽക്കാൻ ഇത്രയും ആത്മാർത്ഥത വേറെ ആർക്കുമില്ല 🫡',cold:'ഈ മഴ എന്ന് തോരും? ☔',drop:'മുകളിൽ നിന്ന് താഴോട്ട് — ലിഫ്റ്റ് പോലെ 🛗',pishu:'ചായക്കടക്കാരൻ നിന്റെ പേര് മറന്നു തുടങ്ങി 🪙',baki:'ചായക്കടയിലെ ബുക്കിൽ നിന്റെ പേജ് മാത്രം നിറഞ്ഞു 📒',unl:'ഡൈസിന് നിന്നോട് എന്തോ പിണക്കമുണ്ട് 🎲',egg:'മുട്ടയിട്ട് മുട്ടയിട്ട് കോഴിക്കട തുടങ്ങാം 🐔'};
+function cGold(x,y0,y1){const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#fff1b8');g.addColorStop(.35,'#f2c96d');g.addColorStop(.7,'#c8932e');g.addColorStop(1,'#8a5f12');return g}
+/* gold trophy: cx = centre, by = bottom, h = height */
+function drawTrophy(x,cx,by,h,emo,plaque){const s=h/200,X=v=>cx+(v-100)*s,Y=v=>by-h+v*s;x.save();
+ x.fillStyle='rgba(242,201,109,.18)';x.beginPath();x.ellipse(cx,Y(70),95*s,80*s,0,0,7);x.fill();
+ const gg=cGold(x,Y(10),Y(200));x.strokeStyle=gg;x.lineWidth=12*s;
+ x.beginPath();x.moveTo(X(48),Y(30));x.bezierCurveTo(X(10),Y(30),X(10),Y(95),X(62),Y(105));x.stroke();
+ x.beginPath();x.moveTo(X(152),Y(30));x.bezierCurveTo(X(190),Y(30),X(190),Y(95),X(138),Y(105));x.stroke();
+ x.fillStyle=gg;x.beginPath();x.moveTo(X(40),Y(18));x.lineTo(X(160),Y(18));x.bezierCurveTo(X(160),Y(100),X(130),Y(124),X(100),Y(128));x.bezierCurveTo(X(70),Y(124),X(40),Y(100),X(40),Y(18));x.fill();
+ x.fillRect(X(90),Y(126),20*s,28*s);rr(x,X(62),Y(150),76*s,14*s,4*s);x.fill();
+ x.fillStyle='#3a2a10';rr(x,X(46),Y(164),108*s,36*s,6*s);x.fill();x.fillStyle='#e1bd64';rr(x,X(56),Y(171),88*s,22*s,3*s);x.fill();
+ if(plaque){x.fillStyle='#3a2a10';x.font=`800 ${Math.round(11*s)}px ${FONT}`;x.textAlign='center';x.fillText(String(plaque).toUpperCase().slice(0,18),cx,Y(187))}
+ if(emo){x.font=`${Math.round(44*s)}px ${FONT}`;x.textAlign='center';x.fillText(emo,cx,Y(86))}x.restore()}
+/* troll "trophies" */
+function drawTrollTrophy(x,key,cx,by,h,plaque){const s=h/200,X=v=>cx+(v-100)*s,Y=v=>by-h+v*s;x.save();x.lineCap='round';
+ if(key==='fzk'){x.strokeStyle='rgba(240,225,200,.55)';x.lineWidth=5*s;[60,100,140].forEach(v=>{x.beginPath();x.moveTo(X(v),Y(40));x.quadraticCurveTo(X(v-10),Y(20),X(v),Y(4));x.stroke()});
+  x.fillStyle='#a85a2a';x.beginPath();x.ellipse(cx,Y(56),90*s,17*s,0,0,7);x.fill();x.fillStyle='#f2c96a';x.beginPath();x.ellipse(cx,Y(53),78*s,12*s,0,0,7);x.fill();
+  x.fillStyle='#b8682e';x.beginPath();x.moveTo(X(12),Y(58));x.quadraticCurveTo(X(12),Y(150),X(100),Y(154));x.quadraticCurveTo(X(188),Y(150),X(188),Y(58));x.fill();
+  x.strokeStyle='#8a4a1e';x.lineWidth=7*s;x.beginPath();x.moveTo(X(26),Y(82));x.quadraticCurveTo(X(100),Y(98),X(174),Y(82));x.stroke()}
+ else if(key==='pishu'||key==='baki'){x.fillStyle='#6b4a2a';rr(x,X(30),Y(40),140*s,105*s,16*s);x.fill();x.fillStyle='#8a6438';rr(x,X(30),Y(40),140*s,40*s,16*s);x.fill();
+  x.fillStyle='#e1bd64';x.beginPath();x.arc(X(150),Y(92),10*s,0,7);x.fill();x.font=`${Math.round(40*s)}px ${FONT}`;x.textAlign='center';x.fillText(key==='baki'?'📒':'🕸️',cx,Y(110))}
+ else{const gg=x.createLinearGradient(0,Y(10),0,Y(160));gg.addColorStop(0,'#d9d9d9');gg.addColorStop(1,'#7a7a7a');x.fillStyle=gg;
+  x.beginPath();x.moveTo(X(40),Y(18));x.lineTo(X(160),Y(18));x.bezierCurveTo(X(160),Y(100),X(130),Y(124),X(100),Y(128));x.bezierCurveTo(X(70),Y(124),X(40),Y(100),X(40),Y(18));x.fill();
+  x.strokeStyle='#2a1c10';x.lineWidth=4*s;x.beginPath();x.moveTo(X(96),Y(18));x.lineTo(X(84),Y(50));x.lineTo(X(104),Y(68));x.lineTo(X(90),Y(100));x.stroke();
+  x.fillStyle=gg;x.save();x.translate(X(150),Y(40));x.rotate(.5);x.fillRect(-8*s,-10*s,26*s,36*s);x.restore();
+  x.fillRect(X(90),Y(126),20*s,28*s);x.font=`${Math.round(36*s)}px ${FONT}`;x.textAlign='center';x.fillText(key==='cold'?'☔':key==='egg'?'🥚':'😵',cx,Y(84))}
+ x.fillStyle='#3a2a10';rr(x,X(36),Y(164),128*s,36*s,6*s);x.fill();x.fillStyle='#c9a46a';rr(x,X(46),Y(171),108*s,22*s,3*s);x.fill();
+ if(plaque){x.fillStyle='#3a2a10';x.font=`800 ${Math.round(11*s)}px ${FONT}`;x.textAlign='center';x.fillText(String(plaque).toUpperCase().slice(0,20),cx,Y(187))}x.restore()}
+async function drawFace(x,id,cx,cy,R,ring,rot){x.save();x.translate(cx,cy);if(rot)x.rotate(rot);x.beginPath();x.arc(0,0,R,0,7);x.closePath();x.clip();
+ const ph=await loadImg((db.players.find(p=>p.id===id)||{}).photo);
+ if(ph){const s=Math.max(2*R/ph.width,2*R/ph.height);x.drawImage(ph,-ph.width*s/2,-ph.height*s/2,ph.width*s,ph.height*s)}else{x.fillStyle=colorOf(id);x.fillRect(-R,-R,2*R,2*R);x.fillStyle='#0b1d36';x.font=`900 ${Math.round(R)}px ${FONT}`;x.textAlign='center';x.fillText(pName(id)[0],0,R*.36)}
+ x.restore();x.strokeStyle=ring;x.lineWidth=10;x.beginPath();x.arc(cx,cy,R+6,0,7);x.stroke()}
+function footOn(x,W,H,col){try{x.fillStyle=col;x.font=`500 20px ${FONT}`;x.textAlign='center';x.fillText(footText(),W/2,H-62)}catch(e){}}
+/* normal certificates: add a trophy */
+(function(){const mc=window.makeCert;window.makeCert=async function(o){const c=await mc.apply(this,arguments);try{if(o&&o.trophy!==false){const x=c.getContext('2d');
+ const emo=o.kindLabel==='OF CHAMPIONSHIP'?'👑':o.kindLabel==='BADGE OF HONOUR'?'🎖️':/RECORD/.test(o.kindLabel||'')?'💥':'⭐';
+ drawTrophy(x,c.width/2,1195,o.reward?118:168,emo,o.plaque||String(dmyL(o.date||today())).slice(-8))}}catch(e){console.error(e)}return c}})();
+/* troll certificate */
+async function makeShameCert(o){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createRadialGradient(W/2,380,40,W/2,500,900);g.addColorStop(0,'#3d2c20');g.addColorStop(1,'#160f0b');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#c9a46a';x.lineWidth=10;x.setLineDash([26,14]);x.strokeRect(34,34,W-68,H-68);x.setLineDash([]);x.lineWidth=2;x.strokeStyle='#8a6a40';x.strokeRect(54,54,W-108,H-108);
+ x.textAlign='center';x.fillStyle='#f3d48a';x.font=`800 30px ${FONT}`;x.fillText('LUDO CHAMPIONSHIP',W/2,140);
+ x.fillStyle='#fff';x.font=`900 64px Georgia,serif`;x.fillText('CERTIFICATE',W/2,216);x.fillStyle='#ff9aa8';x.font=`800 28px ${FONT}`;x.fillText('OF SHAME 😂',W/2,258);
+ x.fillStyle='#e8d8c0';x.font=`400 24px ${FONT}`;x.fillText('ഈ "ബഹുമതി" ഗ്രൂപ്പ് ഒന്നടങ്കം സമ്മാനിക്കുന്നു',W/2,306);
+ await drawFace(x,o.pl,W/2,450,112,'#c9a46a',-.12);
+ x.textAlign='center';x.fillStyle='#ffd38a';x.font=`900 76px ${FONT}`;x.fillText(pName(o.pl).toUpperCase(),W/2,665);
+ x.fillStyle='#fff';x.font=`800 40px ${FONT}`;x.fillText((o.ic?o.ic+' ':'')+o.title,W/2,730);
+ x.fillStyle='#e8d8c0';x.font=`400 27px ${FONT}`;wrapLines(x,o.desc||'',W-240,27).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,782+i*38));
+ drawTrollTrophy(x,o.key,W/2,1080,210,o.plaque||TROLL_PLQ[o.key]||'SHAME');
+ x.fillStyle='#ffd38a';x.font=`italic 500 30px Georgia,${FONT}`;x.textAlign='center';x.fillText('“'+(TROLL_LINES[o.key]||'ഇതൊക്കെ ഒരു അനുഭവമാണ് 😅')+'”',W/2,1150);
+ x.fillStyle='#c9b498';x.font=`500 24px ${FONT}`;x.fillText(dmyL(o.date||today()),W/2,1206);footOn(x,W,H,'#9a8a70');c._ft=1;return c}
+async function shameCert(o){toast('📜 Certificate തയ്യാറാക്കുന്നു…');const c=await makeShameCert(o);curRep=null;showCanvasOut(c,'img','shame-'+o.pl+'-'+today())}
+/* egg certificate — career: most tournaments finished last */
+async function makeEggCert(o){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const bg=x.createRadialGradient(W/2,460,60,W/2,520,900);bg.addColorStop(0,'#7a5a3e');bg.addColorStop(.6,'#3e2a1c');bg.addColorStop(1,'#1e140c');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const egg=()=>{x.beginPath();x.moveTo(540,60);x.bezierCurveTo(830,60,975,510,975,760);x.bezierCurveTo(975,1000,790,1140,540,1140);x.bezierCurveTo(290,1140,105,1000,105,760);x.bezierCurveTo(105,510,250,60,540,60);x.closePath()};
+ x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=40;x.shadowOffsetY=18;egg();const eg=x.createRadialGradient(430,340,40,540,620,620);eg.addColorStop(0,'#fbf8f3');eg.addColorStop(.55,'#ece4d8');eg.addColorStop(1,'#b9ab98');x.fillStyle=eg;x.fill();x.restore();
+ x.save();egg();x.clip();let sd=7;const r=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<1100;i++){x.fillStyle=`rgba(120,104,84,${(r()*.35+.08).toFixed(2)})`;x.beginPath();x.arc(105+r()*870,60+r()*1080,r()*2.2+.5,0,7);x.fill()}x.restore();
+ x.strokeStyle='#6b3e1c';x.lineWidth=4;x.lineCap='round';[[250,1],[830,-1]].forEach(([bx,d])=>{x.beginPath();x.moveTo(bx,330);x.quadraticCurveTo(bx+20*d*0,290,bx,250);x.moveTo(bx,330);x.quadraticCurveTo(bx-26*d,310,bx-40*d,280);x.moveTo(bx,300);x.quadraticCurveTo(bx+24*d,286,bx+30*d,260);x.stroke()});
+ x.textAlign='center';x.fillStyle='#5e3417';x.font=`italic 800 128px Georgia,${FONT}`;x.fillText('മുട്ട രാജാവ്',W/2,440);
+ x.fillStyle='#6b3e1c';x.font=`italic 500 40px Georgia,serif`;x.fillText('The Mutta Raja 🥚',W/2,510);
+ await drawFace(x,o.pl,W/2,690,140,'#8a5a2a',0);
+ x.textAlign='center';x.fillStyle='#4a2a12';x.font=`900 58px ${FONT}`;x.fillText(pName(o.pl).toUpperCase(),W/2,905);
+ x.fillStyle='#6b4a2a';x.font=`700 28px ${FONT}`;x.fillText(o.line1||'',W/2,950);x.font=`500 24px ${FONT}`;x.fillText(o.line2||'',W/2,988);
+ const wd=x.createLinearGradient(170,0,910,0);wd.addColorStop(0,'#5a3a1e');wd.addColorStop(.3,'#9a6a3a');wd.addColorStop(.55,'#b8844a');wd.addColorStop(1,'#4a2e16');
+ x.fillStyle=wd;x.beginPath();x.moveTo(170,1050);x.quadraticCurveTo(540,1140,910,1050);x.quadraticCurveTo(900,1320,760,1345);x.lineTo(320,1345);x.quadraticCurveTo(180,1320,170,1050);x.fill();
+ x.fillStyle='#c8945a';x.beginPath();x.moveTo(170,1050);x.quadraticCurveTo(540,1140,910,1050);x.quadraticCurveTo(902,1080,885,1090);x.quadraticCurveTo(540,1180,195,1090);x.quadraticCurveTo(178,1080,170,1050);x.fill();
+ x.strokeStyle='rgba(62,36,16,.35)';x.lineWidth=2;[[240,1140,330,1340],[430,1170,460,1345],[650,1170,620,1345],[840,1140,750,1340]].forEach(([a,b,c2,d])=>{x.beginPath();x.moveTo(a,b);x.quadraticCurveTo((a+c2)/2+10,(b+d)/2,c2,d);x.stroke()});
+ x.fillStyle='#fff1cc';x.font=`700 28px ${FONT}`;x.shadowColor='#000';x.shadowBlur=8;x.fillText('“'+TROLL_LINES.egg+'”',W/2,1196);x.font=`500 22px ${FONT}`;x.fillText(dmyL(o.date||today()),W/2,1234);x.shadowBlur=0;
+ x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,H-84,W,84);footOn(x,W,H,'#f0dcc0');c._ft=1;return c}
+async function eggCert(id,k){k=k||'all';const a=periodAwards(k).list.find(x=>x.key==='egg'&&x.pl===id),e=a&&a.egg;if(!e)return toast('🥚 ഇപ്പോൾ മുട്ട രാജാവ് '+pName(id)+' അല്ല');
+ toast('🥚 Certificate തയ്യാറാക്കുന്നു…');const cv=await makeEggCert({pl:id,line1:`${k==='all'?'Career':AP_LBL[k]} win % ഏറ്റവും താഴെ: ${p2(e.wp)}%`,line2:`${fmt(e.W)} ജയം / ${fmt(e.P)} കളി · ${e.n} പേരിൽ ${e.n}-ാം സ്ഥാനം`});curRep=null;showCanvasOut(cv,'img','mutta-raja-'+id+'-'+today())}
+/* route award / feat / badge certificates */
+(function(){const ca=window.certAward;window.certAward=function(k,i){const pa=periodAwards(k),a=pa.list[i];if(!a)return;
+ if(a.key==='egg')return eggCert(a.pl,k);
+ if(a.shame)return shameCert({pl:a.pl,ic:a.ic,key:a.key,title:a.title.replace(/\s*\(.*\)$/,''),desc:`${AP_LBL[k]} · ${a.txt}`,plaque:TROLL_PLQ[a.key]||'SHAME'});
+ return certOut({pl:a.pl,ic:a.ic,title:a.title,desc:`${AP_LBL[k]} · ${dmy(pa.from)} – ${dmy(pa.to)} · ${a.txt}`,kindLabel:'OF AWARD',reward:a.reward,plaque:k==='all'?'ALL TIME':k[0]==='y'?k.slice(1):String(dmyL(pa.to)).slice(-8)})};
+ const cf=window.certFeat;window.certFeat=function(k){const f=db.feats[k];if(f&&f.kind==='award'&&f.shame){const key=(/^aw_[^_]+_(.+?)_\d{4}-/.exec(k)||[])[1];return key==='egg'?eggCert(f.pl,(/^aw_([^_]+)_/.exec(k)||[])[1]==='all'?'all':'ty'):shameCert({pl:f.pl,ic:f.ic,key,title:f.title,desc:f.desc,date:f.date})}return cf.apply(this,arguments)};
+})();
+/* admin: everyone's profile photo (Fasal only) */
+(function(){const rp=window.renderPhoneCard;window.renderPhoneCard=function(){const r=rp.apply(this,arguments);try{const own=document.querySelector('#phoneCard .pc-own');if(own&&!own.querySelector('.pc-photos')){
+ own.insertAdjacentHTML('beforeend',`<div class="pc-photos"><h3>👤 എല്ലാവരുടെയും പ്രൊഫൈൽ ഫോട്ടോ</h3><div class="phgrid">${db.players.map(p=>`<div class="phopt">${av(p.id)}<small>${esc(p.name)}</small><button class="btn sec sm" onclick="pickPhoto('${p.id}')">📷</button>${p.photo?`<button class="btn sec sm" onclick="delPhoto('${p.id}')">🗑</button>`:''}</div>`).join('')}</div><p class="small">ഇവിടെ ഇടുന്ന ഫോട്ടോ app-ലും സർട്ടിഫിക്കറ്റുകളിലും (മുട്ട രാജാവ് ഉൾപ്പെടെ) എല്ലാവർക്കും കാണാം.</p></div>`)}}catch(e){console.error(e)}return r}})();
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
