@@ -282,6 +282,27 @@ table{max-width:100%}
 .mvrow button{height:40px;border-radius:10px;border:1px solid #26466b;background:#17385f;color:#fff;font-size:20px}.mvrow input{text-align:center;height:40px}.mvrow span{font-size:12px;color:#a9bad0}
 .mvres{background:#123b35;border-radius:12px;padding:10px 12px;margin:10px 0;color:#c9f7e2}
 body:has(#modal.open) #ashBtn,body:has(#bigcele) #ashBtn{display:none!important}
+.xrec.xshame{background:#0a203e;border:1px solid #26466b;border-left:4px solid #ff7b8a}
+.xrec.xshame>b{color:#ffb3bd}
+.xrec.xshame .xr b{color:#fff}.xrec.xshame .xr small{color:#c9d6e8}
+.feat.awshame{border-left:4px solid #ff7b8a}
+#ashBtn img.ashbi{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;margin:0 auto}
+#ashBtn{overflow:visible}
+.ashhead b img.ashhi{width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:4px;object-fit:cover}
+.amsg.ash{position:relative;margin-left:34px}
+.amsg.ash>img.aav{position:absolute;left:-34px;top:0;width:28px;height:28px;border-radius:50%;object-fit:cover;background:#16284a}
+.achn span{display:inline-flex;align-items:center;gap:5px}
+.achn span .av{width:22px!important;height:22px!important;min-width:22px;font-size:11px!important;line-height:22px}
+.afol{margin-top:8px;border-top:1px dashed #2c4a6e;padding-top:6px}.afol small{color:#9fb3cc}
+.afol .chips span{padding:4px 10px;font-size:13px}
+.avpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.avopt{text-align:center;padding:6px 2px;border:2px solid transparent;border-radius:14px;background:#0a203e;cursor:pointer}
+.avopt.on{border-color:#e1bd64;background:#1a2e52}
+.avopt img{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 4px;background:#16284a}
+.avopt small{font-size:11px;color:#c9d6e8;display:block;line-height:1.2}
+.pc-own{margin-top:14px;padding-top:10px;border-top:1px dashed #2c4a6e}
+.feat.bad{background:#0a203e!important;border-color:#26466b!important;border-left:4px solid #ff7b8a!important;color:#e8eef7!important;font-weight:inherit}
+.feat.bad *{color:inherit}.feat.bad .fic+div>div:nth-child(2),.feat.bad b+div{color:#ffc2c9}
 </style>
 </head>
 <body>
@@ -523,7 +544,7 @@ body:has(#modal.open) #ashBtn,body:has(#bigcele) #ashBtn{display:none!important}
   </div>
   <div class="card" id="dangerCard"></div>
   
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.7.0</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.7.1</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
 <div class="foot">Ludo Championship Manager v8.7 · offline</div>
@@ -943,7 +964,7 @@ const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo&&!(ty
    v8.7 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='8.7.0';
+const APP_VERSION='8.7.1';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -1624,7 +1645,7 @@ async function showCanvasOut(cv,kind,name){
  <div class="small" style="margin:6px 0">${esc(name)} · ${(blob.size/1024).toFixed(0)} KB${kind==='pdf'?' · '+Math.ceil(cv.height/Math.round(842*cv.width/595))+' page(s)':''}</div>
  <img src="${url}" alt="report" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block;-webkit-touch-callout:default">
  <div class="sharebar"><button class="btn wa" onclick="outShare()"><b>📤</b>WhatsApp / Share</button>${kind!=='pdf'?'<button class="btn img" onclick="outCopy()"><b>📋</b>Copy image</button>':''}<button class="btn sec" onclick="outSave()"><b>⬇</b>${kind==='pdf'?'Open / Save PDF':'Save image'}</button>${back}</div>
- ${canFiles&&!IN_FRAME?'':`<div class="notice"><b>⚠️ ഈ വിൻഡോയിൽ share / download അനുവദിക്കുന്നില്ല.</b><br>Claude ആപ്പിനുള്ളിലെ preview സുരക്ഷയ്ക്കായി ഇവ തടയുന്നു. ഇത് iPhone-ന്റെ പ്രശ്നമല്ല. ഇവിടെ ചെയ്യാവുന്നത്: ${kind==='pdf'?'Image ഉപയോഗിക്കുക':'“Copy image” അമർത്തി WhatsApp-ൽ paste ചെയ്യുക, അല്ലെങ്കിൽ ചിത്രത്തിൽ അമർത്തിപ്പിടിക്കുക'}. ആപ്പ് Safari-ൽ (ഒരു link വഴി) തുറന്നാൽ എല്ലാ ബട്ടണുകളും നേരിട്ട് WhatsApp-ലേക്ക് പോകും.</div>`}`)}
+ ${canFiles&&!IN_FRAME?'':`<div class="notice"><b>⚠️ ഈ വിൻഡോയിൽ share / download അനുവദിക്കുന്നില്ല.</b><br>ഈ preview വിൻഡോ സുരക്ഷയ്ക്കായി ഇവ തടയുന്നു. ഇത് iPhone-ന്റെ പ്രശ്നമല്ല. ഇവിടെ ചെയ്യാവുന്നത്: ${kind==='pdf'?'Image ഉപയോഗിക്കുക':'“Copy image” അമർത്തി WhatsApp-ൽ paste ചെയ്യുക, അല്ലെങ്കിൽ ചിത്രത്തിൽ അമർത്തിപ്പിടിക്കുക'}. ആപ്പ് Safari-ൽ (ഒരു link വഴി) തുറന്നാൽ എല്ലാ ബട്ടണുകളും നേരിട്ട് WhatsApp-ലേക്ക് പോകും.</div>`}`)}
 async function outShare(){if(!_out)return;const f=new File([_out.blob],_out.name,{type:_out.blob.type});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:_out.name});return}catch(e){if(e.name==='AbortError')return}}
  outSave()}
@@ -2039,6 +2060,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
+ {v:'8.7.1',items:['🏅 അവാർഡുകൾ 20 ആയി — എക്കാലവും/വർഷം അവാർഡ് കൈ മാറിയാൽ AWARD TAKEN!','🎲 ആശാന്റെ രൂപം തിരഞ്ഞെടുക്കാം (എന്റെ ഫോൺ)','👥 ആശാനിൽ പേരുകൾ ബട്ടണായി · 👎 തെറ്റി · തുടർ ചോദ്യങ്ങൾ','🎤 Mic ഇനി stuck ആകില്ല','🎨 നാണക്കേട് റെക്കോർഡുകൾ വായിക്കാൻ എളുപ്പം']},
  {v:'8.7.0',items:['🎲 ലുഡോ ആശാൻ: എന്തും ചോദിക്കാം — ചാൻസ്, ചരിത്രം, റെക്കോർഡ്, ചിലവ്, ട്രോൾ, ലുഡോ ടിപ്സ്, കളിക്കിടെ സഹായം','📚 30+ റെക്കോർഡുകൾ · 💥 റെക്കോർഡ് ഭേദിച്ചാൽ ഫുൾ സ്ക്രീൻ ആഘോഷം','🏛️ Awards: എക്കാലവും + ഏത് വർഷവും','😈 500+ പുതിയ കടുപ്പമുള്ള ട്രോളുകൾ','☕ ചിലവിൽ: ഒരു ജയത്തിന്റെ വില, മാസ മീറ്റർ, ഗ്രാഫ്, പഴയ ബാക്കി, Food zone ബിൽ','🎛️ റിപ്പോർട്ടുകളിൽ കൂടുതൽ ഫിൽട്ടറുകൾ','🏁 100 കടക്കുന്ന ദിവസം: വിഭജന സഹായി','☕ ചായ ബോക്സ് സേവ് കഴിഞ്ഞാൽ ഒഴിയും, തുക കൂട്ടിച്ചേർക്കും','➕ വലിയ ബട്ടണുകൾ · 📢 വീണ്ടും tap ചെയ്താൽ ഹാജർ മായും','📱 എന്റെ ഫോൺ: ആദ്യ പേജ്, popup-കൾ, എന്റെ പേര് highlight, rival, ↩️ default','📱 iPhone-ൽ zoom / വീതി പ്രശ്നം പരിഹരിച്ചു']},
  {v:'8.6.0',items:['🏠 പുതിയ Home: മുകളിൽ Tournament, ചെറിയ ഹാജർ, ഓർമ്മപ്പെടുത്തലുകൾ ഒറ്റ വരിയിൽ','🔮 പ്രവചനം: കളി ചേർക്കുമ്പോൾ തന്നെ പോയിന്റ്, മുകളിൽ എല്ലാവരുടെയും പോയിന്റ്, പ്രവചന ലീഗ് റിപ്പോർട്ട്','🏅 അവാർഡുകൾക്ക് ശരിക്കും കിട്ടിയ ദിവസം','🎉 നേട്ടങ്ങൾ · 😬 കോട്ടങ്ങൾ: കഴിഞ്ഞ 7 ദിവസം, ഓരോരുത്തരുടേതായി','📲 കളി സേവ് ചെയ്ത ശേഷം app തുറക്കുമ്പോൾ: നിന്നെ എങ്ങനെ ബാധിച്ചു','💬 സേവ് ചെയ്ത ഉടനെ WhatsApp share','✏️ Edit / delete Nasar-നും Fasal-നും മാത്രം','😂 ട്രോൾ ബാഡ്ജുകൾ വേറെ · 🎯 challenges ഒഴിവാക്കി','🎨 More → Settings → 📱 എന്റെ ഫോൺ: 8 തീമുകൾ, അക്ഷര വലിപ്പം, popup ഓൺ/ഓഫ്','💬 WhatsApp text റിപ്പോർട്ടിന്റെ അവസാനവും Managed by പേര്','🧾 പൈസ കിട്ടിയാൽ ആ ആൾക്ക് WhatsApp രസീത് അയക്കാം','🤔 ദിവസവും കളിക്കുന്നവരുടെ കളി ചേർക്കാൻ മറന്നാൽ റിപ്പോർട്ട് അയക്കും മുമ്പ് ഓർമ്മിപ്പിക്കും','☕ രാത്രി 9 കഴിഞ്ഞും ചായ ചേർത്തില്ലെങ്കിൽ Home-ൽ ഓർമ്മപ്പെടുത്തൽ','💾 7 ദിവസമായി backup ഇല്ലെങ്കിൽ admin-ന് ഓർമ്മപ്പെടുത്തൽ','😂 ദിവസ റിപ്പോർട്ടിൽ ചായക്ക് പുറമെ കളിയുടെ ട്രോൾ: കൂടുതൽ തോറ്റവൻ, അല്ലെങ്കിൽ വലിയ കുതിപ്പ് നടത്തിയവന് അഭിനന്ദനം','🖼 എല്ലാ ഇമേജുകളുടെയും താഴെ share ചെയ്യുന്ന ആളുടെ പേര്: “Managed by …”']},
  {v:'8.5.0',items:['👋 ദിവസം ആദ്യം app തുറക്കുമ്പോൾ നിന്റെ നില: സ്ഥാനം, ശ്രദ്ധിക്കേണ്ടത്, അടക്കാനുള്ള പൈസ (8 സെക്കൻഡിൽ തനിയെ അടയും)','☕ ദിവസ റിപ്പോർട്ടിൽ മുഴുവൻ ചായ കണക്ക്: പഴയത് + ഇന്ന് = ബാക്കി','🧭 പുതിയ നില റിപ്പോർട്ട്: 2–4 ദിവസം കൂടുമ്പോൾ ഓരോരുത്തരും എവിടെ, അടുത്ത ലക്ഷ്യം','🎆 ഡിസംബർ 31-ന് വർഷ റിപ്പോർട്ട് Home-ൽ തനിയെ വരും']},
@@ -3662,7 +3684,7 @@ function extRecords(){if(_cache.xrec)return _cache.xrec;const R=[],P=db.players.
  add('m_due','money','⏳','ഇപ്പോഴത്തെ വലിയ ചായ ബാക്കി',P.map(id=>{const v=balance(id,'Tea');return v>0?{pl:id,v,txt:'₹'+fmt(v),date:today()}:null}));
  return _cache.xrec=R}
 function xrecHtml(cat,pl){const R=extRecords().filter(r=>(!cat||cat==='all'||r.cat===cat)&&r.top.length&&(!pl||r.top.some(x=>x.pl===pl)));if(!R.length)return'<p class="small">ഒന്നുമില്ല</p>';
- return R.map(r=>`<div class="xrec${r.cat==='shame'?' bad':''}"><b>${r.ic} ${esc(r.title)}</b>${r.top.map((x,i)=>`<div class="xr${x.pl===pl?' meRow':''}"><span>${['🥇','🥈','🥉'][i]}</span>${av(x.pl)}<b>${esc(pName(x.pl))}</b><small>${esc(x.txt)}${x.date&&x.date!==today()?' · '+dmy(x.date):''}</small></div>`).join('')}</div>`).join('')+(R.some(r=>r.key[0]==='g')?'<p class="small">* "ഓരോ കളി" ആയി ചേർത്ത കളികളിൽ നിന്ന് മാത്രം.</p>':'')}
+ return R.map(r=>`<div class="xrec${r.cat==='shame'?' xshame':''}"><b>${r.ic} ${esc(r.title)}</b>${r.top.map((x,i)=>`<div class="xr${x.pl===pl?' meRow':''}"><span>${['🥇','🥈','🥉'][i]}</span>${av(x.pl)}<b>${esc(pName(x.pl))}</b><small>${esc(x.txt)}${x.date&&x.date!==today()?' · '+dmy(x.date):''}</small></div>`).join('')}</div>`).join('')+(R.some(r=>r.key[0]==='g')?'<p class="small">* "ഓരോ കളി" ആയി ചേർത്ത കളികളിൽ നിന്ന് മാത്രം.</p>':'')}
 let _xrC='day',_xrP='';
 function openAllRecords(){const draw=()=>{$('xrBody').innerHTML=xrecHtml(_xrC,_xrP);document.querySelectorAll('#xrCats span').forEach(s=>s.classList.toggle('me',s.dataset.c===_xrC))};
  openSheet(`<div class="row"><h2>📚 എല്ലാ റെക്കോർഡുകളും</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div><div class="pstrip" id="xrCats">${[['all','📚','എല്ലാം'],...XR_CAT].map(c=>`<span data-c="${c[0]}" style="cursor:pointer" onclick="_xrC='${c[0]}';xrDraw()">${c[1]} ${c[2]}</span>`).join('')}</div>
@@ -3690,10 +3712,10 @@ function checkXRec(){try{db.flags=db.flags||{};const F=db.flags.xrec=db.flags.xr
 setTimeout(checkXRec,3000);
 function bigCele(f,done){const old=$('bigcele');if(old)old.remove();const champ=f.kind==='champion',el=document.createElement('div');el.id='bigcele';
  const conf=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${(Math.random()*2).toFixed(2)}s;animation-duration:${(2.5+Math.random()*2).toFixed(2)}s;background:${COLORS[i%COLORS.length]}"></i>`).join('');
- el.innerHTML=`<div class="bcconf">${conf}</div><div class="bcbox"><div class="bctag">${champ?'👑 CHAMPION!':'🏆 RECORD BROKEN!'}</div><div class="bcav">${av(f.pl,'xl')}</div><div class="bcname">${esc(pName(f.pl))}</div><div class="bctitle">${esc(f.title)}</div>${f.desc?`<div class="bcdesc">${esc(f.desc)}</div>`:''}<div class="bccg">🎉 Congratulations! 🎉</div>
+ el.innerHTML=`<div class="bcconf">${conf}</div><div class="bcbox"><div class="bctag">${champ?'👑 CHAMPION!':f.kind==='award'?'🏅 AWARD TAKEN!':'🏆 RECORD BROKEN!'}</div><div class="bcav">${av(f.pl,'xl')}</div><div class="bcname">${esc(pName(f.pl))}</div><div class="bctitle">${esc(f.title)}</div>${f.desc?`<div class="bcdesc">${esc(f.desc)}</div>`:''}<div class="bccg">🎉 Congratulations! 🎉</div>
  <div class="actions" style="justify-content:center"><button class="btn wa" onclick="waShare(featsText(['${f.k}']))">📤 Share</button><button class="btn" onclick="certFeat('${f.k}')">📜 Certificate</button><button class="btn sec" onclick="document.getElementById('bigcele').remove();(window._bcDone||function(){})()">✕</button></div></div>`;
  window._bcDone=done;document.body.appendChild(el)}
-(function(){const ce=window.celebrate;window.celebrate=function(keys){try{const ks=keys||unseenFeats().map(f=>f.k),big=ks.filter(k=>db.feats[k]&&['record','champion'].includes(db.feats[k].kind)),rest=ks.filter(k=>!big.includes(k));
+(function(){const ce=window.celebrate;window.celebrate=function(keys){try{const ks=keys||unseenFeats().map(f=>f.k),big=ks.filter(k=>db.feats[k]&&['record','champion','award'].includes(db.feats[k].kind)),rest=ks.filter(k=>!big.includes(k));
   if(big.length&&typeof popOn==='function'&&!popOn('cele')){markSeen(big);if(rest.length)return ce.call(this,rest);return}if(big.length){markSeen(big);let i=0;const next=()=>{if(i<big.length){const k=big[i++];bigCele({k,...db.feats[k]},next)}else if(rest.length)ce.call(this,rest)};next();return}}catch(e){console.error(e)}return ce.apply(this,arguments)}})();
 
 /* ===================== v8.7 harsher trolls (500+) + spending extras ===================== */
@@ -4073,6 +4095,157 @@ function ashMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
  _rec.onend=()=>{_rec=null;const m=$('ashMic');if(m)m.classList.remove('on')};try{_rec.start()}catch(e){_rec=null}}
 function ashSpeak(t){try{if(!window.speechSynthesis||!t)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*_🎲-🫶]/gu,'').replace(/\n/g,'. '));const vs=speechSynthesis.getVoices(),v=vs.find(x=>/ml/i.test(x.lang))||vs.find(x=>/en-IN/i.test(x.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang='ml-IN';speechSynthesis.speak(u)}catch(e){}}
 setTimeout(ashBoot,1200);
+
+/* ===================== v8.7.1 · awards 20+, award takeover, Ashan upgrades, avatars, admin split ===================== */
+/* ---------- more awards ---------- */
+(function(){const pa=window.periodAwards;window.periodAwards=function(k){const r=pa.apply(this,arguments);try{if(r&&r.list)moreAwards(k,r)}catch(e){console.error(e)}return r}})();
+function moreAwards(k,r){const [from,to]=apRange(k),L=r.list,minG=r.minG||5,wk=k[1]==='w';
+ const st=db.players.map(p=>({id:p.id,...rangeStats(p.id,from,to)})).filter(s=>s.P>0);if(!st.length)return;
+ const el=st.filter(s=>s.P>=minG),top=(a,f)=>a.slice().sort(f)[0],push=o=>{if(o&&o.pl)L.push(o)},pc=x=>(x.play-x.loss)/x.play*100;
+ const w=top(st,(a,b)=>b.W-a.W||b.wp-a.wp);push({key:'wins',ic:'🏅',title:'കൂടുതൽ ജയം',pl:w.id,txt:`${fmt(w.W)} ജയം · ${fmt(w.P)} കളി`});
+ const md=[];st.forEach(s=>s.rows.forEach(x=>{if(x.gap<=1||x.date>=from)md.push({id:s.id,date:x.date,P:x.play,W:x.play-x.loss})}));
+ const mar=md.sort((a,b)=>b.P-a.P||(a.date<b.date?-1:1))[0];if(mar&&mar.P>=10)push({key:'mar',ic:'🏃',title:'Marathon ദിവസം',pl:mar.id,txt:`${mar.P} കളി (${mar.W} ജയം) · 📅 ${dmy(mar.date)}`,date:mar.date});
+ const pf=st.map(s=>({id:s.id,n:s.rows.filter(x=>x.play>=5&&x.loss===0).length})).sort((a,b)=>b.n-a.n)[0];if(pf&&pf.n)push({key:'perf',ic:'💯',title:'Perfect ദിവസങ്ങൾ (5+ കളി, 0 തോൽവി)',pl:pf.id,txt:`${pf.n} ദിവസം`});
+ const strk=(rows,ok)=>{let b=0,c=0,bd=null;rows.forEach(x=>{if(x.play<5)return;if(ok(x)){c++;if(c>b){b=c;bd=x.date}}else c=0});return{b,bd}};
+ const hs=st.map(s=>({id:s.id,...strk(s.rows,x=>pc(x)>=70)})).sort((a,b)=>b.b-a.b||(a.bd<b.bd?-1:1))[0];if(hs&&hs.b>=2)push({key:'hot',ic:'🔥',title:'Hot streak (തുടർച്ചയായ 70%+ ദിവസം)',pl:hs.id,txt:`${hs.b} ദിവസം · 📅 ${dmy(hs.bd)} വരെ`,date:hs.bd});
+ if(!wk){const cs=el.map(s=>{const d=s.rows.filter(x=>x.play>=5).map(pc);if(d.length<5)return null;const m=d.reduce((a,b)=>a+b,0)/d.length;return{id:s.id,m,n:d.length,sd:Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/d.length)}}).filter(Boolean).sort((a,b)=>a.sd-b.sd)[0];
+  if(cs)push({key:'cons',ic:'🎯',title:'സ്ഥിരതയുടെ രാജാവ്',pl:cs.id,txt:`ശരാശരി ${p2(cs.m)}% · ±${cs.sd.toFixed(1)} (${cs.n} ദിവസം)`})}
+ const T=allTours().filter(t=>t.winner&&t.end&&t.end>=from&&t.end<=to);
+ if(T.length){const c={},f={};T.forEach(t=>{c[t.winner]=(c[t.winner]||0)+1;(t.last2||[]).forEach(id=>f[id]=(f[id]||0)+1)});
+  const cb=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];push({key:'crown',ic:'🏆',title:'കൂടുതൽ കിരീടം',pl:cb[0],txt:`${cb[1]} tournament ജയം`});
+  const fb=Object.entries(f).sort((a,b)=>b[1]-a[1])[0];if(fb)push({key:'fzk',ic:'🍛',title:'Food zone രാജാവ്',pl:fb[0],txt:`${fb[1]} തവണ food zone`,shame:1})}
+ const ROOK=db.players.map(p=>{const d=playerDaily(p.id);return d.length?{id:p.id,first:d[0].date}:null}).filter(Boolean);
+ if(!wk){const rk=top(st.filter(s=>{const x=ROOK.find(y=>y.id===s.id);return x&&x.first>=shift(to,-365)&&s.P>=Math.ceil(minG/2)}),(a,b)=>b.wp-a.wp);if(rk)push({key:'rook',ic:'🐣',title:'Rookie (പുതിയവരിൽ മികച്ചത്)',pl:rk.id,txt:`${p2(rk.wp)}% · ${rk.P} കളി`})}
+ const ls=top(st,(a,b)=>b.L-a.L);push({key:'loss',ic:'🤕',title:'കൂടുതൽ തോൽവി',pl:ls.id,txt:`${fmt(ls.L)} തോൽവി`,shame:1});
+ const cd=st.map(s=>({id:s.id,...strk(s.rows,x=>pc(x)<60)})).sort((a,b)=>b.b-a.b||(a.bd<b.bd?-1:1))[0];if(cd&&cd.b>=2)push({key:'cold',ic:'🌧️',title:'മഴക്കാലം (തുടർച്ചയായ 60%-ൽ താഴെ)',pl:cd.id,txt:`${cd.b} ദിവസം · 📅 ${dmy(cd.bd)} വരെ`,date:cd.bd,shame:1});
+ if(k!=='all'){const len=days(from,to)+1,pf2=shift(from,-len),pt=shift(from,-1);const dr=el.map(s=>({id:s.id,wp:s.wp,pv:rangeStats(s.id,pf2,pt)})).filter(x=>x.pv.P>=minG).map(x=>({...x,d:x.pv.wp-x.wp})).sort((a,b)=>b.d-a.d)[0];
+  if(dr&&dr.d>0)push({key:'drop',ic:'📉',title:'വലിയ വീഴ്ച',pl:dr.id,txt:`${p2(dr.pv.wp)}% → ${p2(dr.wp)}% (−${dr.d.toFixed(1)})`,shame:1})}
+ const tea=spendBy(x=>x.tp==='tea'&&x.d>=from&&x.d<=to),tl=el.map(s=>({id:s.id,v:tea[s.id]||0}));
+ if(tl.some(x=>x.v>0)){const hi=top(tl,(a,b)=>b.v-a.v);push({key:'chaya',ic:'☕',title:'ചായ മുതലാളി (കൂടുതൽ ചായ ചിലവ്)',pl:hi.id,txt:'₹'+fmt(hi.v)});
+  if(tl.length>2){const lo=top(tl,(a,b)=>a.v-b.v);if(lo.id!==hi.id)push({key:'pishu',ic:'🪙',title:'പിശുക്കൻ (കുറഞ്ഞ ചായ ചിലവ്)',pl:lo.id,txt:'₹'+fmt(lo.v),shame:1})}}
+ if(to>=today()){const du=db.players.map(p=>({id:p.id,v:balance(p.id,'Tea')})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0];if(du)push({key:'baki',ic:'⏳',title:'ബാക്കി രാജാവ് (ചായ)',pl:du.id,txt:'₹'+fmt(du.v)+' ബാക്കി',shame:1})}
+ if(k==='all'){try{const lt=leagueTable('all').filter(x=>x.n>0).sort((a,b)=>b.pts-a.pts)[0];if(lt)push({key:'pred',ic:'🔮',title:'പ്രവചന സിംഹം',pl:lt.by,txt:`${lt.pts} പോയിന്റ് · ${lt.n} പ്രവചനം`})}catch(e){}}
+ const ord=['pop','wins','crown','most','iron','bday','mar','perf','hot','cons','imp','rook','pred','chaya','unl','loss','fzk','cold','drop','pishu','baki'];
+ L.sort((a,b)=>(ord.indexOf(a.key)+99)%99-(ord.indexOf(b.key)+99)%99)}
+/* shame awards look different */
+(function(){const ra=window.renderAwards;window.renderAwards=function(){const r=ra.apply(this,arguments);try{const k=$('awPer').value,pa=periodAwards(k),cards=[...document.querySelectorAll('#awList .feat')];
+  pa.list.forEach((a,i)=>{if(a.shame&&cards[i])cards[i].classList.add('awshame')});const p=document.querySelector('#awList>p.small');if(p&&!p.dataset.n){p.dataset.n=1;p.insertAdjacentHTML('beforeend',` · ${pa.list.length} അവാർഡ്`)}}catch(e){}return r}})();
+/* ---------- award takeover ---------- */
+function checkAwards(){try{if(!db.players||!db.players.length)return;db.flags=db.flags||{};const H=db.flags.awHold=db.flags.awHold||{};let ch=false;const td=today(),y=td.slice(0,4),mk='m'+td.slice(0,7);
+ const scopes=[['all','all',1],['ty','y'+y,1]];if(+td.slice(8,10)>=8)scopes.push(['tm',mk,0]);
+ scopes.forEach(([k,sc,big])=>{const pa=periodAwards(k),h=H[sc]=H[sc]||{},init=!Object.keys(h).length;
+  pa.list.forEach(a=>{const cur=h[a.key];if(!cur||init){if(cur!==a.pl){h[a.key]=a.pl;ch=true}return}if(cur===a.pl)return;
+   const fk=`aw_${sc}_${a.key}_${td}_${a.pl}`;if(!db.feats[fk]){db.feats[fk]={kind:'award',pl:a.pl,ic:a.ic,title:`${a.title} · ${AP_LBL[k]}`,desc:`${a.txt} · മുമ്പ് ${pName(cur)}`,date:td,shame:a.shame?1:0};
+    if(big&&!a.shame){try{queueCele([fk])}catch(e){}}else{try{markSeen([fk])}catch(e){}}}h[a.key]=a.pl;ch=true})});
+ Object.keys(H).forEach(s=>{if((s[0]==='m'&&s!==mk)||(s[0]==='y'&&s!=='y'+y)){delete H[s];ch=true}});if(ch)save()}catch(e){console.error(e)}}
+(function(){const cf=window.checkFeats;window.checkFeats=function(){const r=cf.apply(this,arguments);setTimeout(checkAwards,700);return r}})();
+setTimeout(checkAwards,4500);
+(function(){const cf=window.certFeat;window.certFeat=function(k){const f=db.feats[k];if(f&&f.kind==='award')return certOut({pl:f.pl,ic:f.ic,title:f.title,desc:f.desc,kindLabel:'OF AWARD',date:f.date});return cf.apply(this,arguments)}})();
+
+/* ---------- admin split: technical parts only for Fasal ---------- */
+function isOwnerF(){return curUser()==='fasal'}
+(function(){const sh=window.securityHtml;window.securityHtml=function(){return isOwnerF()?sh.apply(this,arguments):''};
+ const rc=window.renderCloud;window.renderCloud=function(){const c=$('cloudCard');if(c&&!isOwnerF()){c.style.display='none';c.innerHTML='';return}if(c)c.style.display='';return rc.apply(this,arguments)};
+ const ra=window.renderAdmin;window.renderAdmin=function(){const r=ra.apply(this,arguments);try{if(!isOwnerF()){const c=$('adminCard');[...c.querySelectorAll('h3')].forEach(h=>{if(/ഫോണുകൾ/.test(h.textContent)){let n=h.nextElementSibling;while(n&&n.tagName!=='H3'){const x=n;n=n.nextElementSibling;x.remove()}h.remove()}});c.querySelectorAll('.grid .mini').forEach(m=>{if(/ഫോണുകൾ|Backup/.test(m.textContent))m.remove()})}}catch(e){}return r};
+ const si=window.syncInfo;window.syncInfo=function(){const o=si.apply(this,arguments);if(isOwnerF())return o;if(/cloud off/.test(o))return'⚪ sync ഓഫ് ആണ് — Fasal-നെ അറിയിക്കൂ';return /⏳|offline|ഇല്ല/.test(o)?'⏳ പുതുക്കുന്നു… network വന്നാൽ തനിയെ ശരിയാകും':'✅ എല്ലാം update ആണ്'}})();
+
+/* ---------- Ashan: aliases ---------- */
+try{const h=ASH_INT.find(x=>x.id==='h2h');h.kw[0][0].push('h2h','താരതമ്യം','tharathamyam','compare cheyyu')}catch(e){}
+try{CH.push('will','win the','winner aakumo','ജേതാവാകുമോ','ഒന്നാമതെത്തുമോ')}catch(e){}
+try{NAME_ML.suneer.push('സുമീർ','സുമീറ','സുമീര','sumeer','sumir','sumeerka')}catch(e){}
+
+/* ---------- Ashan: avatars ---------- */
+const ASH_SVG={
+meesha:`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 144'><circle cx='72' cy='72' r='70' fill='#16284a'/><ellipse cx='72' cy='80' rx='42' ry='48' fill='#c98a5a'/><path d='M30 62 Q72 18 114 62 Q108 36 72 30 Q36 36 30 62Z' fill='#eee'/><ellipse cx='30' cy='82' rx='8' ry='12' fill='#b9784a'/><ellipse cx='114' cy='82' rx='8' ry='12' fill='#b9784a'/><circle cx='55' cy='74' r='13' fill='#fff' stroke='#3a2a1a' stroke-width='3.5'/><circle cx='89' cy='74' r='13' fill='#fff' stroke='#3a2a1a' stroke-width='3.5'/><line x1='68' y1='74' x2='76' y2='74' stroke='#3a2a1a' stroke-width='3.5'/><circle cx='58' cy='76' r='4.5' fill='#222'/><circle cx='86' cy='76' r='4.5' fill='#222'/><path d='M43 58 L64 63 M80 63 L101 58' stroke='#eee' stroke-width='5' stroke-linecap='round'/><path d='M72 94 Q48 86 30 104 Q50 100 72 102 Q94 100 114 104 Q96 86 72 94Z' fill='#f4f4f4'/><path d='M60 114 Q72 123 84 114' stroke='#5a2a1a' stroke-width='3.5' fill='none' stroke-linecap='round'/><circle cx='42' cy='100' r='5' fill='#ff9aa8' opacity='.7'/><circle cx='102' cy='100' r='5' fill='#ff9aa8' opacity='.7'/></svg>`,
+dice:`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 144'><circle cx='72' cy='72' r='70' fill='#16284a'/><rect x='26' y='26' width='92' height='92' rx='20' fill='#fffaf0' stroke='#e1bd64' stroke-width='4'/><path d='M26 46 Q72 26 118 46 L118 58 Q72 42 26 58Z' fill='#e94b4b'/><path d='M118 50 L134 40 L130 60Z' fill='#e94b4b'/><circle cx='55' cy='74' r='12' fill='#fff' stroke='#333' stroke-width='3.5'/><circle cx='89' cy='74' r='12' fill='#fff' stroke='#333' stroke-width='3.5'/><line x1='67' y1='74' x2='77' y2='74' stroke='#333' stroke-width='3.5'/><circle cx='57' cy='75' r='4.5' fill='#222'/><circle cx='87' cy='75' r='4.5' fill='#222'/><path d='M72 90 Q50 84 38 100 Q56 95 72 98 Q88 95 106 100 Q94 84 72 90Z' fill='#333'/><path d='M62 108 Q72 115 82 108' stroke='#333' stroke-width='3.5' fill='none' stroke-linecap='round'/><circle cx='38' cy='110' r='4' fill='#e94b4b'/><circle cx='106' cy='110' r='4' fill='#e94b4b'/></svg>`,
+robo:`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 144'><circle cx='72' cy='72' r='70' fill='#16284a'/><line x1='72' y1='14' x2='72' y2='30' stroke='#cfd6e0' stroke-width='4'/><circle cx='72' cy='12' r='7' fill='#e94b4b'/><rect x='20' y='30' width='104' height='88' rx='34' fill='#fafcff' stroke='#cfd6e0' stroke-width='3'/><rect x='34' y='46' width='76' height='48' rx='20' fill='#1b2433'/><path d='M46 72 Q55 60 64 72' stroke='#5fd3ff' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M80 72 Q89 60 98 72' stroke='#5fd3ff' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M60 82 Q72 91 84 82' stroke='#5fd3ff' stroke-width='3.5' fill='none' stroke-linecap='round'/><circle cx='28' cy='98' r='6' fill='#ff9aa8'/><circle cx='116' cy='98' r='6' fill='#ff9aa8'/><rect x='10' y='58' width='10' height='26' rx='4' fill='#e1bd64'/><rect x='124' y='58' width='10' height='26' rx='4' fill='#e1bd64'/></svg>`};
+const svgUri=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+const DB_='https://api.dicebear.com/9.x/';
+const ASH_AV=[['meesha','മീശ ആശാൻ',svgUri(ASH_SVG.meesha)],['dice','ഡൈസ് ആശാൻ',svgUri(ASH_SVG.dice)],['robo','റോബോ മുഖം',svgUri(ASH_SVG.robo)],
+ ['be1','നാക്ക് നീട്ടി',DB_+'big-ears/svg?seed=Annie&backgroundColor=d1d4f9'],['be2','കണ്ണട',DB_+'big-ears/svg?seed=Jasper&backgroundColor=c0aede'],['be3','മടിയൻ',DB_+'big-ears/svg?seed=Kiki&backgroundColor=ffd5dc'],['be4','അന്തംവിട്ട്',DB_+'big-ears/svg?seed=Angel&backgroundColor=b6e3f4'],
+ ['th','ടൂൺ മീശ',DB_+'toon-head/svg?seed=Ashan&beard=moustacheTwirl&beardProbability=100&backgroundColor=ffdfbf'],['aa','കൂൾ മീശ',DB_+'avataaars/svg?seed=Ashan&facialHair=moustacheMagnum&facialHairProbability=100&accessories=sunglasses&accessoriesProbability=100&backgroundColor=b6e3f4'],
+ ['bt1','റോബോ 1',DB_+'bottts/svg?seed=Ludo&backgroundColor=b6e3f4'],['bt2','റോബോ 2',DB_+'bottts/svg?seed=Ashan&backgroundColor=ffd5dc'],['bt3','റോബോ 3',DB_+'bottts/svg?seed=Dice&backgroundColor=c0aede']];
+function ashAvId(){const v=LS.get('ludoAshAv');return ASH_AV.some(a=>a[0]===v)?v:'meesha'}
+function ashAvSrc(id){return(ASH_AV.find(a=>a[0]===(id||ashAvId()))||ASH_AV[0])[2]}
+function ashAvErr(img){img.onerror=null;img.src=ASH_AV[0][2]}
+function ashAvImg(cls,id){return`<img class="${cls}" loading="lazy" src="${ashAvSrc(id)}" onerror="ashAvErr(this)" alt="">`}
+function setAshAv(id){LS.set('ludoAshAv',id);ashAvRefresh();try{renderPhoneCard()}catch(e){}toast('🎲 ആശാന്റെ രൂപം മാറ്റി')}
+function ashAvRefresh(){const b=$('ashBtn');if(b)b.innerHTML=ashAvImg('ashbi')+'<i>ആശാൻ</i>';const h=document.querySelector('#ashPanel .ashhead b');if(h)h.innerHTML=ashAvImg('ashhi')+' ലുഡോ ആശാൻ';document.querySelectorAll('#ashMsgs .aav').forEach(i=>{i.src=ashAvSrc()})}
+(function(){const ab=window.ashBoot;window.ashBoot=function(){const r=ab.apply(this,arguments);ashAvRefresh();return r};
+ const ao=window.ashOpen;window.ashOpen=function(){const r=ao.apply(this,arguments);ashAvRefresh();return r}})();
+
+/* ---------- Ashan: bubbles with avatar + 👎 ---------- */
+window.ashBubble=function(html,me,text){const m=$('ashMsgs');if(!m)return;const d=document.createElement('div');d.className='amsg '+(me?'me':'ash');
+ d.innerHTML=(me?'':`<img class="aav" src="${ashAvSrc()}" onerror="ashAvErr(this)" alt="">`)+html+(me||!text?'':`<div class="abtn"><button onclick="waShare(withCredit(this.closest('.amsg').dataset.t))">📤</button><button onclick="ashSpeak(this.closest('.amsg').dataset.t)">🔊</button><button onclick="ashWrong(this)" title="തെറ്റി">👎</button></div>`);
+ if(text){d.dataset.t='🎲 ലുഡോ ആശാൻ:\n'+text;d.dataset.q=_ash.pending||'';d.dataset.raw=_ash.raw||''}m.appendChild(d);m.scrollTop=m.scrollHeight;return d};
+const ASH_COMMON=['chance','foodchance','rank','pass','beat','due','spend','records','awards','roast','tips','form','games','h2h','today','apphelp'];
+function ashWrong(btn){const d=btn.closest('.amsg');btn.disabled=true;btn.textContent='✔';_ash.pending=d.dataset.q||_ash.pending;ashMissLog(d.dataset.raw||d.dataset.q,'👎');
+ ashReply({h:`🙏 ക്ഷമിക്കണം! <b>എന്താണ് ചോദിച്ചത്?</b> തിരഞ്ഞെടുത്താൽ അടുത്ത തവണ മുതൽ ഞാൻ ഓർക്കും.<div class="chips">${ASH_COMMON.filter(a=>ASH_LBL[a]).map(a=>`<span onclick="ashPick('${a}')">${ASH_LBL[a]}</span>`).join('')}</div>`,t:''},'?wrong')}
+/* missed questions log — only Fasal can read it */
+function ashMissLog(q,why){try{q=String(q||'').trim();if(!q)return;db.flags=db.flags||{};const F=db.flags.ashMiss=db.flags.ashMiss||[];const ex=F.find(x=>x.q===q);if(ex){ex.n=(ex.n||1)+1;ex.d=today()}else F.push({q:q.slice(0,140),d:today(),w:why||'?',n:1});while(F.length>50)F.shift();save()}catch(e){}}
+function openAshMiss(){if(!isOwnerF())return;const F=(db.flags&&db.flags.ashMiss)||[];
+ openSheet(`<div class="row"><h2>🧠 ആശാന് മനസ്സിലാകാത്തത്</h2><button class="btn sec sm" onclick="closeModal()">✕</button></div><p class="small">ചോദിച്ച ആളുടെ പേര് സൂക്ഷിക്കുന്നില്ല. ഇത് copy ചെയ്ത് അടുത്ത update-ന് ഉപയോഗിക്കാം.</p>
+ ${F.length?F.slice().reverse().map(x=>`<div class="entry"><div>${esc(x.q)}</div><div class="small">${x.w==='👎'?'👎 തെറ്റിയ ഉത്തരം':'🤔 മനസ്സിലായില്ല'} · ${dmy(x.d)}${x.n>1?' · '+x.n+' തവണ':''}</div></div>`).join(''):'<p class="small">ഒന്നുമില്ല 👍</p>'}
+ <div class="actions"><button class="btn" onclick="copyText(((db.flags&&db.flags.ashMiss)||[]).map(x=>x.w+' '+x.q).join('\\n'))">📋 Copy</button><button class="btn danger sm" onclick="if(db.flags){db.flags.ashMiss=[];save()}closeModal();toast('ക്ലിയർ ചെയ്തു')">ക്ലിയർ</button></div>`)}
+if(typeof copyText!=='function'){window.copyText=function(t){try{navigator.clipboard.writeText(t).then(()=>toast('📋 Copy ചെയ്തു'))}catch(e){uiAlert(t)}}}
+
+/* ---------- Ashan: name buttons, self guard, context, follow-ups ---------- */
+const ASH_TWO=['h2h','battle'],ASH_PERS=['chance','foodchance','escape','rank','pass','beat','titles','lastfood','besttour','records','breakrec','badge','due','spend','cpw','roast','hype','form','games','player','mytips','whatif','h2h','battle'];
+function ashPlayers(ex){return db.players.filter(p=>!(ex||[]).includes(p.id)).sort((a,b)=>(b.active!==false)-(a.active!==false))}
+function ashNameChips(intent,ex){return`<div class="chips achn">${ashPlayers(ex).map(p=>`<span onclick="ashPickName('${intent}','${p.id}')">${av(p.id)} ${esc(p.name)}</span>`).join('')}${['roast','hype','joke'].includes(intent)?`<span onclick="ashPickName('${intent}','*')">🎲 ആരെങ്കിലും</span>`:''}</div>`}
+function ashPickName(intent,id){if(id==='*'){const L=ashPlayers();id=L[Math.floor(Math.random()*L.length)].id}ashBubble(esc(pName(id)),true);
+ const E=ashEnt('',[]),me=curUser(),prev=_ash.np&&_ash.np.intent===intent?_ash.np.ids:[];
+ if(intent==='beat'||intent==='pass'){E.pl=me&&me!==id?[me,id]:[id]}
+ else if(ASH_TWO.includes(intent)){const ids=[...prev,id];if(ids.length<2){_ash.np={intent,ids};ashReply({h:`👍 <b>${esc(pName(id))}</b> — ഇനി രണ്ടാമത്തെ ആൾ?${ashNameChips(intent,[id])}`,t:''},'?np');return}E.pl=ids}
+ else E.pl=[id];
+ _ash.np=null;_ash.last=id;try{ashReply(AH[intent](E),intent)}catch(e){console.error(e);ashReply('😅 ഒരു പിശക് പറ്റി.','err')}}
+const ASK_RE=/^ആരെ|^ആരുടെ|^രണ്ട് പേര്|പേര് പറയൂ|ആരെക്കുറിച്ചാണ്/;
+Object.keys(AH).forEach(k=>{const o=AH[k];AH[k]=function(E){E=E||{pl:[],nums:[]};E.pl=E.pl||[];const me=curUser();
+ if(!E.pl.length&&E.he&&_ash.last&&ASH_PERS.includes(k)&&!ASH_TWO.includes(k)&&k!=='beat')E={...E,pl:[_ash.last]};
+ if(k==='h2h'&&E.pl.length<2){if(E.pl.length===1&&E.pl[0]!==me&&me)E={...E,pl:[me,E.pl[0]]};else if(E.pl.length===1){_ash.np={intent:k,ids:[E.pl[0]]};return ashAskName(k,`⚔️ ${pName(E.pl[0])}-നെ ആരുമായി താരതമ്യം ചെയ്യണം?`,[E.pl[0]],1)}else return ashAskName(k,'⚔️ ആരെയൊക്കെ താരതമ്യം ചെയ്യണം? ആദ്യത്തെ ആൾ:',[])}
+ if(k==='beat'){if(E.pl.length===1&&E.pl[0]===me)E={...E,pl:[]};if(E.pl.length===2&&E.pl[0]===E.pl[1])E={...E,pl:[]};if(!E.pl.length&&!(E.he&&_ash.last&&_ash.last!==me))return ashAskName(k,'ആരെ തോൽപ്പിക്കണം? 🎯',me?[me]:[])}
+ if(ASH_TWO.includes(k)){if(E.pl.length===2&&E.pl[0]===E.pl[1])E={...E,pl:[E.pl[0]]};if(E.pl.length<2&&k==='battle'){if(E.pl.length===1){_ash.np={intent:k,ids:[E.pl[0]]};return ashAskName(k,`🥊 ${pName(E.pl[0])}-ന്റെ എതിരാളി ആര്?`,[E.pl[0]],1)}return ashAskName(k,'🥊 Roast battle — ആദ്യത്തെ ആൾ?',[])}}
+ const r=o.call(this,E);
+ if(typeof r==='string'&&(r===NOPL||ASK_RE.test(r))){let ex=[];if((k==='pass')&&me)ex=[me];if(ASH_TWO.includes(k)&&E.pl.length===1){ex=[E.pl[0]];_ash.np={intent:k,ids:[E.pl[0]]}}
+  return ashAskName(k,r.replace(/\s*—\s*ഉദാ.*$/,'').replace(/, അല്ലെങ്കിൽ login.*$/,'?'),ex,1)}
+ return r}});
+function ashAskName(k,q,ex,keep){if(!keep)_ash.np=null;return{h:esc(q)+ashNameChips(k,ex),t:''}}
+(function(){const ap=window.ashParse;window.ashParse=function(q){const P=ap.apply(this,arguments);try{const n=String(P.txt||'').split(' ').filter(Boolean).length;
+ if((!P.intent||P.intent==='player')&&P.E.pl.length===1&&n<=3&&_ash.li&&!ASH_TWO.includes(_ash.li)){P.intent=_ash.li;P.alts=[];P.ctx=1}
+ if(P.intent==='roast'&&/battle|ബാറ്റിൽ|പോര്/.test(String(P.txt||''))){P.intent='battle';P.alts=[]}
+ if(!P.intent&&!P.alts.length&&!P.E.pl.length&&n<=4&&/^(അവന്റെ|അവന്|അവനെ|avante|avan|his|him)/.test(String(P.txt||''))&&_ash.li&&_ash.last){P.E.pl=[_ash.last];P.intent=_ash.li;P.ctx=1}
+ if(!P.intent)ashMissLog(q,'?')}catch(e){}return P}})();
+(function(){const ar=window.ashReply;window.ashReply=function(r,intent){
+ if(r&&typeof r==='object'&&ASH_PERS.includes(intent)&&!ASH_TWO.includes(intent)&&r.t){const id=r.id||_ash.last;const others=ashPlayers(id?[id]:[]).filter(p=>!(intent==='beat'&&p.id===curUser()));
+  if(others.length)r={...r,h:r.h+`<div class="afol"><small>👉 ഇതേ ചോദ്യം:</small><div class="chips achn">${others.map(p=>`<span onclick="ashPickName('${intent}','${p.id}')">${esc(p.name)}</span>`).join('')}</div></div>`}}
+ if(intent&&ASH_PERS.includes(intent))_ash.li=intent;return ar.call(this,r,intent)}})();
+(function(){const as=window.ashSend;window.ashSend=function(){const i=$('ashQ');_ash.raw=i?(i.value||'').trim():'';return as.apply(this,arguments)}})();
+
+/* ---------- Ashan: safe mic ---------- */
+const ASH_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let _recT=null;
+window.ashMic=function(){const q=$('ashQ'),btn=$('ashMic');
+ if(ASH_IOS){toast('⌨️ iPhone-ൽ keyboard-ലെ 🎤 അമർത്തി പറയൂ (English)');if(q)q.focus();return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){uiAlert('ഈ ഫോണിൽ ശബ്ദം വഴി ചോദിക്കാൻ പറ്റില്ല — keyboard-ലെ 🎤 ഉപയോഗിക്കാം, അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യാം.');return}
+ const off=()=>{clearTimeout(_recT);if(btn)btn.classList.remove('on')};
+ if(_rec){const r=_rec;_rec=null;off();try{r.stop()}catch(e){}return}
+ let got=false,sent=false;const r=new SR();_rec=r;r.lang=ashLangCode();r.interimResults=true;r.continuous=false;r.maxAlternatives=1;if(btn)btn.classList.add('on');
+ const send=()=>{if(sent)return;if(q&&q.value.trim()){sent=true;ashSend()}};
+ _recT=setTimeout(()=>{if(!got&&_rec===r){_rec=null;off();try{r.abort()}catch(e){}toast('🎤 ഒന്നും കേട്ടില്ല')}},8000);
+ r.onresult=e=>{got=true;clearTimeout(_recT);let t='';for(const x of e.results)t+=x[0].transcript;if(q)q.value=t;if(e.results[e.results.length-1].isFinal){if(_rec===r)_rec=null;off();send()}};
+ r.onerror=e=>{if(_rec===r)_rec=null;off();if(e.error==='not-allowed'||e.error==='service-not-allowed')uiAlert('🎤 മൈക്ക് അനുമതി ഇല്ല. ഫോൺ settings-ൽ മൈക്ക് Allow ചെയ്യൂ.');else if(e.error!=='no-speech'&&e.error!=='aborted')toast('🎤 '+e.error+(ashLangCode()==='ml-IN'?' — English ആക്കി നോക്കൂ':''))};
+ r.onend=()=>{if(_rec===r)_rec=null;off();send()};
+ try{r.start()}catch(e){_rec=null;off()}};
+
+/* ---------- phone card: avatar picker + Fasal-only admin bits ---------- */
+(function(){const rp=window.renderPhoneCard;window.renderPhoneCard=function(){const r=rp.apply(this,arguments);try{const c=$('phoneCard');if(!c)return r;const cur=ashAvId();
+ const html=`<div class="pc-ashav"><h3>🎲 ആശാന്റെ രൂപം</h3><div class="avpick">${ASH_AV.map(a=>`<div class="avopt${a[0]===cur?' on':''}" onclick="setAshAv('${a[0]}')">${ashAvImg('',a[0])}<small>${esc(a[1])}</small></div>`).join('')}</div><p class="small">ഈ ഫോണിൽ മാത്രം. ചില ചിത്രങ്ങൾ ആദ്യമായി കാണിക്കാൻ net വേണം.</p></div>`
+ +(isOwnerF()?`<div class="pc-own"><h3>🛠️ Admin (Fasal മാത്രം)</h3><div class="actions"><button class="btn sec" onclick="openAshMiss()">🧠 ആശാന് മനസ്സിലാകാത്തത് (${((db.flags&&db.flags.ashMiss)||[]).length})</button></div><p class="small">ആശാന്റെ ചില ചിത്രങ്ങൾ: DiceBear — “Face Generator” by The Visual Team, “ToonHead” by Johan Melin (CC BY 4.0); “Avataaars”, “Bottts” by Pablo Stanley.</p></div>`:'');
+ c.querySelectorAll('.pc-ashav,.pc-own').forEach(x=>x.remove());const parts=html.split('<div class="pc-own">');
+ const v=[...c.querySelectorAll('.psrow')].find(x=>/ഉറക്കെ/.test(x.textContent));if(v)v.insertAdjacentHTML('afterend',parts[0]);else c.insertAdjacentHTML('beforeend',parts[0]);
+ if(parts[1])c.insertAdjacentHTML('beforeend','<div class="pc-own">'+parts[1])}catch(e){console.error(e)}return r}})();
+
+try{if(Array.isArray(PSK)&&!PSK.includes('ludoAshAv'))PSK.push('ludoAshAv')}catch(e){}
+setTimeout(()=>{try{ashAvRefresh()}catch(e){}},1200);
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
