@@ -592,10 +592,10 @@ body:has(#trollpop) #ashBtn{display:none!important}
   </div>
   <div class="card" id="dangerCard"></div>
   
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.1</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.2</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
-<div class="foot">Ludo Championship Manager v8.7 · offline</div>
+<div class="foot">Ludo Championship Manager · v<span class="appver">8.9.2</span></div>
 </div>
 
 <nav class="nav" id="nav">
@@ -783,7 +783,7 @@ function renderHome(){renderHomeExtra();
   ['📅 ഏകദേശം അവസാനിക്കുന്നത്',pi&&pi.eta?dmy(pi.eta):'—',pi&&pi.rate?'ദിവസം '+pi.rate.toFixed(1)+' കളി':''],
   ['🎲 ആകെ കളിച്ചത്',fmt(totalPlays),st.length+' പേർ (ഓരോരുത്തരുടെയും കൂട്ടി)']
  ].map(k=>`<div class="mini"><small>${k[0]}</small><b>${esc(k[1])}</b><i>${esc(k[2])}</i></div>`).join('');
- $('homeStand').innerHTML=st.length?`<div class="tw"><table><thead><tr><th>#</th><th>Player</th><th class="n">P</th><th class="n">W</th><th class="n">L</th><th class="n">Win %</th></tr></thead><tbody>${bylawOrder(st).map(r=>`<tr class="click" onclick="openCatch('${r.id}','tour')"><td style="font-size:20px">${medalMap(st,'tour')[r.id]}</td><td>${av(r.id)} <b>${esc(r.name)}</b>${r.leader?'<span class="tag lead">🏆</span>':''}${r.danger?'<span class="tag dz">🍛</span>':''}${!r.prizeOK?`<span class="tag">&lt;${S.minPrize}</span>`:''}<div class="bar"><span style="width:${Math.min(100,r.play/S.maxGames*100)}%;background:linear-gradient(90deg,${colorOf(r.id)},${colorOf(r.id)}88)"></span></div></td><td class="n">${r.play}</td><td class="n good">${r.win}</td><td class="n bad">${r.loss}</td><td class="n"><b>${p2(r.winPct)}%</b></td></tr>`).join('')}</tbody></table></div><p class="small">👆 പേരിൽ tap ചെയ്താൽ 🎯 ലക്ഷ്യങ്ങൾ കാണാം · 🏆 = ഒന്നാം സ്ഥാനം (${S.minPrize}+ കളി) · 🍛 = അവസാന രണ്ട് (food zone) · bar = ${S.maxGames}-ലേക്കുള്ള പുരോഗതി</p>`:'<div class="small">ഇതുവരെ കളികൾ ഇല്ല.</div>';
+ $('homeStand').innerHTML=st.length?`<div class="tw"><table><thead><tr><th>#</th><th>Player</th><th class="n">P</th><th class="n">W</th><th class="n">L</th><th class="n">Win %</th></tr></thead><tbody>${bylawOrder(st).map(r=>`<tr class="click" onclick="openCatch('${r.id}','tour')"><td style="font-size:20px">${medalMap(st,'tour')[r.id]}</td><td>${av(r.id)} <b>${esc(r.name)}</b>${r.leader?'<span class="tag lead">🏆</span>':''}${r.danger?'<span class="tag dz">🍛</span>':''}${!r.prizeOK?`<span class="tag">&lt;${S.minPrize}</span>`:''}<div class="bar"><span style="width:${Math.min(100,r.play/S.maxGames*100)}%;background:linear-gradient(90deg,${colorOf(r.id)},${colorOf(r.id)}88)"></span></div></td><td class="n">${r.play}</td><td class="n good">${r.win}</td><td class="n bad">${r.loss}</td><td class="n"><b>${p2(r.winPct)}%</b></td></tr>`).join('')}</tbody></table></div><p class="small">👆 പേരിൽ tap ചെയ്താൽ 🎯 ലക്ഷ്യങ്ങൾ കാണാം · 🏆 = ${(typeof t!=='undefined'?isLiveT(t):isLiveT())?'ഇപ്പോൾ ഒന്നാമൻ':'ഒന്നാം സ്ഥാനം ('+S.minPrize+'+ കളി)'} · 🍛 = അവസാന രണ്ട് (food zone) · bar = ${S.maxGames}-ലേക്കുള്ള പുരോഗതി</p>`:'<div class="small">ഇതുവരെ കളികൾ ഇല്ല.</div>';
  const d=today(),dd=dayDelta(d),ents=db.entries.filter(e=>e.date===d);
  $('todayLbl').textContent=dmy(d);
  let h='';
@@ -1012,7 +1012,7 @@ const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo&&!(ty
    v8.7 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='8.9.1';
+const APP_VERSION='8.9.2';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -1428,7 +1428,7 @@ const RC={
  matches(o){const d=o.date||today();let k=0;const es=db.entries.filter(e=>e.date===d).sort((a,b)=>a.created-b.created);if(!es.length)return `${dmy(d)} · കളികൾ ചേർത്തിട്ടില്ല`;
   return `*${dmy(d)} · കളികൾ*\n${DASH}\n`+es.map(e=>e.kind==='match'?`Game ${++k}: ${e.players.map(x=>pName(x.id)+(x.win?' 🥇':'')).join(', ')}${e.players.some(x=>x.loss)?' → ❌ '+e.players.filter(x=>x.loss).map(x=>pName(x.id)).join(', '):''}`:`${e.kind==='adj'?'🧮 തിരുത്തൽ':'Day total'}: ${e.players.map(x=>`${pName(x.id)} ${x.play}-${x.loss}`).join(', ')}${e.kind==='adj'&&e.note?' ('+e.note+')':''}`).join('\n')},
  standings(o){const t=o.no||curT(),st=standings(t),S=db.settings;
-  return `*LUDO CHAMPIONSHIP · ${ord(t)} TOURNAMENT*\n${dmy(today())}\n${DASH}\n`+bylawOrder(st).map((r,i)=>`${medalMap(st,'tour')[r.id]} *${r.name.toUpperCase()}* - ${r.play} - ${r.loss} = ${p2(r.winPct)}%${r.leader?' 🏆':''}${r.danger?' 🍛':''}${!r.prizeOK?` (${S.minPrize}-ൽ താഴെ)`:''}`).join('\n')+`\n\n🏆 = ഒന്നാം സ്ഥാനം (${S.minPrize}+ കളി)\n🍛 = അവസാന രണ്ട്`},
+  return `*LUDO CHAMPIONSHIP · ${ord(t)} TOURNAMENT*\n${dmy(today())}\n${DASH}\n`+bylawOrder(st).map((r,i)=>`${medalMap(st,'tour')[r.id]} *${r.name.toUpperCase()}* - ${r.play} - ${r.loss} = ${p2(r.winPct)}%${r.leader?' 🏆':''}${r.danger?' 🍛':''}${!r.prizeOK?` (${S.minPrize}-ൽ താഴെ)`:''}`).join('\n')+`\n\n🏆 = ${(typeof t!=='undefined'?isLiveT(t):isLiveT())?'ഇപ്പോൾ ഒന്നാമൻ':'ഒന്നാം സ്ഥാനം ('+S.minPrize+'+ കളി)'}\n🍛 = അവസാന രണ്ട്`},
  race(){const t=curT(),st=standings(t),S=db.settings,pi=paceInfo();if(!st.length)return 'No data';
   let s=`*🎯 RACE TO ${S.maxGames} · ${ord(t)}*\n${DASH}\n`+st.slice().sort((a,b)=>b.play-a.play).map(r=>`${PNAME(r.id)}: ${r.play}/${S.maxGames} · ${S.maxGames-r.play} ബാക്കി`).join('\n');
   if(pi&&pi.eta)s+=`\n\n📅 ഏകദേശം അവസാനിക്കുന്നത്: ${dmy(pi.eta)} (${pi.rate.toFixed(1)} games/day)`;
@@ -2108,6 +2108,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
+ {v:'8.9.2',items:['🏁 Tournament നടക്കുമ്പോൾ എല്ലാവരും റാങ്കിൽ, ലക്ഷ്യങ്ങളും നിലയും ആദ്യ കളി മുതൽ','📜 20 / 30 കളി നിയമം final result-ൽ മാത്രം','▶ Tournament അവസാനിച്ചാൽ അടുത്ത കളി ചേർക്കുമ്പോൾ പുതിയത് സ്വയം തുടങ്ങും','👥 ദിവസത്തെ എൻട്രിയിൽ 3 പേരുടെ പരിശോധന']},
  {v:'8.9.1',items:['🎲 ലുഡോ ആശാൻ: മുഴുവൻ സ്ക്രീൻ, വലിയ അക്ഷരം, മെനു','🏆 “ജയിക്കാൻ ഇനി എന്ത് വേണം?” · 📅 നല്ല ദിവസം / മോശം ദിവസം','🧠 ഓരോരുത്തരെയും കുറിച്ചുള്ള ആശാന്റെ നിരീക്ഷണം + കണക്ക് പരിശോധന','😅 ലുഡോയ്ക്ക് പുറത്തുള്ള ചോദ്യങ്ങൾക്ക് ഉത്തരമില്ല']},
  {v:'8.9.0',items:['🎯 “എത്ര വേണം” ഇനി രണ്ടുപേരും കളിക്കുമ്പോൾ: “5 കളിയിൽ 5 ജയം + Nishu 2 തോൽവി”','🏁 100 കളിയുടെ പരിധിയും തുല്യ % നിയമവും എല്ലാ കണക്കിലും','⚔️ VS-ൽ രണ്ടുപേർക്കും “ഇത്ര കളി, ഇത്ര ജയം”','📅 അവാർഡ് നേടിയ യഥാർത്ഥ ദിവസം']},
  {v:'8.8.0',items:['😂 നാണക്കേട് റെക്കോർഡുകൾ 21 ആയി — തൊട്ടാൽ ട്രോൾ പോസ്റ്റർ','🍳 ഓംലെറ്റ്, 🍛 ബിരിയാണി, 🌧️ മഴക്കാലം, 📉 ഓഹരി… വലിയ രൂപങ്ങളുള്ള പോസ്റ്ററുകൾ','🔀 ട്രോൾ ബാഡ്ജുകൾ: മറ്റുള്ളവരുടേത് മാറിമാറി','😂 നാണക്കേട് അവാർഡ് കൈമാറുമ്പോൾ popup (എന്റെ ഫോണിൽ ഓഫാക്കാം)']},
@@ -2360,7 +2361,7 @@ function renderGoals(){const box=$('goalsBox');if(!box)return;const sc=_gScope,g
   <div class="small">${x.down?`⬇️ ${fmt(x.down.l)} തോൽവി വന്നാൽ <b>${esc(pName(x.down.b.id))}</b> മുന്നിൽ കയറും`:'🥚 ഏറ്റവും പിന്നിൽ'}</div>
   <div class="small muted" style="text-align:right">വിശദമായി കാണാൻ tap ചെയ്യുക ›</div></div>`).join('')}
  ${sc==='tour'&&rankInfo('tour').un.length?`<h3>⏳ സ്ഥാനമില്ലാത്തവർ (${db.settings.minStandings||20} കളിക്ക് താഴെ)</h3>${rankInfo('tour').un.map(r=>`<div class="ct gl" onclick="openCatch('${r.id}','tour')"><div class="row"><b>⏳ ${av(r.id)} ${esc(pName(r.id))}</b><b class="gold">${r.winPct.toFixed(2)}%</b></div><div class="small">${r.play} കളി · സ്ഥാനത്തിന് ഇനി <b>${r.need}</b> കളി${r.danger?' · 🍛 food zone-ൽ':''}</div></div>`).join('')}`:''}
- <p class="small">🏆 = ഒന്നാം സമ്മാനം (${db.settings.minPrize||30}+ കളി) · സ്ഥാനത്തിന് ${db.settings.minStandings||20}+ കളി · 🍛 food zone എല്ലാവർക്കും ബാധകം.</p>
+ <p class="small">${isLiveT()?'🏆 = ഇപ്പോൾ ഒന്നാമൻ · 🍛 food zone = അവസാന രണ്ട്':`🏆 = ഒന്നാം സമ്മാനം (${db.settings.minPrize||30}+ കളി) · സ്ഥാനത്തിന് ${db.settings.minStandings||20}+ കളി · 🍛 food zone എല്ലാവർക്കും ബാധകം.`}</p>
  <p class="small">📈/📉 = കഴിഞ്ഞ 30 ദിവസത്തെ ഫോം മൊത്തം %-നെക്കാൾ കൂടുതൽ / കുറവ്. “തുടർജയം / തോൽവി” = മറ്റുള്ളവർ ആ സമയം കളിക്കാതിരുന്നാൽ. ഓരോ കളിക്ക് ശേഷവും തനിയെ പുതുക്കും.</p>`;renderVs()}
 function goalsBlocks(scope){const g=goalsData(scope);if(!g)return[];
  const bl=[Bk.t('🎯 ലക്ഷ്യങ്ങൾ',`${scope==='career'?'🏛️ Career':'🏁 '+ord(curT())+' Tournament'} · ${dmy(today())}`),
@@ -2977,7 +2978,7 @@ function dayCard(d){d=d||today();const t=tourOnDate(d),st=bylawOrder(standings(t
  let cx=48;cx=chip(cx,160,'🎲 ഇന്ന് '+todayN+' കളി','rgba(114,183,255,.16)','#bcdcff');const Ld=st.find(r=>r.leader);if(Ld)cx=chip(cx,160,'🏆 '+pName(Ld.id)+' '+p2(Ld.winPct)+'%','rgba(225,189,100,.18)','#f7dfa0');if(pi&&cx<W-260)chip(cx,160,'🎯 100-ന് '+pi.rem,'rgba(59,193,139,.16)','#a9ecc9');
  let y=236;x.fillStyle='#8ea3c2';x.font=`700 24px ${F}`;x.fillText('NAME',190,y+10);x.textAlign='right';x.fillText('ഇന്ന്',610,y+10);x.fillText('കളി',720,y+10);x.fillText('തോൽവി',850,y+10);x.fillText('WIN %',W-56,y+10);x.textAlign='left';y+=30;
  const RH=st.length>5?110:122,cols={fasal:'#3bc18b',jithesh:'#e1bd64',nasar:'#72b7ff',nishu:'#ff8793',kabeer:'#c59cff',suneer:'#ffa26b',sulfi:'#8fd3ff'};
- for(const r of st){const lead=r.leader,dz=r.danger,un=r.play<(db.settings.minStandings||20);x.fillStyle=lead?'rgba(225,189,100,.16)':dz?'rgba(229,72,77,.14)':'rgba(255,255,255,.04)';rr(x,40,y,W-80,RH-12,22);x.fill();
+ for(const r of st){const lead=r.leader,dz=r.danger,un=!r.live&&r.play<(db.settings.minStandings||20);x.fillStyle=lead?'rgba(225,189,100,.16)':dz?'rgba(229,72,77,.14)':'rgba(255,255,255,.04)';rr(x,40,y,W-80,RH-12,22);x.fill();
   if(lead||dz){x.fillStyle=lead?'#e1bd64':'#e5484d';rr(x,40,y,10,RH-12,5);x.fill()}
   const my=y+(RH-12)/2;x.fillStyle='#fff';x.font=`48px ${F}`;x.fillText(med[r.id]||'',62,my+17);
   x.fillStyle=cols[r.id]||'#9fb3cf';x.beginPath();x.arc(150,my,30,0,7);x.fill();x.fillStyle='#0b1f3d';x.font=`800 30px ${F}`;x.textAlign='center';x.fillText(pName(r.id)[0],150,my+11);x.textAlign='left';
@@ -4824,6 +4825,47 @@ function obsEditor(){if(!isOwnerF())return;openSheet(`<div class="row"><h2>🧑�
 function obsSave(){db.flags=db.flags||{};const o={};db.players.forEach(p=>{const t=($('obs-'+p.id)||{}).value;if(t!=null&&t!==(OBS_DEF[p.id]||''))o[p.id]=t.trim()});db.flags.obs=o;save();closeModal();toast('🧑‍🏫 നിരീക്ഷണം സേവ് ചെയ്തു')}
 (function(){const rp=window.renderPhoneCard;window.renderPhoneCard=function(){const r=rp.apply(this,arguments);try{const own=document.querySelector('#phoneCard .pc-own .actions');if(own&&!own.querySelector('.obsb'))own.insertAdjacentHTML('beforeend','<button class="btn sec obsb" onclick="obsEditor()">🧑‍🏫 കളിക്കാരുടെ നിരീക്ഷണം</button>')}catch(e){}return r}})();
 (function(){const ac=window.ashChips;window.ashChips=function(ids){const X={wintour:'ജയിക്കാൻ ഇനി എന്ത് വേണം',days:'എന്റെ നല്ലതും മോശവുമായ ദിവസം',move:'ഏത് ടോക്കൺ നീക്കണം'};ac.apply(this,arguments);try{const c=$('ashChips');if(!c)return;(ids||[]).forEach((id,i)=>{if(X[id]){const s=document.createElement('span');s.textContent=(ASH_LBL[id]||'').split(' ')[0]+' '+X[id];s.onclick=()=>ashAsk(X[id]);const ref=c.children[i]||null;c.insertBefore(s,ref)}})}catch(e){}}})();
+
+/* ===================== v8.9.2 · rules only at final result + auto next tournament + 3-player check ===================== */
+/* live = current tournament still running. 20/30 game rule applies only to the final (closed / archived) result */
+function isLiveT(t){return (t==null||t===curT())&&!db.tournament.closed}
+let _lv=null;
+function withLive(fn,self,args){if(_lv)return fn.apply(self,args);const S=db.settings;_lv={a:S.minStandings,b:S.minPrize};S.minStandings=1;S.minPrize=1;
+ try{return fn.apply(self,args)}finally{S.minStandings=_lv.a;S.minPrize=_lv.b;_lv=null}}
+(function(){
+ const sv=window.save;window.save=function(){if(_lv){setTimeout(()=>save(),0);return}return sv.apply(this,arguments)};
+ const st0=window.standings;window.standings=function(t,upto){const rows=st0.apply(this,arguments);
+  if(isLiveT(t)){rows.forEach(r=>{r.live=1;r.inStand=true;r.prizeOK=true;delete r.leader;delete r.danger});if(rows[0])rows[0].leader=true;
+   /* food zone = last two in the same order as the table (ties: fewer games lower) */
+   rows.slice(rows.length-Math.min(2,Math.max(0,rows.length-1))).forEach(r=>r.danger=true)}return rows};
+ const rm=window.rankMap;window.rankMap=function(st,t){return isLiveT(t)?withLive(rm,this,arguments):rm.apply(this,arguments)};
+ const mm=window.medalMap;window.medalMap=function(rows,scope){return scope!=='career'&&rows&&rows.length&&rows.every(r=>r.live)?withLive(mm,this,arguments):mm.apply(this,arguments)};
+ const bo=window.bylawOrder;window.bylawOrder=function(st){return st&&st.length&&st.every(r=>r.live)?st:bo.apply(this,arguments)};
+ const ri=window.rankInfo;window.rankInfo=function(scope){return scope!=='career'&&isLiveT()?withLive(ri,this,arguments):ri.apply(this,arguments)};
+ ['lapData','nilaData','myPop'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){return isLiveT()?withLive(f,this,arguments):f.apply(this,arguments)}});
+ ['catchInfo','vsCalc','goalsData'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(a,b){const sc=n==='catchInfo'?b:a;return sc!=='career'&&isLiveT()?withLive(f,this,arguments):f.apply(this,arguments)}});
+ try{if(AH.wintour){const f=AH.wintour;AH.wintour=function(){return isLiveT()?withLive(f,this,arguments):f.apply(this,arguments)}}}catch(_){}
+})();
+
+/* 3 players per game: check day totals and WhatsApp paste */
+function threeCheck(players){const S=db.settings,mp=S.minPlayers||3,ps=players.filter(x=>x.play>0);
+ if(ps.length<mp)return`ഒരു കളി സാധുവാകാൻ കുറഞ്ഞത് ${mp} പേർ കളിക്കണം. ഇവിടെ ${ps.length} പേർ മാത്രം.`;
+ const sum=ps.reduce((n,x)=>n+x.play,0),top=ps.slice().sort((a,b)=>b.play-a.play)[0];
+ if(top.play*mp>sum)return`⚠️ ${pName(top.id)} ${top.play} കളി, എല്ലാവരുടെയും കൂടി ${sum}. ഈ എണ്ണം വെച്ച് ചില കളികളിൽ ${mp}-ൽ കുറവ് പേർ മാത്രമേ ഉണ്ടായിരുന്നുള്ളൂ. ${mp}-ൽ കുറവ് പേരുടെ കളി ഒഴിവാക്കി എണ്ണം തിരുത്തുക.`;
+ return null}
+
+/* closed tournament → start the next one while saving games */
+(function(){const ce=window.commitEntry;window.commitEntry=async function(e){
+ if(e&&(e.kind==='day'||e.kind==='match')){
+  if(e.kind==='day'){const m=threeCheck(e.players||[]);if(m){if(e.note==='From WhatsApp report'){if(!await uiAsk(m+'\n\nപഴയ റിപ്പോർട്ട് ആണെങ്കിൽ തുടരാം. തുടരണോ?'))return false}else{uiAlert(m);return false}}}
+  if(db.tournament.closed){const o=curT(),n=o+1;
+   if(!await uiAsk(`${ord(o)} tournament അവസാനിച്ചു.\n${ord(n)} tournament തുടങ്ങി ഈ കളികൾ (${dmy(e.date)}) അതിൽ ചേർക്കട്ടേ?\n\n${ord(o)}-ൽ തന്നെ ചേർക്കാനാണെങ്കിൽ “വേണ്ട” അമർത്തി Home-ൽ നിന്ന് tournament വീണ്ടും തുറക്കുക.`))return false;
+   if(db.tournament.closed&&curT()===o){db.tournament={no:n,start:e.date&&e.date<today()?e.date:today(),closed:false};addLog('▶ Tournament started',ord(n)+' · കളി ചേർത്തപ്പോൾ സ്വയം')}
+   e.t=curT();try{_cache={}}catch(_){}
+   setTimeout(()=>{try{toast('▶ '+ord(curT())+' tournament തുടങ്ങി')}catch(_){}},400)}
+ }
+ return ce.apply(this,arguments)}})();
+(function(){const ra=window.renderAdd;window.renderAdd=function(){const r=ra.apply(this,arguments);try{if(db.tournament.closed){const w=$('closedWarn');if(w)w.innerHTML=`<div class="notice">🏁 ${ord(curT())} tournament അവസാനിച്ചു. അടുത്ത കളി സേവ് ചെയ്യുമ്പോൾ ${ord(curT()+1)} സ്വയം തുടങ്ങും (ഒരു ചോദ്യം ചോദിക്കും).</div>`}}catch(_){}return r}})();
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
