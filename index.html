@@ -370,6 +370,8 @@ body:has(#trollpop) #ashBtn{display:none!important}
 #wachoose .wabox{width:100%;max-width:520px;background:linear-gradient(160deg,#13264a,#0a1630);border-radius:22px 22px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;border-top:1px solid #29467a}
 #wachoose .wabox b{font-size:17px;text-align:center}#wachoose button{background:#132b55;border:2px solid #29467a;border-radius:14px;padding:15px;color:#e8eefc;font-weight:800;font-size:17px;text-align:left}
 #wachoose label{display:flex;gap:8px;align-items:center;margin-top:4px}
+body:has(#updBar.show) #ashBtn{bottom:calc(150px + env(safe-area-inset-bottom))}
+#ashBtn{cursor:grab;user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
@@ -611,10 +613,10 @@ body:has(#trollpop) #ashBtn{display:none!important}
   </div>
   <div class="card" id="dangerCard"></div>
   
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.4</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.5</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
-<div class="foot">Ludo Championship Manager · v<span class="appver">8.9.4</span></div>
+<div class="foot">Ludo Championship Manager · v<span class="appver">8.9.5</span></div>
 </div>
 
 <nav class="nav" id="nav">
@@ -1031,7 +1033,7 @@ const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo&&!(ty
    v8.7 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='8.9.4';
+const APP_VERSION='8.9.5';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -2127,6 +2129,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
+ {v:'8.9.5',items:['🔄 App ഇനി സ്വയം update ആകും · ബട്ടൺ അമർത്തേണ്ട','🧓 ലുഡോ ആശാൻ ബട്ടൺ വലിച്ച് ഇഷ്ടമുള്ളിടത്തേക്ക് മാറ്റാം']},
  {v:'8.9.4',items:['🖼️ ദിവസ റിപ്പോർട്ട് ചിത്രം അടിയിൽ മുറിയുന്നതും കറുപ്പ് വരുന്നതും ശരിയാക്കി','💬 WhatsApp text: WhatsApp / WhatsApp Business / മറ്റുള്ളവ എന്ന് തിരഞ്ഞെടുക്കാം']},
  {v:'8.9.3',items:['🔮 പ്രവചനം: ഫോട്ടോയിൽ തൊട്ട് 10 സെക്കൻഡിൽ · മുട്ടരാജാവ്, കൂടുതൽ ജയം, ചായക്കാശ്, കളിയുടെ എണ്ണം + ദിവസവും ഒരു ബോണസ് ചോദ്യം','👤 Player report: കളി, ചായ, food, tournaments, awards, ട്രോൾ, പ്രവചനം, ഹാജർ എല്ലാം ഒരിടത്ത് · വേണ്ടത് ടിക്ക് ചെയ്യാം','📅 കാലയളവ്: അവസാന 3 / 6 മാസം, 1 വർഷം, ഓരോ വർഷവും, 2022 മുതൽ','🎆 വർഷ റിപ്പോർട്ട്: ഓരോരുത്തരുടെയും + ഏത് കാലയളവും','🔥 മികച്ച / മോശം ദിവസം കണക്ക് ശരിയാക്കി']},
  {v:'8.9.2',items:['🏁 Tournament നടക്കുമ്പോൾ എല്ലാവരും റാങ്കിൽ, ലക്ഷ്യങ്ങളും നിലയും ആദ്യ കളി മുതൽ','📜 20 / 30 കളി നിയമം final result-ൽ മാത്രം','▶ Tournament അവസാനിച്ചാൽ അടുത്ത കളി ചേർക്കുമ്പോൾ പുതിയത് സ്വയം തുടങ്ങും','👥 ദിവസത്തെ എൻട്രിയിൽ 3 പേരുടെ പരിശോധന']},
@@ -5056,6 +5059,49 @@ function waPick(k){const rem=$('waRem')&&$('waRem').checked;if(rem)LS.set('ludoW
 (function(){const rp=window.renderPhoneCard;window.renderPhoneCard=function(){const r=rp.apply(this,arguments);try{const c=$('phoneCard');if(c&&!c.querySelector('.psWa')){const m=LS.get('ludoWaApp'),L={wa:'💬 WhatsApp',biz:'💼 Business',share:'📤 മറ്റുള്ളവ'};
  const rows=c.querySelectorAll('.psrow'),last=rows[rows.length-1];const h=`<div class="psrow psWa"><span>💬 WhatsApp text അയക്കുന്നത്</span><select onchange="this.value?LS.set('ludoWaApp',this.value):LS.del?LS.del('ludoWaApp'):localStorage.removeItem('ludoWaApp');toast('✅ സേവ് ചെയ്തു')"><option value="">ഓരോ തവണയും ചോദിക്കുക</option>${Object.entries(L).filter(([k])=>isAndroid||k!=='biz').map(([k,l])=>`<option value="${k}" ${m===k?'selected':''}>${l}</option>`).join('')}</select></div>`;
  if(last)last.insertAdjacentHTML('afterend',h)}}catch(e){}return r}})();
+
+/* ===================== v8.9.5 · silent auto update + draggable Ashan ===================== */
+function verNewer(a,b){const p=s=>String(s||'0').split('.').map(n=>+n||0);const x=p(a),y=p(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false}
+function updSafe(){if(document.visibilityState!=='visible')return false;if(curPage==='add')return false;
+ if(document.querySelector('#modal.open,#pwiz,#ashPanel.open,#wachoose,#dlg.open,#trollpop,#bigcele'))return false;
+ const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;return true}
+let _updPend=null,_updBusy=false;
+async function updApply(v){if(_updBusy)return;_updBusy=true;try{
+ const tr=JSON.parse(LS.get('ludoUpdTry')||'{}');if(tr.v===v&&tr.n>=3&&Date.now()-tr.t<30*60000){_updBusy=false;return}
+ /* make sure the new page is really on the server before reloading (GitHub may take a minute) */
+ const r=await fetch('index.html?v='+encodeURIComponent(v),{cache:'reload'});const h=r.ok?await r.text():'';const m=/APP_VERSION='([0-9.]+)'/.exec(h);
+ if(!m||!verNewer(m[1],APP_VERSION)){_updBusy=false;return}
+ try{await fetch('index.html',{cache:'reload'});await fetch('./',{cache:'reload'})}catch(e){}
+ try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}
+ try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='ludo-av').map(k=>caches.delete(k)))}catch(e){}
+ LS.set('ludoUpdTry',JSON.stringify({v,n:(tr.v===v?tr.n||0:0)+1,t:Date.now()}));LS.set('ludoJustUpd',m[1]);
+ if(!updSafe()){_updBusy=false;return}location.reload()}catch(e){_updBusy=false}}
+window.checkVersion=async function(){if(!location.protocol.startsWith('http'))return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+ const bar=$('updBar');if(!j.version||!verNewer(j.version,APP_VERSION)){if(bar)bar.classList.remove('show');_updPend=null;return}
+ _newVer=j.version;_updPend=j.version;if(bar)bar.classList.remove('show');if(updSafe())updApply(j.version)}catch(e){}};
+/* apply a waiting update when the person comes back or finishes what they were doing */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&_updPend)setTimeout(()=>{if(_updPend&&updSafe())updApply(_updPend)},800)});
+setInterval(()=>{if(_updPend&&updSafe())updApply(_updPend)},45000);
+(function(){const g=window.go;window.go=function(p){const r=g.apply(this,arguments);if(_updPend&&p!=='add')setTimeout(()=>{if(_updPend&&updSafe())updApply(_updPend)},1500);return r}})();
+window.addEventListener('online',()=>setTimeout(checkVersion,1500));
+setTimeout(()=>{const v=LS.get('ludoJustUpd');if(v){LS.del('ludoJustUpd');LS.del('ludoUpdTry');if(v===APP_VERSION)try{toast('✅ App പുതുക്കി · v'+v)}catch(e){}}},2500);
+
+/* ---------- drag the Ashan button anywhere ---------- */
+function ashPosApply(){const b=$('ashBtn');if(!b)return;let p=null;try{p=JSON.parse(LS.get('ludoAshPos')||'null')}catch(e){}
+ if(!p){b.style.left=b.style.top='';b.style.right=b.style.bottom='';return}
+ const W=innerWidth,H=innerHeight,x=Math.min(Math.max(4,p.x*W),W-66),y=Math.min(Math.max(60,p.y*H),H-140);b.style.left=x+'px';b.style.top=y+'px';b.style.right='auto';b.style.bottom='auto'}
+function ashDragInit(){const b=$('ashBtn');if(!b||b._drag)return;b._drag=1;b.style.touchAction='none';let s=null,moved=false;
+ b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect();s={x:e.clientX,y:e.clientY,l:r.left,t:r.top};moved=false;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+ b.addEventListener('pointermove',e=>{if(!s)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;if(!moved&&Math.hypot(dx,dy)<10)return;moved=true;
+  const x=Math.min(Math.max(4,s.l+dx),innerWidth-66),y=Math.min(Math.max(60,s.t+dy),innerHeight-140);b.style.left=x+'px';b.style.top=y+'px';b.style.right='auto';b.style.bottom='auto';b.style.animation='none'});
+ b.addEventListener('pointerup',e=>{if(s&&moved){const r=b.getBoundingClientRect();LS.set('ludoAshPos',JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}));b._skip=Date.now()}s=null});
+ b.addEventListener('pointercancel',()=>{s=null});
+ b.addEventListener('click',e=>{if(b._skip&&Date.now()-b._skip<400){e.stopImmediatePropagation();e.preventDefault()}},true);
+ ashPosApply()}
+(function(){const ab=window.ashBoot;if(typeof ab==='function')window.ashBoot=function(){const r=ab.apply(this,arguments);try{ashDragInit()}catch(e){}return r};
+ const av=window.ashVis;if(typeof av==='function')window.ashVis=function(){const r=av.apply(this,arguments);try{ashDragInit()}catch(e){}return r}})();
+window.addEventListener('resize',()=>{try{ashPosApply()}catch(e){}});
+setTimeout(()=>{try{ashDragInit()}catch(e){}},1500);
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
