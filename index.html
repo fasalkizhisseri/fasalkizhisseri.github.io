@@ -366,6 +366,10 @@ body:has(#trollpop) #ashBtn{display:none!important}
 .btn.gold{background:linear-gradient(135deg,#f3d58a,#e0b85c);color:#1d1606}
 .pcard2{background:linear-gradient(135deg,#2a2160,#14285a);border:1px solid #6d5bc4;border-radius:16px;padding:12px;margin:0 0 10px}.pcard2 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .pfaces{display:flex;align-items:center;gap:2px;margin-bottom:8px}.pfaces .av{width:28px;height:28px;border-radius:50%;font-size:12px;border:2px solid #14285a;margin-right:-6px}.pfaces .small{margin-left:12px}
+#wachoose{position:fixed;inset:0;z-index:9500;background:rgba(3,10,25,.72);display:flex;align-items:flex-end;justify-content:center}
+#wachoose .wabox{width:100%;max-width:520px;background:linear-gradient(160deg,#13264a,#0a1630);border-radius:22px 22px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;border-top:1px solid #29467a}
+#wachoose .wabox b{font-size:17px;text-align:center}#wachoose button{background:#132b55;border:2px solid #29467a;border-radius:14px;padding:15px;color:#e8eefc;font-weight:800;font-size:17px;text-align:left}
+#wachoose label{display:flex;gap:8px;align-items:center;margin-top:4px}
 </style>
 </head>
 <body>
@@ -607,10 +611,10 @@ body:has(#trollpop) #ashBtn{display:none!important}
   </div>
   <div class="card" id="dangerCard"></div>
   
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.3</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.4</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
-<div class="foot">Ludo Championship Manager · v<span class="appver">8.9.3</span></div>
+<div class="foot">Ludo Championship Manager · v<span class="appver">8.9.4</span></div>
 </div>
 
 <nav class="nav" id="nav">
@@ -1027,7 +1031,7 @@ const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo&&!(ty
    v8.7 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='8.9.3';
+const APP_VERSION='8.9.4';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -2123,6 +2127,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
+ {v:'8.9.4',items:['🖼️ ദിവസ റിപ്പോർട്ട് ചിത്രം അടിയിൽ മുറിയുന്നതും കറുപ്പ് വരുന്നതും ശരിയാക്കി','💬 WhatsApp text: WhatsApp / WhatsApp Business / മറ്റുള്ളവ എന്ന് തിരഞ്ഞെടുക്കാം']},
  {v:'8.9.3',items:['🔮 പ്രവചനം: ഫോട്ടോയിൽ തൊട്ട് 10 സെക്കൻഡിൽ · മുട്ടരാജാവ്, കൂടുതൽ ജയം, ചായക്കാശ്, കളിയുടെ എണ്ണം + ദിവസവും ഒരു ബോണസ് ചോദ്യം','👤 Player report: കളി, ചായ, food, tournaments, awards, ട്രോൾ, പ്രവചനം, ഹാജർ എല്ലാം ഒരിടത്ത് · വേണ്ടത് ടിക്ക് ചെയ്യാം','📅 കാലയളവ്: അവസാന 3 / 6 മാസം, 1 വർഷം, ഓരോ വർഷവും, 2022 മുതൽ','🎆 വർഷ റിപ്പോർട്ട്: ഓരോരുത്തരുടെയും + ഏത് കാലയളവും','🔥 മികച്ച / മോശം ദിവസം കണക്ക് ശരിയാക്കി']},
  {v:'8.9.2',items:['🏁 Tournament നടക്കുമ്പോൾ എല്ലാവരും റാങ്കിൽ, ലക്ഷ്യങ്ങളും നിലയും ആദ്യ കളി മുതൽ','📜 20 / 30 കളി നിയമം final result-ൽ മാത്രം','▶ Tournament അവസാനിച്ചാൽ അടുത്ത കളി ചേർക്കുമ്പോൾ പുതിയത് സ്വയം തുടങ്ങും','👥 ദിവസത്തെ എൻട്രിയിൽ 3 പേരുടെ പരിശോധന']},
  {v:'8.9.1',items:['🎲 ലുഡോ ആശാൻ: മുഴുവൻ സ്ക്രീൻ, വലിയ അക്ഷരം, മെനു','🏆 “ജയിക്കാൻ ഇനി എന്ത് വേണം?” · 📅 നല്ല ദിവസം / മോശം ദിവസം','🧠 ഓരോരുത്തരെയും കുറിച്ചുള്ള ആശാന്റെ നിരീക്ഷണം + കണക്ക് പരിശോധന','😅 ലുഡോയ്ക്ക് പുറത്തുള്ള ചോദ്യങ്ങൾക്ക് ഉത്തരമില്ല']},
@@ -3190,14 +3195,14 @@ function teaRows(d){const rows=[];db.players.forEach(p=>{const prev=balance(p.id
 function dayCard2(d){d=d||today();const c0=dayCard(d);// reuse top part: redraw tea box region
  const t=tourOnDate(d),st=standings(t,d),W=1080,TR=teaRows(d),RH=st.length>5?110:122,yTea=266+st.length*RH+8;
  let evs=[];try{evs=todayEvents(d)||[]}catch(e){}const lines=evs.filter(s=>/^☕/.test(s)).slice(0,1).concat(evs.filter(s=>!/^☕/.test(s))).slice(0,3);
- const H=yTea+120+TR.length*58+60+lines.length*60+40,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F=FONT;
+ const H=yTea+120+TR.length*58+60+lines.length*170+40,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F=FONT;
  x.drawImage(c0,0,0,W,yTea,0,0,W,yTea);let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e2346');g.addColorStop(1,'#0a1730');x.fillStyle=g;x.fillRect(0,yTea,W,H-yTea);
  let y=yTea;const bh=120+TR.length*58;x.fillStyle='rgba(225,189,100,.10)';rr(x,40,y,W-80,bh,24);x.fill();x.strokeStyle='rgba(225,189,100,.55)';x.lineWidth=2;rr(x,40,y,W-80,bh,24);x.stroke();
  const tot=TR.reduce((n,r)=>n+r.c,0),due=TR.reduce((n,r)=>n+r.b,0);x.fillStyle='#f7dfa0';x.font=`800 32px ${F}`;x.fillText('☕ ചായ കണക്ക്',70,y+50);x.textAlign='right';x.font=`700 24px ${F}`;x.fillStyle='#bcdcff';x.fillText(`ഇന്ന് ₹${fmt(tot)} · ആകെ ബാക്കി ₹${fmt(due)}`,W-70,y+48);
  x.fillStyle='#8ea3c2';x.font=`700 22px ${F}`;x.fillText('പഴയത്',620,y+84);x.fillText('+ ഇന്ന്',790,y+84);x.fillText('= ബാക്കി',W-70,y+84);x.textAlign='left';
  y+=136;TR.forEach(r=>{if(r.c){x.fillStyle='rgba(225,189,100,.16)';rr(x,56,y-30,W-112,48,12);x.fill()}x.fillStyle='#fff';x.font=`800 30px ${F}`;x.fillText((r.c?'☕ ':'')+pName(r.id),74,y+4);x.textAlign='right';x.fillStyle='#dbe6f5';x.font=`600 30px ${F}`;x.fillText(fmt(r.prev),620,y+4);x.fillStyle=r.c?'#ffb86b':'#5f7393';x.font=`800 30px ${F}`;x.fillText(r.c?'+'+fmt(r.c):'—',790,y+4);if(r.pay){x.fillStyle='#3bc18b';x.font=`700 20px ${F}`;x.fillText('−'+fmt(r.pay)+' അടച്ചു',790,y+26)}x.fillStyle='#fff';x.font=`900 32px ${F}`;x.fillText(fmt(r.b),W-70,y+4);x.textAlign='left';y+=58});
  y+=30;x.font=`600 27px ${F}`;for(const s of lines){let w='',ly=[];for(const wd of s.split(' ')){const t2=w?w+' '+wd:wd;if(x.measureText(t2).width>W-120){ly.push(w);w=wd}else w=t2}ly.push(w);x.fillStyle='#dbe6f5';ly.forEach((l,i)=>x.fillText(l,62,y+30+i*38));y+=ly.length*38+16}
- const o=document.createElement('canvas');o.width=W;o.height=y+30;o.getContext('2d').drawImage(c,0,0);return o}
+ const o=document.createElement('canvas');o.width=W;o.height=Math.min(y+30,H);o.getContext('2d').drawImage(c,0,0);return o}
 function dayText2(d){d=d||today();const TR=teaRows(d);return'☕ *ചായ കണക്ക്*\n'+TR.map(r=>`${pName(r.id)} - ${fmt(r.prev)}${r.c?' + '+fmt(r.c):''}${r.pay?' − '+fmt(r.pay):''} = *${fmt(r.b)}*`).join('\n')}
 /* nila report */
 function nilaData(days_){days_=days_||nilaDays();const d=today(),from=shift(d,-days_),t=curT(),now=standings(t),old=standings(t,from),oR={};old.forEach((r,i)=>oR[r.id]=r);const S=db.settings,minS=S.minStandings||20;
@@ -5035,6 +5040,22 @@ window.predBanner=function(){const me=curUser(),d=today();if(!me||db.tournament.
  return day+rest}})();
 (function(){const ea=window.ensureAppPreds;window.ensureAppPreds=function(dOpt){let ch=ea.apply(this,arguments);try{const d=dOpt||today(),t=curT();if(db.tournament.closed||dayLocked(d))return ch;
  const p=predsOf(t).find(x=>x.kind==='day'&&x.date===d&&x.by==='app');if(p&&!(p.pick&&p.pick.v===2)){const pk=appPick('day',d);if(pk){upsertPred({...p,pick:pk});ch=true}}}catch(e){}return ch}})();
+
+/* ===================== v8.9.4 · WhatsApp / Business chooser ===================== */
+const isAndroid=/Android/i.test(navigator.userAgent||'');
+function waOpen(app,text){const enc=encodeURIComponent(text),wa='https://wa.me/?text='+enc;
+ if(app==='share'&&navigator.share){navigator.share({text}).catch(()=>{});return}
+ let href=wa;if(isAndroid&&(app==='wa'||app==='biz'))href=`intent://send?text=${enc}#Intent;scheme=whatsapp;package=${app==='biz'?'com.whatsapp.w4b':'com.whatsapp'};S.browser_fallback_url=${encodeURIComponent(wa)};end`;
+ const a=document.createElement('a');a.href=href;a.target=isAndroid&&app!=='share'?'_self':'_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+window.waShare=function(text){try{navigator.clipboard&&navigator.clipboard.writeText(text).catch(()=>{})}catch(e){}
+ const mem=LS.get('ludoWaApp');if(mem){waOpen(mem,text);toast('💬 WhatsApp തുറക്കുന്നു · text copy ചെയ്തിട്ടുണ്ട്');return}
+ window._waText=text;let el=$('wachoose');if(el)el.remove();el=document.createElement('div');el.id='wachoose';el.onclick=e=>{if(e.target===el)el.remove()};
+ const opts=[['wa','💬','WhatsApp']].concat(isAndroid?[['biz','💼','WhatsApp Business']]:[]).concat([['share','📤',isAndroid?'മറ്റുള്ളവ (share)':'WhatsApp Business / മറ്റുള്ളവ']]);
+ el.innerHTML=`<div class="wabox"><b>ഏത് app-ലേക്ക് അയക്കണം?</b>${opts.map(([k,i,l])=>`<button onclick="waPick('${k}')">${i} ${l}</button>`).join('')}<label class="small"><input type="checkbox" id="waRem"> ഈ ഫോണിൽ ഇനി ചോദിക്കേണ്ട</label><div class="small muted">Settings → ഈ ഫോൺ-ൽ പിന്നീട് മാറ്റാം · text copy ചെയ്തിട്ടുണ്ട്</div></div>`;document.body.appendChild(el)};
+function waPick(k){const rem=$('waRem')&&$('waRem').checked;if(rem)LS.set('ludoWaApp',k);const el=$('wachoose');if(el)el.remove();waOpen(k,window._waText||'')}
+(function(){const rp=window.renderPhoneCard;window.renderPhoneCard=function(){const r=rp.apply(this,arguments);try{const c=$('phoneCard');if(c&&!c.querySelector('.psWa')){const m=LS.get('ludoWaApp'),L={wa:'💬 WhatsApp',biz:'💼 Business',share:'📤 മറ്റുള്ളവ'};
+ const rows=c.querySelectorAll('.psrow'),last=rows[rows.length-1];const h=`<div class="psrow psWa"><span>💬 WhatsApp text അയക്കുന്നത്</span><select onchange="this.value?LS.set('ludoWaApp',this.value):LS.del?LS.del('ludoWaApp'):localStorage.removeItem('ludoWaApp');toast('✅ സേവ് ചെയ്തു')"><option value="">ഓരോ തവണയും ചോദിക്കുക</option>${Object.entries(L).filter(([k])=>isAndroid||k!=='biz').map(([k,l])=>`<option value="${k}" ${m===k?'selected':''}>${l}</option>`).join('')}</select></div>`;
+ if(last)last.insertAdjacentHTML('afterend',h)}}catch(e){}return r}})();
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
