@@ -351,6 +351,21 @@ body:has(#trollpop) #ashBtn{display:none!important}
 #ashBtn i{font-size:8.5px!important;white-space:nowrap}
 .obsed textarea{width:100%;min-height:70px;font-size:14px;margin:4px 0 8px}
 .ashhead b{white-space:nowrap;font-size:17px!important}
+#pwiz{position:fixed;inset:0;z-index:9000;background:rgba(3,10,25,.72);display:flex;align-items:flex-end;justify-content:center}
+#pwiz .pwbox{width:100%;max-width:560px;max-height:94vh;overflow:auto;background:linear-gradient(160deg,#13264a,#0a1630);border-radius:22px 22px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid #29467a}
+#pwiz .pwhead{display:flex;justify-content:space-between;align-items:center;font-size:16px}#pwiz .pwhead button{background:#0d1f40;border:1px solid #29467a;color:#fff;border-radius:10px;width:38px;height:38px;font-size:16px}
+#pwiz .pwdots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}#pwiz .pwdots i{width:28px;height:6px;border-radius:3px;background:#29467a;cursor:pointer}#pwiz .pwdots i.on{background:#8b7a4a}#pwiz .pwdots i.cur{background:#f3d58a}
+#pwiz .pwn{text-align:center;color:#9fb3d9;font-size:13px}#pwiz .pwq{font-size:21px;font-weight:800;text-align:center;margin-top:8px;line-height:1.35}#pwiz .pws{text-align:center;color:#9fb3d9;font-size:13px;margin-top:6px}
+#pwiz .pwgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+#pwiz .pwp{background:#132b55;border:2px solid #29467a;border-radius:16px;padding:10px 4px;color:#e8eefc;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+#pwiz .pwp .av{width:56px;height:56px;border-radius:50%;font-size:22px;display:flex;align-items:center;justify-content:center;object-fit:cover;color:#fff}
+#pwiz .pwp.on{border-color:#f3d58a;background:#2a3a5c}#pwiz .pwp.on:after{content:'✅';position:absolute;top:4px;right:6px;font-size:15px}
+#pwiz .pwch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}#pwiz .pwch button{background:#132b55;border:2px solid #29467a;border-radius:14px;padding:16px 6px;color:#e8eefc;font-weight:800;font-size:17px}#pwiz .pwch button.on{border-color:#f3d58a;background:#2a3a5c}
+#pwiz .pwfoot{display:flex;justify-content:space-between;margin-top:14px}
+.pwsum{margin-top:10px}.pwsum .row{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid #223d6b;font-size:14px;cursor:pointer}.pwsum .row b{color:#f3d58a;white-space:nowrap}
+.btn.gold{background:linear-gradient(135deg,#f3d58a,#e0b85c);color:#1d1606}
+.pcard2{background:linear-gradient(135deg,#2a2160,#14285a);border:1px solid #6d5bc4;border-radius:16px;padding:12px;margin:0 0 10px}.pcard2 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pfaces{display:flex;align-items:center;gap:2px;margin-bottom:8px}.pfaces .av{width:28px;height:28px;border-radius:50%;font-size:12px;border:2px solid #14285a;margin-right:-6px}.pfaces .small{margin-left:12px}
 </style>
 </head>
 <body>
@@ -592,10 +607,10 @@ body:has(#trollpop) #ashBtn{display:none!important}
   </div>
   <div class="card" id="dangerCard"></div>
   
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.2</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.3</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
-<div class="foot">Ludo Championship Manager · v<span class="appver">8.9.2</span></div>
+<div class="foot">Ludo Championship Manager · v<span class="appver">8.9.3</span></div>
 </div>
 
 <nav class="nav" id="nav">
@@ -1012,7 +1027,7 @@ const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo&&!(ty
    v8.7 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='8.9.2';
+const APP_VERSION='8.9.3';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -2108,6 +2123,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
+ {v:'8.9.3',items:['🔮 പ്രവചനം: ഫോട്ടോയിൽ തൊട്ട് 10 സെക്കൻഡിൽ · മുട്ടരാജാവ്, കൂടുതൽ ജയം, ചായക്കാശ്, കളിയുടെ എണ്ണം + ദിവസവും ഒരു ബോണസ് ചോദ്യം','👤 Player report: കളി, ചായ, food, tournaments, awards, ട്രോൾ, പ്രവചനം, ഹാജർ എല്ലാം ഒരിടത്ത് · വേണ്ടത് ടിക്ക് ചെയ്യാം','📅 കാലയളവ്: അവസാന 3 / 6 മാസം, 1 വർഷം, ഓരോ വർഷവും, 2022 മുതൽ','🎆 വർഷ റിപ്പോർട്ട്: ഓരോരുത്തരുടെയും + ഏത് കാലയളവും','🔥 മികച്ച / മോശം ദിവസം കണക്ക് ശരിയാക്കി']},
  {v:'8.9.2',items:['🏁 Tournament നടക്കുമ്പോൾ എല്ലാവരും റാങ്കിൽ, ലക്ഷ്യങ്ങളും നിലയും ആദ്യ കളി മുതൽ','📜 20 / 30 കളി നിയമം final result-ൽ മാത്രം','▶ Tournament അവസാനിച്ചാൽ അടുത്ത കളി ചേർക്കുമ്പോൾ പുതിയത് സ്വയം തുടങ്ങും','👥 ദിവസത്തെ എൻട്രിയിൽ 3 പേരുടെ പരിശോധന']},
  {v:'8.9.1',items:['🎲 ലുഡോ ആശാൻ: മുഴുവൻ സ്ക്രീൻ, വലിയ അക്ഷരം, മെനു','🏆 “ജയിക്കാൻ ഇനി എന്ത് വേണം?” · 📅 നല്ല ദിവസം / മോശം ദിവസം','🧠 ഓരോരുത്തരെയും കുറിച്ചുള്ള ആശാന്റെ നിരീക്ഷണം + കണക്ക് പരിശോധന','😅 ലുഡോയ്ക്ക് പുറത്തുള്ള ചോദ്യങ്ങൾക്ക് ഉത്തരമില്ല']},
  {v:'8.9.0',items:['🎯 “എത്ര വേണം” ഇനി രണ്ടുപേരും കളിക്കുമ്പോൾ: “5 കളിയിൽ 5 ജയം + Nishu 2 തോൽവി”','🏁 100 കളിയുടെ പരിധിയും തുല്യ % നിയമവും എല്ലാ കണക്കിലും','⚔️ VS-ൽ രണ്ടുപേർക്കും “ഇത്ര കളി, ഇത്ര ജയം”','📅 അവാർഡ് നേടിയ യഥാർത്ഥ ദിവസം']},
@@ -3236,21 +3252,21 @@ function homeExtra(dd){dd=dd||today();let h='';
 (function(){const rh=window.renderHome;window.renderHome=function(){rh.apply(this,arguments);try{homeExtra()}catch(e){}}})();
 
 /* ---------- 🎆 year report ---------- */
-RN.year=function(o){const y=String(o.n&&+o.n>2000?o.n:(today().slice(5)<='01-02'?+today().slice(0,4)-1:today().slice(0,4))),in_=d=>d&&d.slice(0,4)===y;
- const bl=[Bk.t(`🎆 ${y}-ലെ ലുഡോ`,'Ludo Championship · വർഷ റിപ്പോർട്ട്')];
+RN.year=function(o){const isY=!o.n||/^\d{4}$/.test(String(o.n));if(o.pl)return RN.player({id:o.pl,pf:isY?'y'+(o.n||today().slice(0,4)):o.n});const y=isY?String(o.n&&+o.n>2000?o.n:(today().slice(5)<='01-02'?+today().slice(0,4)-1:today().slice(0,4))):(o.n==='all'?'2022 മുതൽ':pfLbl(o.n)||o.n);const[yf,yt]=isY?[y+'-01-01',y+'-12-31']:pfRange(o.n),in_=d=>d&&String(d).slice(0,10)>=yf&&String(d).slice(0,10)<=yt;
+ const bl=[Bk.t(isY?`🎆 ${y}-ലെ ലുഡോ`:`🎆 ${y} · ലുഡോ`,'Ludo Championship · '+(isY?'വർഷ റിപ്പോർട്ട്':'കാലയളവ് റിപ്പോർട്ട്'))];
  const T=allTours().filter(a=>in_(a.end)),W={},F={};T.forEach(a=>{if(a.winner)W[a.winner]=(W[a.winner]||0)+1;(a.last2||[]).forEach(id=>F[id]=(F[id]||0)+1)});
  const P={};let best=null,worst=null,G=0;db.players.forEach(p=>{playerDaily(p.id).forEach(d=>{if(!in_(d.date))return;const r=P[p.id]=P[p.id]||{id:p.id,play:0,loss:0,days:0};r.play+=d.play;r.loss+=d.loss;r.days++;if(d.gap<=1){if(!d.loss&&(!best||d.play>best.play))best={id:p.id,...d};if(!worst||d.loss>worst.loss)worst={id:p.id,...d}}})});
  const rows=Object.values(P).filter(r=>r.play>0).map(r=>({...r,pct:lpct(r.play-r.loss,r.play)})).sort((a,b)=>b.pct-a.pct);G=rows.reduce((n,r)=>n+r.play,0);
  bl.push(Bk.l(`🏁 ${T.length} ടൂർണമെന്റ് · 👥 ${rows.length} പേർ · 🎲 ഏകദേശം ${fmt(Math.round(G/4))} കളി`));
- if(rows.length)bl.push(Bk.s('📊 വർഷത്തെ ജയ ശതമാനം'),Bk.tb(['  ','NAME','കളി','%'],rows.map((r,i)=>[i===rows.length-1&&rows.length>2?'🥚':['🏆','🥈','🥉','🏅','🌟','👍'][i]||'👍',NM(r.id),fmt(r.play),p2(r.pct)]),{align:'llrr',ids:rows.map(r=>r.id),name:1,mark:rows.map((r,i)=>i===0?'gold':'')}));
+ if(rows.length)bl.push(Bk.s(isY?'📊 വർഷത്തെ ജയ ശതമാനം':'📊 ജയ ശതമാനം'),Bk.tb(['  ','NAME','കളി','%'],rows.map((r,i)=>[i===rows.length-1&&rows.length>2?'🥚':['🏆','🥈','🥉','🏅','🌟','👍'][i]||'👍',NM(r.id),fmt(r.play),p2(r.pct)]),{align:'llrr',ids:rows.map(r=>r.id),name:1,mark:rows.map((r,i)=>i===0?'gold':'')}));
  const wl=Object.entries(W).sort((a,b)=>b[1]-a[1]);if(wl.length)bl.push(Bk.s('🏆 ടൂർണമെന്റ് ജേതാക്കൾ'),Bk.l(wl.map(([id,n])=>`${NM(id)} ${n}×`).join(' · ')));
  const fl=Object.entries(F).sort((a,b)=>b[1]-a[1]);if(fl.length)bl.push(Bk.l(`🍛 Food zone: ${fl.map(([id,n])=>`${NM(id)} ${n}×`).join(' · ')}`));
  try{const L=spLedger().filter(x=>in_(x.d)),m={};L.forEach(x=>{const r=m[x.id]=m[x.id]||{tea:0,food:0};r[x.tp]+=x.v});const sl=Object.entries(m).map(([id,v])=>({id,...v,t:v.tea+v.food})).sort((a,b)=>b.t-a.t);
-  if(sl.length){const tt=sl.reduce((n,r)=>n+r.t,0);bl.push(Bk.s('💸 വർഷത്തെ ചിലവ്'),Bk.l(`☕ ₹${fmt(sl.reduce((n,r)=>n+r.tea,0))} + 🍛 ₹${fmt(sl.reduce((n,r)=>n+r.food,0))} = *₹${fmt(tt)}* (${spBiri(tt)} ബിരിയാണി 🍗)`),Bk.l(`🏧 വർഷത്തിന്റെ ATM: *${NM(sl[0].id)}* ₹${fmt(sl[0].t)}${spIsEst(sl[0].id)?' (≈)':''}`))}}catch(e){}
+  if(sl.length){const tt=sl.reduce((n,r)=>n+r.t,0);bl.push(Bk.s(isY?'💸 വർഷത്തെ ചിലവ്':'💸 ചിലവ്'),Bk.l(`☕ ₹${fmt(sl.reduce((n,r)=>n+r.tea,0))} + 🍛 ₹${fmt(sl.reduce((n,r)=>n+r.food,0))} = *₹${fmt(tt)}* (${spBiri(tt)} ബിരിയാണി 🍗)`),Bk.l(`🏧 ${isY?'വർഷത്തിന്റെ':'ഈ കാലയളവിന്റെ'} ATM: *${NM(sl[0].id)}* ₹${fmt(sl[0].t)}${spIsEst(sl[0].id)?' (≈)':''}`))}}catch(e){}
  if(best)bl.push(Bk.s('⭐ ഓർമ്മയിലെ ദിവസങ്ങൾ'),Bk.l(`🌟 മികച്ച ദിവസം: *${NM(best.id)}* ${dmy(best.date)} — ${best.play} കളി, ഒരു തോൽവിയുമില്ല`));
  if(worst&&worst.loss)bl.push(Bk.l(`😵 കഠിന ദിവസം: *${NM(worst.id)}* ${dmy(worst.date)} — ${worst.loss} തോൽവി 😂`));
  try{const bc={};db.players.forEach(p=>BADGES.forEach(b=>{(badgeWhen(p.id,b.id)||[]).forEach(w=>{if(w&&in_(w.date))bc[p.id]=(bc[p.id]||0)+1})}));const bx=Object.entries(bc).sort((a,b)=>b[1]-a[1]);if(bx.length)bl.push(Bk.l(`🎖️ ഈ വർഷം കൂടുതൽ ബാഡ്ജ്: *${NM(bx[0][0])}* (${bx[0][1]})${bx[1]?' · '+NM(bx[1][0])+' ('+bx[1][1]+')':''}`))}catch(e){}
- if(rows.length){const top=rows[0],egg=rows[rows.length-1];bl.push(Bk.g(),Bk.l(`🎉 ${pName(top.id)}-ന് ${y}-ലെ കിരീടം, ${pName(egg.id)}-ന് ${y}-ലെ മുട്ട 🥚 — പുതുവർഷത്തിൽ കളി മാറുമോ? 😂`),Bk.l(`🎆 എല്ലാവർക്കും പുതുവത്സരാശംസകൾ! ${+y+1}-ൽ കാണാം 🎲`))}
+ if(rows.length){const top=rows[0],egg=rows[rows.length-1];bl.push(Bk.g(),...(isY?[Bk.l(`🎉 ${pName(top.id)}-ന് ${y}-ലെ കിരീടം, ${pName(egg.id)}-ന് ${y}-ലെ മുട്ട 🥚 — പുതുവർഷത്തിൽ കളി മാറുമോ? 😂`),Bk.l(`🎆 എല്ലാവർക്കും പുതുവത്സരാശംസകൾ! ${+y+1}-ൽ കാണാം 🎲`)]:[Bk.l(`🎉 ${y}: കിരീടം ${pName(top.id)}-ന്, മുട്ട 🥚 ${pName(egg.id)}-ന് 😂`)]))}
  return bl};
 RKEYS.includes('year')||RKEYS.push('year');R.year=o=>blocksText(RN.year(o));
 
@@ -3843,7 +3859,7 @@ function roastCount(){return RO_OPEN.length*RO_PUNCH.length}
 (function(){try{const extra=[];for(let i=0;i<RO_OPEN.length;i+=2)for(let j=0;j<RO_PUNCH.length;j+=3)extra.push(RO_OPEN[i]+' ('+'{l} തോൽവി), '+RO_PUNCH[j]);DAYG.lose.push(...extra.slice(0,120))}catch(e){}})();
 
 /* ===================== v8.7 report filters ===================== */
-const PF_KEYS=()=>{const y=new Date().getFullYear(),o=[['all','🏛️ എക്കാലവും'],['ty','ഈ വർഷം'],['ly','കഴിഞ്ഞ വർഷം']];for(let Y=y-2;Y>=2022;Y--)o.push(['y'+Y,Y+' വർഷം']);o.push(['tm','ഈ മാസം'],['lm','കഴിഞ്ഞ മാസം'],['tw','ഈ ആഴ്ച']);return o};
+const PF_KEYS=()=>{const y=new Date().getFullYear(),o=[['all','🏛️ എക്കാലവും'],['l3m','അവസാന 3 മാസം'],['l6m','അവസാന 6 മാസം'],['l1y','അവസാന 1 വർഷം'],['ty','ഈ വർഷം ('+y+')'],['ly','കഴിഞ്ഞ വർഷം ('+(y-1)+')']];for(let Y=y-2;Y>=2022;Y--)o.push(['y'+Y,Y+' വർഷം']);o.push(['tm','ഈ മാസം'],['lm','കഴിഞ്ഞ മാസം'],['tw','ഈ ആഴ്ച']);return o};
 const pfLbl=k=>(PF_KEYS().find(x=>x[0]===k)||[])[1]||'';
 const pfRange=k=>k==='all'||!k?['2000-01-01','2999-12-31']:apRange(k);
 function pfSel(v,def){v=v||def||'all';return`<div><label>📅 കാലയളവ്</label><select id="ro-pf">${PF_KEYS().map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l}</option>`).join('')}</select></div>`}
@@ -4866,6 +4882,159 @@ function threeCheck(players){const S=db.settings,mp=S.minPlayers||3,ps=players.f
  }
  return ce.apply(this,arguments)}})();
 (function(){const ra=window.renderAdd;window.renderAdd=function(){const r=ra.apply(this,arguments);try{if(db.tournament.closed){const w=$('closedWarn');if(w)w.innerHTML=`<div class="notice">🏁 ${ord(curT())} tournament അവസാനിച്ചു. അടുത്ത കളി സേവ് ചെയ്യുമ്പോൾ ${ord(curT()+1)} സ്വയം തുടങ്ങും (ഒരു ചോദ്യം ചോദിക്കും).</div>`}}catch(_){}return r}})();
+
+/* ===================== v8.9.3 · tap predictions · full player report · periods · best/worst day ===================== */
+/* ---------- periods ---------- */
+(function(){const ar=window.apRange;window.apRange=function(k){const d=new Date(),y=d.getFullYear(),m=d.getMonth(),dd=d.getDate();
+ const back=n=>ymd(new Date(y,m-n,dd+1));
+ if(k==='l3m')return[back(3),today()];if(k==='l6m')return[back(6),today()];if(k==='l1y')return[back(12),today()];
+ return ar.apply(this,arguments)}})();
+
+/* ---------- best / worst day (ties → more games) ---------- */
+function dayPick(id,f,t){const D=playerDaily(id).filter(x=>x.date>=f&&x.date<=t&&x.play>0&&(x.gap==null||x.gap<=1)).map(x=>({...x,w:x.play-x.loss,pc:100*(x.play-x.loss)/x.play}));
+ const E=D.filter(x=>x.play>=5);
+ return{n:D.length,
+  best:E.slice().sort((a,b)=>b.pc-a.pc||b.play-a.play)[0],worst:E.slice().sort((a,b)=>a.pc-b.pc||b.play-a.play)[0],
+  mostW:D.slice().sort((a,b)=>b.w-a.w||a.loss-b.loss)[0],mostL:D.slice().sort((a,b)=>b.loss-a.loss||a.w-b.w)[0]}}
+function dayLines(id,f,t){const p=dayPick(id,f,t),L=[];if(!p.n)return L;const s=x=>`${x.w}/${x.play} · ${dmy(x.date)}`;
+ if(p.best)L.push(Bk.l(`🔥 മികച്ച ദിവസം: *${s(p.best)}*${p.best.loss===0?' · ഒരു തോൽവിയുമില്ല':''}`));
+ if(p.mostW&&p.mostW.w>0&&(!p.best||p.mostW.date!==p.best.date))L.push(Bk.l(`💪 ഒരു ദിവസം കൂടുതൽ ജയം: *${p.mostW.w}* ജയം (${p.mostW.play} കളി) · ${dmy(p.mostW.date)}`));
+ if(p.worst&&(!p.best||p.worst.date!==p.best.date))L.push(Bk.l(`🥴 മോശം ദിവസം: *${s(p.worst)}*`));
+ if(p.mostL&&p.mostL.loss>0&&(!p.worst||p.mostL.date!==p.worst.date))L.push(Bk.l(`😱 ഒരു ദിവസം കൂടുതൽ തോൽവി: *${p.mostL.loss}* തോൽവി (${p.mostL.play} കളി) · ${dmy(p.mostL.date)}`));
+ return L}
+
+/* ---------- 👤 player report: everything in one place ---------- */
+const PL_SEC=[['game','🎲 കളി'],['tour','🏁 Tournaments'],['tea','☕ ചായ'],['food','🍛 Food'],['aw','🏅 Awards'],['troll','😂 ട്രോൾ'],['pred','🔮 പ്രവചനം'],['days','📅 ദിവസങ്ങൾ'],['att','🙋 ഹാജർ']];
+function plRangeOf(o){const pf=o.pf||'all';const[f,t]=pfRange(pf);return{pf,f:pf==='all'?'2000-01-01':f,t:t>today()?today():t,all:pf==='all',lbl:pf==='all'?'2022 മുതൽ':(/^y\d{4}$/.test(pf)?pf.slice(1)+' വർഷം':pfLbl(pf))}}
+function plSpend(id,f,t,tp){let L=[];try{L=spLedger().filter(x=>x.tp===tp&&String(x.d)>=f&&String(x.d)<=t)}catch(e){return null}
+ const by={};L.forEach(x=>{by[x.id]=(by[x.id]||0)+x.v});const mine=L.filter(x=>x.id===id),tot=mine.reduce((n,x)=>n+x.v,0);
+ const days=new Set(mine.map(x=>x.d)).size,big=mine.slice().sort((a,b)=>b.v-a.v)[0],rk=Object.entries(by).sort((a,b)=>b[1]-a[1]).findIndex(([k])=>k===id);
+ return{tot,days,big,rk:rk<0?null:rk+1,of:Object.keys(by).length,all:Object.values(by).reduce((n,v)=>n+v,0)}}
+RN.player=function(o){o=o||{};const id=o.id||db.players[0].id,d=profileData(id),c=d.car,R=plRangeOf(o),S=new Set(o.sec&&o.sec.length?o.sec:PL_SEC.map(x=>x[0]));
+ const bl=[Bk.t(`👤 ${NM(id)}`,'Player report · '+R.lbl)];
+ if(S.has('game')){bl.push(Bk.s('🎲 കളി · '+R.lbl));
+  if(R.all){if(c)bl.push(Bk.l(`🎲 Career: *${fmt(c.play)}* കളി · ${fmt(c.win)} ജയം · ${fmt(c.loss)} തോൽവി`),Bk.l(`📈 Win %: *${p2(c.winPct)}%*`))}
+  else{const r=rangeStats(id,R.f,R.t);if(r.P){const rows=db.players.map(p=>{const x=rangeStats(p.id,R.f,R.t);return{id:p.id,P:x.P,wp:x.P?100*(x.P-x.L)/x.P:0}}).filter(x=>x.P>0).sort((a,b)=>b.wp-a.wp||b.P-a.P),rk=rows.findIndex(x=>x.id===id)+1;
+    bl.push(Bk.l(`🎲 ${fmt(r.P)} കളി · ✅ ${fmt(r.P-r.L)} · ❌ ${fmt(r.L)} · *${p2(100*(r.P-r.L)/r.P)}%*`),Bk.l(`📊 ഗ്രൂപ്പിൽ: *#${rk}* / ${rows.length}`));
+    if(c)bl.push(Bk.l(`🏛️ Career: ${fmt(c.play)} കളി · ${p2(c.winPct)}%`))}else bl.push(Bk.l('ഈ കാലയളവിൽ കളി ഇല്ല'))}
+  if(d.cur&&!db.tournament.closed)bl.push(Bk.l(`🎯 ഇപ്പോൾ (${ord(curT())}): ${d.cur.play}-${d.cur.loss} = *${p2(d.cur.winPct)}%* · #${d.cur.rank}`));
+  bl.push(...dayLines(id,R.f,R.t))}
+ if(S.has('tour')){const T=d.tours.filter(x=>{const a=allTours().find(z=>z.no===x.no);const e=a&&String(a.end||a.start||'');return R.all||(e>=R.f&&e<=R.t)});
+  if(T.length){const W=T.filter(x=>x.won),F=T.filter(x=>x.l2);bl.push(Bk.s('🏁 Tournaments · '+R.lbl),Bk.l(`🏆 ജയം: *${W.length}* / ${T.length}${W.length?' · '+W.slice(-8).map(x=>ord(x.no)).join(', '):''}`),Bk.l(`🍛 Food zone: *${F.length}* / ${T.length} (${p2(100*F.length/T.length)}%)${F.length?' · '+F.slice(-8).map(x=>ord(x.no)).join(', '):''}`));
+   const bt=T.slice().sort((a,b)=>b.winPct-a.winPct)[0],wt=T.slice().sort((a,b)=>a.winPct-b.winPct)[0];if(T.length>1)bl.push(Bk.l(`⭐ മികച്ചത്: ${ord(bt.no)} · ${p2(bt.winPct)}% · 🥚 മോശം: ${ord(wt.no)} · ${p2(wt.winPct)}%`));
+   const r=T.slice(-8).reverse();bl.push(Bk.tb(['T','P','L','WIN%','#'],r.map(t=>[ord(t.no),t.play,t.loss,p2(t.winPct),t.rank+'/'+t.of]),{align:'lrrrr',mark:r.map(t=>t.won?'gold':t.l2?'red':'')}))}}
+ const spend=[];[['tea','☕ ചായ'],['food','🍛 Food']].forEach(([tp,lb])=>{if(!S.has(tp))return;const s=plSpend(id,R.f,R.t,tp);if(!s)return;spend.push(s.tot);
+  bl.push(Bk.s(lb+' · '+R.lbl));if(!s.tot){bl.push(Bk.l(`${lb}: ഈ കാലയളവിൽ ഒന്നും കൊടുത്തില്ല 😎`));return}
+  bl.push(Bk.l(`💸 ആകെ: *₹${fmt(s.tot)}* · ${s.days} ദിവസം${s.rk?` · ഗ്രൂപ്പിൽ #${s.rk}/${s.of}`:''}`));if(s.big)bl.push(Bk.l(`🧾 വലിയ ബില്ല്: ₹${fmt(s.big.v)} · ${dmy(s.big.d)}`));if(s.all)bl.push(Bk.l(`📊 ഗ്രൂപ്പിന്റെ ആകെ ₹${fmt(s.all)}-ൽ ${p2(100*s.tot/s.all)}%`))});
+ if(spend.length===2&&spend[0]+spend[1]>0)bl.push(Bk.l(`🧮 ആകെ ചെലവ് = ☕ + 🍛 = *₹${fmt(spend[0]+spend[1])}*${typeof spBiri==='function'?` (${spBiri(spend[0]+spend[1])} ബിരിയാണി 🍗)`:''}`));
+ let FL=[];try{FL=featList().filter(x=>x.pl===id&&(R.all||(String(x.date)>=R.f&&String(x.date)<=R.t)))}catch(e){}
+ if(S.has('aw')){const G=FL.filter(x=>!isTrollFeat(x));bl.push(Bk.s('🏅 Awards · badges · records'));
+  if(!G.length)bl.push(Bk.l('ഈ കാലയളവിൽ ഇല്ല'));else{const n=k=>G.filter(x=>x.kind===k).length;bl.push(Bk.l(`🏆 ${n('champion')} · 🎖️ badge ${n('badge')} · 📈 record ${n('record')} · 🏅 award ${G.length-n('champion')-n('badge')-n('record')}`));
+   G.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8).forEach(x=>bl.push(Bk.l(`${x.ic||'⭐'} ${x.title} · ${dmy(x.date)}`)))}}
+ if(S.has('troll')){const B=FL.filter(x=>isTrollFeat(x));bl.push(Bk.s('😂 ട്രോൾ records'));if(!B.length)bl.push(Bk.l('ഈ കാലയളവിൽ ട്രോൾ ഇല്ല 😇'));else{bl.push(Bk.l(`😬 ${B.length} ട്രോൾ`));B.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,6).forEach(x=>bl.push(Bk.l(`${x.ic||'😬'} ${x.title} · ${dmy(x.date)}`)))}}
+ if(S.has('pred')){const P=(db.preds||[]).filter(p=>p.by===id&&(p.kind==='day'?(R.all||(p.date>=R.f&&p.date<=R.t)):(()=>{const a=allTours().find(z=>z.no===p.t);const e=a&&String(a.end||'');return e&&(R.all||(e>=R.f&&e<=R.t))})()));
+  let pts=0,n=0,ok=0;P.forEach(p=>{const s=scorePred(p);if(s){pts+=s.pts;n++;if(s.pts>0)ok++}});bl.push(Bk.s('🔮 പ്രവചനം'));bl.push(Bk.l(n?`🔮 ${n} പ്രവചനം · *${pts}* പോയിന്റ് · ${ok} എണ്ണത്തിൽ പോയിന്റ്`:'ഈ കാലയളവിൽ പ്രവചനം ഇല്ല'))}
+ if(S.has('days')){const DN=['ഞായർ','തിങ്കൾ','ചൊവ്വ','ബുധൻ','വ്യാഴം','വെള്ളി','ശനി'],w=DN.map(()=>[0,0,0]),mo={};
+  playerDaily(id).filter(x=>x.date>=R.f&&x.date<=R.t&&x.play>0&&(x.gap==null||x.gap<=1)).forEach(x=>{const k=new Date(x.date+'T12:00').getDay();w[k][0]+=x.play;w[k][1]+=x.loss;w[k][2]++;const m=x.date.slice(0,7);mo[m]=mo[m]||[0,0];mo[m][0]+=x.play;mo[m][1]+=x.loss});
+  const W=w.map(([p,l,n],i)=>({k:DN[i],p,n,pc:p?100*(p-l)/p:0})).filter(x=>x.n>=3).sort((a,b)=>b.pc-a.pc),M=Object.entries(mo).map(([k,[p,l]])=>({k,p,pc:100*(p-l)/p})).filter(x=>x.p>=20).sort((a,b)=>b.pc-a.pc);
+  if(W.length>1||M.length>1){bl.push(Bk.s('📅 നല്ല / മോശം ദിവസങ്ങൾ'));if(W.length>1)bl.push(Bk.l(`📅 ആഴ്ചയിൽ: 🔥 *${W[0].k}* ${p2(W[0].pc)}% · 🥶 *${W.at(-1).k}* ${p2(W.at(-1).pc)}%`));
+   if(M.length>1){const mn=k=>{const[y,m]=k.split('-');return(typeof ML_MON!=='undefined'?ML_MON[+m-1]:m)+' '+y};bl.push(Bk.l(`🗓️ മാസം: 🔥 *${mn(M[0].k)}* ${p2(M[0].pc)}% · 🥶 *${mn(M.at(-1).k)}* ${p2(M.at(-1).pc)}%`))}}}
+ if(S.has('att')){const N=(db.notices||[]).filter(x=>x.by===id&&(R.all||(x.date>=R.f&&x.date<=R.t))),c3=k=>N.filter(x=>x.type===k).length,pd=playerDaily(id).filter(x=>x.date>=R.f&&x.date<=R.t&&x.play>0).length;
+  bl.push(Bk.s('🙋 ഹാജർ'),Bk.l(`🎲 കളിച്ച ദിവസം: *${pd}*`));if(N.length)bl.push(Bk.l(`✅ വരും ${c3('in')} · ❌ ഇല്ല ${c3('out')} · ⏰ വൈകും ${c3('late')}`))}
+ return bl};
+R.player=o=>blocksText(RN.player(o||{}));
+(function(){const ro=window.repOptsHtml;window.repOptsHtml=function(type,o){o=o||{};let h=ro.apply(this,arguments)||'';
+ if(type==='player'){const S=new Set(o.sec&&o.sec.length?o.sec:PL_SEC.map(x=>x[0]));h+=`<div style="grid-column:1/-1"><label>✅ റിപ്പോർട്ടിൽ വേണ്ടത്</label><div class="chips">${PL_SEC.map(([k,l])=>`<label class="chip ${S.has(k)?'on':''}" style="cursor:pointer"><input type="checkbox" class="ro-sec" value="${k}" ${S.has(k)?'checked':''} style="display:none">${l}</label>`).join('')}</div></div>`}
+ if(type==='year'){const ys=[...new Set(allTours().map(a=>(a.end||'').slice(0,4)).filter(Boolean))].sort().reverse(),cy=String(o.n||ys[0]);
+  h=`<div><label>📅 കാലയളവ്</label><select id="ro-n">${ys.map(y=>`<option value="${y}" ${cy===y?'selected':''}>${y}</option>`).join('')}${[['l3m','അവസാന 3 മാസം'],['l6m','അവസാന 6 മാസം'],['l1y','അവസാന 1 വർഷം'],['all','🏛️ 2022 മുതൽ']].map(([k,l])=>`<option value="${k}" ${cy===k?'selected':''}>${l}</option>`).join('')}</select></div>`+
+   `<div><label>👤 ആരുടെ</label><select id="ro-pl"><option value="">👥 എല്ലാവരും</option>${db.players.map(p=>`<option value="${p.id}" ${o.pl===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`}
+ return h}})();
+(function(){const rd=window.readOpts;window.readOpts=function(){const o=rd.apply(this,arguments)||{};const cs=[...document.querySelectorAll('.ro-sec')];if(cs.length){o.sec=cs.filter(x=>x.checked).map(x=>x.value);cs.forEach(x=>x.parentElement.classList.toggle('on',x.checked))}
+ const n=$('ro-n');if(n&&curRep&&curRep.type==='year')o.n=n.value;const pl=$('ro-pl');if(pl&&curRep&&curRep.type==='year')o.pl=pl.value;return o}})();
+
+/* ---------- 🔮 tap-to-predict ---------- */
+const PB_Q=[['nolose','😎','ഇന്ന് ഒരു കളിയും തോൽക്കാത്ത ആൾ ഉണ്ടാകുമോ?','yn'],['lead','👑','ഇന്ന് ഒന്നാം സ്ഥാനം കൈ മാറുമോ?','yn'],['fz','🍛','ഇന്ന് food zone-ൽ ആരെങ്കിലും മാറുമോ?','yn'],
+ ['mostp','🏃','ഇന്ന് ഏറ്റവും കൂടുതൽ കളി കളിക്കുന്നത് ആര്?','pl'],['first','🎯','ആദ്യ കളിയിൽ തോൽക്കുന്നത് ആര്?','pl'],['s3','😩','ഇന്ന് ആർക്കെങ്കിലും തുടർച്ചയായി 3 തോൽവി വരുമോ?','yn']];
+const GR=[[1,'10 വരെ'],[2,'11 – 20'],[3,'21 – 30'],[4,'30+']],grOf=g=>g<=10?1:g<=20?2:g<=30?3:4;
+function bonusOf(d){return PB_Q[Math.floor(sRand('bq'+d)*PB_Q.length)%PB_Q.length]}
+function pdQs(d){const b=bonusOf(d);return[{k:'most',ic:'🥚',q:'ഇന്നത്തെ മുട്ടരാജാവ് ആര്?',s:'ഇന്ന് ഏറ്റവും കൂടുതൽ തോൽക്കുന്നത്',t:'pl'},{k:'win',ic:'🏆',q:'ഇന്ന് ഏറ്റവും കൂടുതൽ ജയിക്കുന്നത് ആര്?',t:'pl'},
+ {k:'tea',ic:'💸',q:'ഇന്ന് ചായക്കാശ് കൂടുതൽ കൊടുക്കുന്നത് ആര്?',s:'അന്ന് ചായ app-ൽ ചേർത്താൽ മാത്രം പോയിന്റ്',t:'pl'},{k:'gr',ic:'🎲',q:'ഇന്ന് എത്ര കളി?',t:'ch',opts:GR},
+ {k:'bx',bq:b[0],ic:b[1],q:b[2],s:'⭐ ഇന്നത്തെ ബോണസ് ചോദ്യം',t:b[3]==='yn'?'ch':'pl',opts:b[3]==='yn'?[['yes','അതെ'],['no','ഇല്ല']]:null}]}
+function ptQs(){return[{k:'winner',ic:'🏆',q:ord(curT())+' tournament ജേതാവ് ആര്?',t:'pl'},{k:'food',ic:'🍛',q:'Food zone-ൽ വീഴുന്ന 2 പേർ?',s:'2 പേരെ തൊടുക',t:'pl2'},{k:'first100',ic:'💯',q:'ആദ്യം 100 കളി എത്തുന്നത് ആര്?',t:'pl'},{k:'end',ic:'📅',q:'Tournament എന്ന് അവസാനിക്കും?',s:'±1 ദിവസം ശരിയായാൽ പോയിന്റ്',t:'date'}]}
+let _pw=null;
+function predWizard(kind){if(!guard('notice'))return;const me=curUser();if(!me)return userMenu();const d=today(),t=curT();kind=kind||'day';
+ if(kind==='day'&&dayLocked(d))return uiAlert('ഇന്നത്തെ ആദ്യ കളി ചേർത്തുകഴിഞ്ഞു. പ്രവചനം lock ആയി 🔒');if(kind==='tour'&&!tourOpen())return uiAlert('Tournament പ്രവചനം lock ആയി 🔒');
+ const old=predsOf(t).find(p=>p.kind===kind&&p.by===me&&(kind==='tour'||p.date===d));const qs=kind==='day'?pdQs(d):ptQs();
+ const pick={};if(old&&old.pick&&(kind==='tour'||old.pick.v===2))Object.assign(pick,old.pick);if(kind==='day'&&pick.bq!==qs[4].bq){delete pick.bx}
+ _pw={kind,qs,step:0,pick,d,t};pwRender()}
+function pwYesterday(){const me=curUser(),d=today(),y=(db.preds||[]).filter(p=>p.kind==='day'&&p.by===me&&p.date<d&&p.pick&&p.pick.v===2).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ if(!y)return uiAlert('ഇന്നലത്തെ പുതിയ രീതിയിലുള്ള പ്രവചനം ഇല്ല. ഒരിക്കൽ ഉത്തരം കൊടുക്കൂ 🙂');predWizard('day');['most','win','tea','gr'].forEach(k=>{if(y.pick[k]!=null)_pw.pick[k]=y.pick[k]});_pw.step=4;pwRender()}
+function pwClose(){const e=$('pwiz');if(e)e.remove();_pw=null}
+function pwPick(v){const q=_pw.qs[_pw.step];if(q.t==='pl2'){const a=_pw.pick[q.k]||[];_pw.pick[q.k]=a.includes(v)?a.filter(x=>x!==v):a.concat(v).slice(-2);if(_pw.pick[q.k].length<2)return pwRender()}else _pw.pick[q.k]=v;
+ if(q.k==='bx')_pw.pick.bq=q.bq;setTimeout(()=>{if(!_pw)return;_pw.step=Math.min(_pw.qs.length,_pw.step+1);pwRender()},q.t==='pl2'?250:180);pwRender()}
+function pwGo(i){_pw.step=i;pwRender()}
+function pwLabel(q,v){if(v==null||v===''||(Array.isArray(v)&&!v.length))return'—';if(q.t==='pl')return pName(v);if(q.t==='pl2')return v.map(pName).join(', ');if(q.t==='date')return dmy(v);return((q.opts||[]).find(o=>String(o[0])===String(v))||[])[1]||v}
+function pwRender(){if(!_pw)return;let el=$('pwiz');if(!el){el=document.createElement('div');el.id='pwiz';el.onclick=e=>{if(e.target===el)pwClose()};document.body.appendChild(el)}
+ const{qs,step,pick}=_pw,act=db.players.slice().sort((a,b)=>(b.active?1:0)-(a.active?1:0)),dots=`<div class="pwdots">${qs.map((q,i)=>`<i class="${i<step||pick[q.k]!=null&&i!==step?'on':''} ${i===step?'cur':''}" onclick="pwGo(${i})"></i>`).join('')}</div>`;let body='';
+ if(step<qs.length){const q=qs[step],v=pick[q.k];
+  body=`${dots}<div class="pwn">${step+1} / ${qs.length}</div><div class="pwq">${q.ic} ${q.q}</div>${q.s?`<div class="pws">${q.s}</div>`:''}`;
+  if(q.t==='pl'||q.t==='pl2')body+=`<div class="pwgrid">${act.map(p=>{const on=q.t==='pl2'?(v||[]).includes(p.id):v===p.id;return`<button class="pwp ${on?'on':''}" onclick="pwPick('${p.id}')">${av(p.id,'lg')}<span>${esc(p.name)}</span></button>`}).join('')}</div>`;
+  else if(q.t==='ch')body+=`<div class="pwch">${q.opts.map(([k,l])=>`<button class="${String(v)===String(k)?'on':''}" onclick="pwPick(${typeof k==='number'?k:`'${k}'`})">${l}</button>`).join('')}</div>`;
+  else if(q.t==='date'){const ap=(predsOf(_pw.t).find(p=>p.kind==='tour'&&p.by==='app')||{}).pick;body+=`<input type="date" id="pw-date" value="${v||(ap&&ap.end)||''}" style="width:100%;font-size:18px;margin-top:16px"><button class="btn block" style="margin-top:12px" onclick="const x=$('pw-date').value;if(!x)return;_pw.pick.end=x;_pw.step++;pwRender()">അടുത്തത് ›</button>`}
+  body+=`<div class="pwfoot">${step>0?`<button class="btn sec sm" onclick="pwGo(${step-1})">‹ പിന്നോട്ട്</button>`:'<span></span>'}${q.k==='bx'||q.t==='date'?'':''}<button class="btn sec sm" onclick="pwGo(${qs.length})">സംഗ്രഹം ›</button></div>`}
+ else{const miss=qs.filter(q=>q.k!=='bx'&&(pick[q.k]==null||(q.t==='pl2'&&(pick[q.k]||[]).length<2)));
+  body=`${dots}<div class="pwq">📝 നിന്റെ പ്രവചനം</div><div class="pwsum">${qs.map((q,i)=>`<div class="row" onclick="pwGo(${i})"><span>${q.ic} ${q.k==='bx'?'⭐ ':''}${esc(q.q.replace(/\?$/,''))}</span><b>${esc(pwLabel(q,pick[q.k]))}</b></div>`).join('')}</div>
+  ${miss.length?`<div class="pws">ഇനിയും ഉത്തരം വേണം: ${miss.map(q=>q.ic).join(' ')}</div>`:''}<button class="btn block gold" style="margin-top:12px" ${miss.length?'disabled':''} onclick="pwSave()">✅ സേവ് ചെയ്യുക</button>
+  <div class="pws">ആദ്യ കളി ചേർക്കുന്നത് വരെ മാറ്റാം · ഓരോ വരിയിലും തൊട്ടാൽ ആ ചോദ്യം മാറ്റാം</div>`}
+ el.innerHTML=`<div class="pwbox"><div class="pwhead"><b>🔮 ${_pw.kind==='day'?'ഇന്നത്തെ പ്രവചനം · '+dmy(_pw.d):ord(_pw.t)+' Tournament പ്രവചനം'}</b><button onclick="pwClose()">✕</button></div>${body}</div>`}
+function pwSave(){if(!_pw)return;const me=curUser(),{kind,pick,d,t}=_pw;if(kind==='day'){if(dayLocked(d)){pwClose();return uiAlert('ആദ്യ കളി ചേർത്തുകഴിഞ്ഞു. പ്രവചനം lock ആയി 🔒')}
+  upsertPred({id:`p_${t}_day_${d}_${me}`,t,kind:'day',date:d,by:me,at:new Date().toISOString(),pick:{...pick,v:2}});addLog('🔮 ദിവസ പ്രവചനം',pName(me))}
+ else{if(!tourOpen()){pwClose();return uiAlert('Tournament പ്രവചനം lock ആയി 🔒')}upsertPred({id:`p_${t}_tour__${me}`,t,kind:'tour',date:'',by:me,at:new Date().toISOString(),pick:{winner:pick.winner,food:(pick.food||[]).slice(0,2),first100:pick.first100,end:pick.end}});addLog('🔮 Tournament പ്രവചനം',pName(me))}
+ pwClose();save();toast('🔮 പ്രവചനം സേവ് ചെയ്തു · ആദ്യ കളി വരെ മാറ്റാം')}
+/* actual results for the new questions */
+function dayActual2(d){const a=dayActual(d);if(!a)return null;const t=tourOnDate(d),dd=dayDelta(d).rows.filter(r=>r.play>0),mx=(f)=>{const m=Math.max(0,...dd.map(f));return m>0?dd.filter(r=>f(r)===m).map(r=>r.id):[]};
+ const out={most:a.most,win:mx(r=>r.play-r.loss),mostp:mx(r=>r.play),gr:grOf(a.games),games:a.games,tea:null,first:null,nolose:dd.some(r=>r.loss===0)?'yes':'no',lead:null,fz:null,s3:null};
+ try{const T=spLedger().filter(x=>x.tp==='tea'&&x.d===d),by={};T.forEach(x=>by[x.id]=(by[x.id]||0)+x.v);const m=Math.max(0,...Object.values(by));if(m>0)out.tea=Object.keys(by).filter(k=>by[k]===m)}catch(e){}
+ const ms=db.entries.filter(e=>e.date===d&&e.t===t&&e.kind==='match').sort((x,y)=>(x.created||0)-(y.created||0));
+ if(ms.length){out.first=a.first;const run={};let hit=false;ms.forEach(e=>e.players.forEach(x=>{run[x.id]=+x.loss?(run[x.id]||0)+1:0;if(run[x.id]>=3)hit=true}));out.s3=hit?'yes':'no'}
+ try{const b=standings(t,shift(d,-1)),n=standings(t,d);if(b.length>=3&&n.length>=3){out.lead=b[0].id!==n[0].id?'yes':'no';const ds=r=>r.filter(x=>x.danger).map(x=>x.id).sort().join();out.fz=ds(b)!==ds(n)?'yes':'no'}}catch(e){}
+ return out}
+(function(){const sp=window.scorePred;window.scorePred=function(p){if(!(p&&p.kind==='day'&&p.pick&&p.pick.v===2))return sp.apply(this,arguments);
+ const td=today();if(p.date>td)return null;const a=dayActual2(p.date);if(!a)return p.date<td?{pts:0,det:{},prov:false,max:0}:null;let pts=0,max=0;const det={};
+ const chk=(k,act,w)=>{if(act==null){det[k]=null;return}max+=w;const ok=Array.isArray(act)?act.includes(p.pick[k]):String(act)===String(p.pick[k]);det[k]=ok;if(ok)pts+=w};
+ chk('most',a.most,PTS.day);chk('win',a.win,PTS.day);chk('tea',a.tea,PTS.day);chk('gr',a.gr,PTS.games);if(p.pick.bq)chk('bx',a[p.pick.bq],PTS.day);
+ return{pts,det,a,max,prov:p.date===td}}})();
+(function(){const ap=window.appPick;window.appPick=function(kind,d){const r=ap.apply(this,arguments);if(kind!=='day'||!r)return r;d=d||today();const b=bonusOf(d);
+ let tea=r.most;try{const by={},f=shift(today(),-60);spLedger().filter(x=>x.tp==='tea'&&x.d>=f).forEach(x=>by[x.id]=(by[x.id]||0)+x.v);const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];if(top&&db.players.some(p=>p.id===top[0]&&p.active))tea=top[0]}catch(e){}
+ return{...r,v:2,win:r.star,tea,gr:grOf(r.games||5),bq:b[0],bx:b[3]==='yn'?'no':(b[0]==='first'?r.first:r.star)}}})();
+const PQ2=[['most','🥚'],['win','🏆'],['tea','💸'],['gr','🎲'],['bx','⭐']];
+(function(){const pt=window.predTableHtml;window.predTableHtml=function(ps,Q,actual,isDay){if(!(isDay&&ps.some(p=>p.pick&&p.pick.v===2)))return pt.apply(this,arguments);
+ const lbl=(p,k)=>{const v=p.pick[k];if(v==null)return'—';if(k==='gr')return(GR.find(g=>g[0]===+v)||[])[1]||v;if(k==='bx')return v==='yes'?'അതെ':v==='no'?'ഇല്ല':pName(v);return pName(v)};
+ return`<div class="tw" style="margin-top:8px"><table><thead><tr><th>ആര്</th>${PQ2.map(([,i])=>`<th>${i}</th>`).join('')}<th class="n">പോ.</th></tr></thead><tbody>${ps.slice().sort((a,b)=>a.by==='app'?1:b.by==='app'?-1:0).map(p=>{const s=p.pick.v===2?scorePred(p):null;
+  return`<tr><td><b>${esc(whoName(p.by))}</b></td>${PQ2.map(([k])=>{const ok=s&&s.det?s.det[k]:undefined;return`<td>${esc(lbl(p,k))}${ok===true?' ✅':ok===false?' ❌':''}</td>`}).join('')}<td class="n">${s?s.pts:''}</td></tr>`}).join('')}</tbody></table></div>`+
+  (ps[0]&&ps[0].pick.bq?`<div class="small muted">⭐ ബോണസ്: ${esc((PB_Q.find(q=>q[0]===ps[0].pick.bq)||[])[2]||'')}</div>`:'')}})();
+function weekAstro(){const[f,t]=apRange('tw'),m={};(db.preds||[]).filter(p=>p.kind==='day'&&p.by!=='app'&&p.date>=f&&p.date<=t).forEach(p=>{const s=scorePred(p);if(!s)return;m[p.by]=(m[p.by]||0)+s.pts});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+window.predBanner=function(){const me=curUser(),d=today();if(!me||db.tournament.closed||!can('notice'))return'';const dp=predsOf(curT()).filter(p=>p.kind==='day'&&p.date===d&&p.by!=='app'),has=dp.some(p=>p.by===me),lock=dayLocked(d);
+ const W=weekAstro(),faces=dp.map(p=>av(p.by)).join(''),left=db.players.filter(x=>x.active).length-dp.length;
+ let h=`<div class="pcard2"><div class="row"><b>🔮 ഇന്നത്തെ പ്രവചനം</b><span class="small muted">${dmy(d)}</span></div>`;
+ if(dp.length)h+=`<div class="pfaces">${faces}<span class="small">${has?'✅ നീ പ്രവചിച്ചു':''}${left>0?` · ${left} പേർ ബാക്കി`:''}</span></div>`;
+ if(!lock)h+=has?`<button class="btn sec block" onclick="predWizard('day')">✏️ മാറ്റാം · ആദ്യ കളി വരെ</button>`:`<button class="btn block gold" onclick="predWizard('day')">🔮 പ്രവചിക്കാം — 10 സെക്കൻഡ്</button><button class="btn sec block" style="margin-top:6px" onclick="pwYesterday()">🔁 ഇന്നലത്തെ പോലെ</button>`;
+ else h+=`<div class="small">🔒 ആദ്യ കളി ചേർത്തു · ഫലം വൈകുന്നേരം <a onclick="_pTab='league';go('predict')">കാണുക ›</a></div>`;
+ if(tourOpen()&&!predsOf(curT()).some(p=>p.kind==='tour'&&p.by===me))h+=`<button class="btn sec block" style="margin-top:6px" onclick="predWizard('tour')">🏁 ${ord(curT())} tournament പ്രവചനം ›</button>`;
+ if(W.length)h+=`<div class="small" style="margin-top:8px">🏆 ഈ ആഴ്ചയുടെ ജ്യോതിഷി: <b>${esc(pName(W[0][0]))}</b> ${W[0][1]} പോയിന്റ്${W.length>2?` · 🙈 പൊട്ട ജ്യോതിഷി: ${esc(pName(W.at(-1)[0]))} ${W.at(-1)[1]}`:''}</div>`;
+ return h+'</div>'};
+(function(){const pl=window.predLeagueHtml;window.predLeagueHtml=function(){const h=pl.apply(this,arguments),mk='<div class="ct" style="cursor:default"><div class="row"><b>🏁',i=h.indexOf(mk);
+ const me=curUser(),d=today(),t=curT(),dl=dayLocked(d),dp=predsOf(t).filter(p=>p.kind==='day'&&p.date===d),mine=dp.find(p=>p.by===me);
+ let day=`<div class="ct" style="cursor:default"><div class="row"><b>📅 ഇന്നത്തെ പ്രവചനം · ${dmy(d)}</b><span class="tag ${dl?'dz':'lead'}">${dl?'🔒 Lock':'🟢 തുറന്നിരിക്കുന്നു'}</span></div>`;
+ if(!dl&&me&&can('notice')){if(mine&&mine.pick.v===2){const qs=pdQs(d);day+=`<div class="pwsum">${qs.map(q=>`<div class="row"><span>${q.ic} ${esc(q.q.replace(/\?$/,''))}</span><b>${esc(pwLabel(q,mine.pick[q.k]))}</b></div>`).join('')}</div><button class="btn sec block" onclick="predWizard('day')">✏️ മാറ്റുക</button>`}
+  else day+=`<button class="btn block gold" onclick="predWizard('day')">🔮 പ്രവചിക്കാം — 10 സെക്കൻഡ്</button>`;day+=`<div class="small muted" style="margin-top:6px">ശരിയായാൽ ${PTS.day} പോയിന്റ് വീതം · കളിയുടെ എണ്ണം ${PTS.games} · 💸 ചായ ചേർത്ത ദിവസം മാത്രം</div>`}
+ else if(!dl&&!me)day+=`<div class="small">പ്രവചനം വെക്കാൻ login ചെയ്യുക.</div>`;
+ day+=`<div class="small" style="margin-top:6px">${dl?'':`✅ വെച്ചവർ: ${dp.map(p=>whoName(p.by)).join(', ')||'ഇതുവരെ ആരുമില്ല'} · മറ്റുള്ളവരുടെ ഉത്തരം lock ആയ ശേഷം കാണാം`}</div>`;
+ if(dl)day+=predTableHtml(dp,PQ_DAY,null,true);day+='</div>';
+ let rest=i>=0?h.slice(i):'';if(tourOpen()&&me&&can('notice'))rest=rest.replace(/<label>🏆 ജേതാവ്<\/label>[\s\S]*?<\/button><\/div>/,`<button class="btn block gold" onclick="predWizard('tour')">🔮 Tournament പ്രവചനം — ഫോട്ടോയിൽ തൊട്ട്</button>`);
+ return day+rest}})();
+(function(){const ea=window.ensureAppPreds;window.ensureAppPreds=function(dOpt){let ch=ea.apply(this,arguments);try{const d=dOpt||today(),t=curT();if(db.tournament.closed||dayLocked(d))return ch;
+ const p=predsOf(t).find(x=>x.kind==='day'&&x.date===d&&x.by==='app');if(p&&!(p.pick&&p.pick.v===2)){const pk=appPick('day',d);if(pk){upsertPred({...p,pick:pk});ch=true}}}catch(e){}return ch}})();
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
