@@ -613,10 +613,10 @@ body:has(#updBar.show) #ashBtn{bottom:calc(150px + env(safe-area-inset-bottom))}
   </div>
   <div class="card" id="dangerCard"></div>
   
-  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.5</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
+  <div class="card" id="aboutCard"><h2>About</h2><div class="credit"><div style="font-size:30px">♟</div><div class="small">LUDO CHAMPIONSHIP MANAGER · v<span class="appver">8.9.6</span></div><div class="small" style="margin-top:6px">Ludo championship 2023 group · since 2022 · © 2026</div></div></div>
 </section>
 
-<div class="foot">Ludo Championship Manager · v<span class="appver">8.9.5</span></div>
+<div class="foot">Ludo Championship Manager · v<span class="appver">8.9.6</span></div>
 </div>
 
 <nav class="nav" id="nav">
@@ -1033,7 +1033,7 @@ const av=(id,sz)=>{const p=db.players.find(x=>x.id===id);return p&&p.photo&&!(ty
    v8.7 · achievements, badges, records, challenges, points, awards,
    certificates, prediction, calendar, dues/UPI, photos, version check
    ===================================================================== */
-const APP_VERSION='8.9.5';
+const APP_VERSION='8.9.6';
 const LEVELS=[[0,'🥉','Bronze'],[500,'🥈','Silver'],[1000,'🥇','Gold'],[2000,'💎','Diamond'],[3000,'👑','Legend']];
 const BADGES=[
  {id:'champ',ic:'🏆',name:'Champion',desc:'Tournament ജയം',tiers:[1,5,10,20],val:(c,x)=>c.first},
@@ -2129,6 +2129,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* ---------- v7.5: what's new · today's scorer · device approval ---------- */
 const WHATS_NEW=[
+ {v:'8.9.6',items:['📜 Award / Record popup-ലെ Certificate ബട്ടൺ ശരിയാക്കി · Share അമർത്തിയാൽ certificate ചിത്രം നേരെ WhatsApp-ലേക്ക്']},
  {v:'8.9.5',items:['🔄 App ഇനി സ്വയം update ആകും · ബട്ടൺ അമർത്തേണ്ട','🧓 ലുഡോ ആശാൻ ബട്ടൺ വലിച്ച് ഇഷ്ടമുള്ളിടത്തേക്ക് മാറ്റാം']},
  {v:'8.9.4',items:['🖼️ ദിവസ റിപ്പോർട്ട് ചിത്രം അടിയിൽ മുറിയുന്നതും കറുപ്പ് വരുന്നതും ശരിയാക്കി','💬 WhatsApp text: WhatsApp / WhatsApp Business / മറ്റുള്ളവ എന്ന് തിരഞ്ഞെടുക്കാം']},
  {v:'8.9.3',items:['🔮 പ്രവചനം: ഫോട്ടോയിൽ തൊട്ട് 10 സെക്കൻഡിൽ · മുട്ടരാജാവ്, കൂടുതൽ ജയം, ചായക്കാശ്, കളിയുടെ എണ്ണം + ദിവസവും ഒരു ബോണസ് ചോദ്യം','👤 Player report: കളി, ചായ, food, tournaments, awards, ട്രോൾ, പ്രവചനം, ഹാജർ എല്ലാം ഒരിടത്ത് · വേണ്ടത് ടിക്ക് ചെയ്യാം','📅 കാലയളവ്: അവസാന 3 / 6 മാസം, 1 വർഷം, ഓരോ വർഷവും, 2022 മുതൽ','🎆 വർഷ റിപ്പോർട്ട്: ഓരോരുത്തരുടെയും + ഏത് കാലയളവും','🔥 മികച്ച / മോശം ദിവസം കണക്ക് ശരിയാക്കി']},
@@ -5102,6 +5103,23 @@ function ashDragInit(){const b=$('ashBtn');if(!b||b._drag)return;b._drag=1;b.sty
  const av=window.ashVis;if(typeof av==='function')window.ashVis=function(){const r=av.apply(this,arguments);try{ashDragInit()}catch(e){}return r}})();
 window.addEventListener('resize',()=>{try{ashPosApply()}catch(e){}});
 setTimeout(()=>{try{ashDragInit()}catch(e){}},1500);
+
+/* ===================== v8.9.6 · celebration popup: certificate + share work ===================== */
+function featCertOpts(k){const f=db.feats[k];if(!f)return null;return{pl:f.pl,ic:f.ic,title:f.title,desc:f.desc,date:f.date,
+ kindLabel:{champion:'OF CHAMPIONSHIP',record:'RECORD BREAKER',badge:'BADGE OF HONOUR',milestone:'OF MILESTONE',challenge:'CHALLENGE COMPLETED',award:'OF AWARD'}[f.kind]||'OF AWARD',
+ reward:f.kind==='champion'?(db.settings.rewards||{}).champ:''}}
+window.certFeat=function(k){const o=featCertOpts(k);if(o)certOut(o)};
+let _bcBlob=null,_bcKey=null;
+function bcPrep(k){_bcBlob=null;_bcKey=k;const o=featCertOpts(k);if(!o)return;Promise.resolve(makeCert(o)).then(c=>c.toBlob(b=>{if(_bcKey===k)_bcBlob=b},'image/png')).catch(()=>{})}
+function bcCloseThen(fn){const el=$('bigcele');if(el)el.remove();const done=window._bcDone;window._bcDone=null;
+ /* continue the queue only after the certificate window is closed */
+ if(done){const cm=window.closeModal;window.closeModal=function(){window.closeModal=cm;const r=cm.apply(this,arguments);setTimeout(done,300);return r}}fn()}
+function bcCert(k){bcCloseThen(()=>certFeat(k))}
+async function bcShare(k){const f=db.feats[k];const name=`certificate-${f?f.pl:'ludo'}-${today()}.png`;
+ if(_bcBlob&&_bcKey===k&&navigator.canShare){try{const file=new File([_bcBlob],name,{type:'image/png'});if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:f?f.title:'Ludo'});return}}catch(e){if(e&&e.name==='AbortError')return}}
+ bcCert(k);setTimeout(()=>{try{toast('📜 താഴെയുള്ള Share / Save ബട്ടൺ ഉപയോഗിക്കുക')}catch(e){}},1800)}
+(function(){const bc=window.bigCele;window.bigCele=function(f,done){const r=bc.apply(this,arguments);try{const el=$('bigcele');const bs=el&&el.querySelectorAll('.actions .btn');
+ if(bs&&bs.length>=2){bs[0].setAttribute('onclick',`bcShare('${f.k}')`);bs[0].innerHTML='📤 Share';bs[1].setAttribute('onclick',`bcCert('${f.k}')`)}bcPrep(f.k)}catch(e){}return r}})();
 
 /* ---------- modal ---------- */
 function openSheet(h){$('sheet').innerHTML=h;$('modal').classList.add('open')}
